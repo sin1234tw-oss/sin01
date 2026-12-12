@@ -1,344 +1,411 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>享樂紓壓</title>
-<link rel="manifest" href="manifest.json">
-<style>
-/* 基礎全域：暗黑極致深邃背景 */
-body {
-background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%);
-color: #ece5d3;
-font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
-margin: 0;
-display: flex;
-flex-direction: column;
-align-items: center;
-min-height: 100vh;
-padding: 0 24px 24px;
-box-sizing: border-box;
-letter-spacing: 0.03em;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>享樂紓壓</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* 基礎全域：暗黑極致深邃背景 */
+        body {
+            background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%);
+            color: #ece5d3;
+            font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0 24px 24px;
+            box-sizing: border-box;
+            letter-spacing: 0.03em;
+        }
 
-/* 主標題：黑金奢華 */
-.main-title {
-font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-margin-top: 72px;
-margin-bottom: 14px;
-font-size: 2.5rem;
-font-weight: 600;
-text-align: center;
-color: #ead9ab;
-letter-spacing: 12px;
-text-indent: 12px;
-line-height: 1.25;
-}
-.brand-subtitle {
-text-align: center;
-color: #a68d55;
-font-size: 0.66rem;
-font-weight: 500;
-letter-spacing: 5px;
-text-indent: 5px;
-margin-bottom: 52px;
-}
-.brand-subtitle::after {
-content: "";
-display: block;
-width: 36px;
-height: 1px;
-background: #c9a227;
-margin: 22px auto 0;
-}
+        /* 主標題：黑金奢華 */
+        .main-title {
+            font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+            margin-top: 72px;
+            margin-bottom: 14px;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            color: #ead9ab;
+            letter-spacing: 12px;
+            text-indent: 12px;
+            line-height: 1.25;
+        }
+        .brand-subtitle {
+            text-align: center;
+            color: #a68d55;
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 5px;
+            text-indent: 5px;
+            margin-bottom: 52px;
+        }
+        .brand-subtitle::after {
+            content: "";
+            display: block;
+            width: 36px;
+            height: 1px;
+            background: #c9a227;
+            margin: 22px auto 0;
+        }
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 44px;
+            height: 1px;
+            background: #c9a227;
+            margin: 20px auto 0;
+        }
 
-/* 移到最底部的專屬簽名樣式 */
-.brand-footer {
-font-size: 0.72rem;
-color: #6f6250;
-letter-spacing: 4px;
-margin-top: auto;
-padding-top: 48px;
-padding-bottom: 16px;
-text-transform: uppercase;
-font-weight: 400;
-text-align: center;
-}
+        /* 移到最底部的專屬簽名樣式 */
+        .brand-footer {
+            font-size: 0.72rem;
+            color: #6f6250;
+            letter-spacing: 4px;
+            margin-top: auto;
+            padding-top: 48px;
+            padding-bottom: 16px;
+            text-transform: uppercase;
+            font-weight: 400;
+            text-align: center;
+        }
 
-/* 選單容器 */
-.menu-container { width: 100%; max-width: 430px; display: flex; flex-direction: column; border-top: 1px solid rgba(201, 162, 39, 0.22);}
+        /* 選單容器 */
+        .menu-container { width: 100%; max-width: 430px; display: flex; flex-direction: column; border-top: 1px solid rgba(201, 162, 39, 0.22); }
 
-/* 按鈕進化：黑金奢華外殼 */
-.menu-btn {
-background: transparent;
-border: none;
-border-bottom: 1px solid rgba(201, 162, 39, 0.16);
-border-radius: 0;
-padding: 20px 2px;
-display: flex;
-align-items: center;
-gap: 18px;
-cursor: pointer;
-transition: background 0.2s ease, padding-left 0.2s ease;
-}
-.menu-index { color: #a68d55; font-size: 0.72rem; font-weight: 500; letter-spacing: 2px; width: 28px; flex: none;}
-.menu-label { display: flex; flex-direction: column; gap: 4px; flex: 1; text-align: left;}
-.menu-en { color: #7d7260; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;}
-.menu-btn:hover { background: rgba(201, 162, 39, 0.045); padding-left: 8px;}
-.menu-btn:active { background: rgba(201, 162, 39, 0.09);}
-.btn-text { color: #f2ead8; font-size: 1.08rem; font-weight: 500; letter-spacing: 4px;}
-.btn-arrow { color: #c9a227; font-size: 1.45rem; font-weight: 300; line-height: 1;}
+        /* 按鈕進化：黑金奢華外殼 */
+        .menu-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.16);
+            border-radius: 0;
+            padding: 20px 2px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            cursor: pointer;
+            transition: background 0.2s ease, padding-left 0.2s ease;
+        }
+        .menu-index { color: #a68d55; font-size: 0.72rem; font-weight: 500; letter-spacing: 2px; width: 28px; flex: none; }
+        .menu-label { display: flex; flex-direction: column; gap: 4px; flex: 1; text-align: left; }
+        .menu-en { color: #7d7260; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
+        .menu-btn:hover { background: rgba(201, 162, 39, 0.045); padding-left: 8px; }
+        .menu-btn:active { background: rgba(201, 162, 39, 0.09); }
+        .btn-text { color: #f2ead8; font-size: 1.08rem; font-weight: 500; letter-spacing: 4px; }
+        .btn-arrow { color: #c9a227; font-size: 1.45rem; font-weight: 300; line-height: 1; }
 
-/* 奢華彈窗核心結構（毛玻璃透光質感，黑金色調） */
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000;}
-.modal-content {
-background: #0f0f0f;
-border: 1px solid rgba(201, 162, 39, 0.22);
-margin: 5vh auto;
-padding: 30px 24px;
-width: 92%;
-max-width: 460px;
-max-height: 85vh;
-overflow-y: auto;
-border-radius: 16px;
-position: relative;
-color: #ece5d3;
-text-align: left;
-box-shadow: 0 24px 60px rgba(0,0,0,0.65);
-box-sizing: border-box;
-}
-.close-btn { position: absolute; top: 12px; right: 18px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001;}
+        /* 奢華彈窗核心結構（毛玻璃透光質感，黑金色調） */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; }
+        .modal-content {
+            background: #0f0f0f;
+            border: 1px solid rgba(201, 162, 39, 0.22);
+            margin: 5vh auto;
+            padding: 30px 24px;
+            width: 92%;
+            max-width: 460px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            position: relative;
+            color: #ece5d3;
+            text-align: left;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+            box-sizing: border-box;
+        }
+        .close-btn { position: absolute; top: 12px; right: 18px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
 
-/* 彈窗子分頁與卡片樣式 */
-.modal-title-header { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; text-align: left; color: #ead9ab; font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 24px; letter-spacing: 4px; border-bottom: 1px solid rgba(201, 162, 39, 0.2); padding-bottom: 16px; padding-right: 36px;}
-.sub-menu-container { display: flex; flex-direction: column; margin-top: 5px; border-top: 1px solid rgba(201, 162, 39, 0.16);}
-.sub-menu-btn {
-background: transparent;
-border: none;
-border-bottom: 1px solid rgba(201, 162, 39, 0.14);
-color: #f0e8d5;
-padding: 17px 2px;
-font-size: 1rem;
-font-weight: 500;
-border-radius: 0;
-text-align: left;
-cursor: pointer;
-transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
-letter-spacing: 2px;
-}
-.sub-menu-btn:hover { background: rgba(201, 162, 39, 0.05); color: #ead9ab; padding-left: 8px;}
-.sub-menu-btn:active { background: rgba(201, 162, 39, 0.1);}
+        /* 彈窗子分頁與卡片樣式 */
+        .modal-title-header { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; text-align: left; color: #ead9ab; font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 24px; letter-spacing: 4px; border-bottom: 1px solid rgba(201, 162, 39, 0.2); padding-bottom: 16px; padding-right: 36px; }
+        .sub-menu-container { display: flex; flex-direction: column; margin-top: 5px; border-top: 1px solid rgba(201, 162, 39, 0.16); }
+        .sub-menu-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.14);
+            color: #f0e8d5;
+            padding: 17px 2px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 0;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+            letter-spacing: 2px;
+        }
+        .sub-menu-btn:hover { background: rgba(201, 162, 39, 0.05); color: #ead9ab; padding-left: 8px; }
+        .sub-menu-btn:active { background: rgba(201, 162, 39, 0.1); }
 
-/* 班表文字框：岩石鑿刻透光感 */
-.schedule-text { white-space: pre-wrap; word-break: break-all; background: #111111; padding: 18px; border-radius: 10px; border: 1px solid rgba(201, 162, 39, 0.14); font-size: 1rem; line-height: 1.85; color: #f0e8d5; margin-bottom: 20px;}
+        /* 班表文字框：岩石鑿刻透光感 */
+        .schedule-text { white-space: pre-wrap; word-break: break-all; background: #111111; padding: 18px; border-radius: 10px; border: 1px solid rgba(201, 162, 39, 0.14); font-size: 1rem; line-height: 1.85; color: #f0e8d5; margin-bottom: 20px; }
 
-/* 聯繫窗口專屬卡片 */
-.contact-card { background: transparent; border: none; padding: 8px 0 4px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center;}
-.contact-id { font-size: 1.4rem; color: #f0e8d5; font-weight: 600; letter-spacing: 2px; padding: 10px 26px; border-radius: 8px; border: 1px solid rgba(201, 162, 39, 0.35);}
-.contact-action-btn { display: inline-block; width: 92%; background: #c9a227; color: #111111; text-decoration: none; font-size: 1.05rem; font-weight: 700; padding: 14px 0; border-radius: 8px; text-align: center; letter-spacing: 2px;}
-.contact-action-btn:active { transform: scale(0.96);}
+        /* 聯繫窗口專屬卡片 */
+        .contact-card { background: transparent; border: none; padding: 8px 0 4px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+        .contact-id { font-size: 1.4rem; color: #f0e8d5; font-weight: 600; letter-spacing: 2px; padding: 10px 26px; border-radius: 8px; border: 1px solid rgba(201, 162, 39, 0.35); }
+        .contact-action-btn { display: inline-block; width: 92%; background: #c9a227; color: #111111; text-decoration: none; font-size: 1.05rem; font-weight: 700; padding: 14px 0; border-radius: 8px; text-align: center; letter-spacing: 2px; }
+        .contact-action-btn:active { transform: scale(0.96); }
 
-/* 密集型多排網格 */
-.multi-column-grid {
-width: 100%;
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 6px;
-margin-top: 15px;
-}
-@media (min-width: 400px) {
-.multi-column-grid { grid-template-columns: repeat(4, 1fr); gap: 8px;}
-}
+        /* 密集型多排網格 */
+        .multi-column-grid { 
+            width: 100%; 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 6px; 
+            margin-top: 15px;
+        }
+        @media (min-width: 400px) {
+            .multi-column-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } 
+        }
 
-/* 照片外框：固定正方形區域 */
-.img-wrapper {
-position: relative;
-width: 100%;
-aspect-ratio: 1 / 1;
-cursor: pointer;
-border-radius: 6px;
-border: 1px solid rgba(201, 162, 39, 0.15);
-background-color: #0d0d0d;
-overflow: hidden;
-transition: border-color 0.2s ease;
-}
-.img-wrapper:hover { border-color: rgba(201, 162, 39, 0.55); z-index: 5;}
-.img-wrapper:active { transform: scale(0.96);}
+        /* 照片外框：固定正方形區域 */
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid rgba(201, 162, 39, 0.15);
+            background-color: #0d0d0d;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+        .img-wrapper:hover { border-color: rgba(201, 162, 39, 0.55); z-index: 5; }
+        .img-wrapper:active { transform: scale(0.96); }
 
-/* 照片本體 */
-.schedule-image {
-width: 100%;
-height: 100%;
-object-fit: contain;
-display: block;
-}
+        /* 照片本體 */
+        .schedule-image { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+            display: block; 
+        }
 
-/* 縮圖右下角放大提示 */
-.zoom-badge { position: absolute; bottom: 2px; right: 2px; background-color: rgba(0,0,0,0.72); color: #e8d5a3; border-radius: 3px; padding: 1px 3px; font-size: 0.6rem; pointer-events: none;}
+        /* 縮圖右下角放大提示 */
+        .zoom-badge { position: absolute; bottom: 2px; right: 2px; background-color: rgba(0,0,0,0.72); color: #e8d5a3; border-radius: 3px; padding: 1px 3px; font-size: 0.6rem; pointer-events: none; }
 
-/* 奢華高清大圖燈箱 */
-.lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.98); z-index: 2000; justify-content: center; align-items: center; cursor: zoom-out;}
-.lightbox img { max-width: 95%; max-height: 92vh; object-fit: contain; border: 1px solid rgba(201, 162, 39, 0.5); border-radius: 8px; animation: zoomIn 0.15s ease;}
-@keyframes zoomIn { from { transform: scale(0.92); opacity: 0;} to { transform: scale(1); opacity: 1;}}
+        /* 奢華高清大圖燈箱 */
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.98); z-index: 2000; justify-content: center; align-items: center; cursor: zoom-out; }
+        .lightbox img { max-width: 95%; max-height: 92vh; object-fit: contain; border: 1px solid rgba(201, 162, 39, 0.5); border-radius: 8px; animation: zoomIn 0.15s ease; }
+        @keyframes zoomIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-/* 消費方式內頁編排 */
-.content-wrapper { display: flex; flex-direction: column; gap: 14px;}
-.price-time-section { background: transparent; border: none; padding: 2px 0 6px;}
-.highlight-gold { color: #f0e8d5; font-weight: 600; font-size: 1rem; display: inline-block;}
+        /* 消費方式內頁編排 */
+        .content-wrapper { display: flex; flex-direction: column; gap: 14px; }
+        .price-time-section { background: transparent; border: none; padding: 2px 0 6px; }
+        .price-label { color: #a68d55; font-size: 0.78rem; font-weight: 600; letter-spacing: 4px; margin-bottom: 8px; }
+        .price-amount { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; color: #e6c65c; font-size: 1.9rem; font-weight: 700; letter-spacing: 1px; line-height: 1.2; }
+        .price-amount small { font-size: 1rem; font-weight: 600; margin-left: 4px; }
+        .price-note { color: #9a865f; font-size: 0.88rem; margin-top: 8px; }
+        .info-rows { margin-top: 20px; border-top: 1px solid rgba(201, 162, 39, 0.18); }
+        .info-row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 13px 0; border-bottom: 1px solid rgba(201, 162, 39, 0.13); }
+        .info-label { color: #a68d55; font-size: 0.85rem; font-weight: 600; letter-spacing: 3px; flex: none; }
+        .info-value { color: #f0e8d5; font-size: 0.98rem; font-weight: 500; text-align: right; line-height: 1.55; }
+        .info-value small { color: #9a865f; font-size: 0.85rem; }
+        .info-value strong { color: #e6c65c; font-weight: 700; }
+        .info-label-strong { color: #e6c65c; }
+        .section-title { color: #e6c65c; font-size: 1rem; font-weight: 700; letter-spacing: 4px; margin-bottom: 4px; }
+        .extra-card strong { color: #e6c65c; font-weight: 700; }
+        .flow-rows { margin-top: 10px; border-top: 1px solid rgba(201, 162, 39, 0.18); }
+        .flow-row { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(201, 162, 39, 0.13); }
+        .flow-num { color: #e6c65c; font-family: "Noto Serif TC", "Songti TC", serif; font-size: 1rem; font-weight: 700; flex: none; width: 28px; }
+        .flow-text { color: #f0e8d5; font-size: 0.98rem; line-height: 1.65; }
+        .flow-text strong { color: #e6c65c; font-weight: 700; }
+        .notice { background: rgba(201, 162, 39, 0.05); border-left: 2px solid #e6c65c; padding: 14px 16px; color: #f0e8d5; font-size: 0.95rem; line-height: 1.75; }
+        .notice strong { color: #e6c65c; font-weight: 700; }
+        .closing-line { text-align: center; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; color: #cbb27a; font-size: 0.98rem; letter-spacing: 2px; line-height: 1.9; padding: 10px 0 4px; }
+        .closing-line strong { color: #e6c65c; font-weight: 700; }
+        .highlight-gold { color: #f0e8d5; font-weight: 600; font-size: 1rem; display: inline-block; }
 
-/* 金色突出強調文字 */
-.highlight-neon { color: #e6c65c; font-weight: 700; font-size: 1.3rem; display: inline-block; letter-spacing: 1px;}
+        /* 金色突出強調文字 */
+        .highlight-neon { color: #e6c65c; font-weight: 700; font-size: 1.3rem; display: inline-block; letter-spacing: 1px; }
 
-.sub-text { color: #9a865f; font-size: 0.9rem; display: block; margin-top: 5px;}
-.custom-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent); margin: 6px 0;}
-.mode-section { display: flex; flex-direction: column; gap: 10px;}
-.mode-card { background: transparent; border: none; border-bottom: 1px solid rgba(201, 162, 39, 0.13); padding: 14px 0; border-radius: 0; font-size: 0.95rem; color: #d9d0ba; line-height: 1.7;}
-.mode-title { color: #ffffff; font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; display: block;}
-.service-card { background: transparent; border: none; border-top: 1px solid rgba(201, 162, 39, 0.16); border-bottom: 1px solid rgba(201, 162, 39, 0.16); padding: 18px 0; border-radius: 0; color: #f0e8d5; font-size: 1rem; text-align: center; line-height: 1.7;}
-.extra-card { font-size: 0.9rem; color: #9a865f; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 14px; line-height: 1.5;}
-.extra-title { color: #d4af37; font-weight: 700; display: block; margin-bottom: 4px;}
-</style>
+        .sub-text { color: #9a865f; font-size: 0.9rem; display: block; margin-top: 5px; }
+        .custom-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent); margin: 6px 0; }
+        .mode-section { display: flex; flex-direction: column; gap: 10px; }
+        .mode-card { background: transparent; border: none; border-bottom: 1px solid rgba(201, 162, 39, 0.13); padding: 14px 0; border-radius: 0; font-size: 0.95rem; color: #d9d0ba; line-height: 1.7; }
+        .mode-title { color: #ead9ab; font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; display: block; }
+        .service-card { background: transparent; border: none; border-top: 1px solid rgba(201, 162, 39, 0.16); border-bottom: 1px solid rgba(201, 162, 39, 0.16); padding: 18px 0; border-radius: 0; color: #f0e8d5; font-size: 1rem; text-align: center; line-height: 1.7; }
+        .extra-card { font-size: 0.9rem; color: #9a865f; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 14px; line-height: 1.5; }
+        .extra-title { color: #e6c65c; font-weight: 700; display: block; margin-bottom: 4px; }
+    </style>
 </head>
 <body>
 
-<h1 class="main-title">享樂紓壓</h1>
-<div class="brand-subtitle">MASSAGE &amp; RELAXATION</div>
+    <h1 class="main-title">享樂紓壓</h1>
+    <div class="brand-subtitle">MASSAGE &amp; RELAXATION</div>
 
-<div class="menu-container">
-<div class="menu-btn" onclick="openModal('priceModal')">
-<span class="menu-index">01</span>
-<span class="menu-label"><span class="btn-text">消費方式</span><span class="menu-en">Price &amp; Service</span></span>
-<span class="btn-arrow">›</span>
-</div>
-<div class="menu-btn" onclick="openModal('shopMenuModal')">
-<span class="menu-index">02</span>
-<span class="menu-label"><span class="btn-text">各館當日動態</span><span class="menu-en">Today's Schedule</span></span>
-<span class="btn-arrow">›</span>
-</div>
-<div class="menu-btn" onclick="openModal('weeklyScheduleMenuModal')">
-<span class="menu-index">03</span>
-<span class="menu-label"><span class="btn-text">本週各館報班</span><span class="menu-en">Weekly Schedule</span></span>
-<span class="btn-arrow">›</span>
-</div>
+    <div class="menu-container">
+        <div class="menu-btn" onclick="openModal('priceModal')">
+            <span class="menu-index">01</span>
+            <span class="menu-label"><span class="btn-text">消費方式</span><span class="menu-en">Price &amp; Service</span></span>
+            <span class="btn-arrow">›</span>
+        </div>
+        <div class="menu-btn" onclick="openModal('shopMenuModal')">
+            <span class="menu-index">02</span>
+            <span class="menu-label"><span class="btn-text">各館當日動態</span><span class="menu-en">Today's Schedule</span></span>
+            <span class="btn-arrow">›</span>
+        </div>
+        <div class="menu-btn" onclick="openModal('weeklyScheduleMenuModal')">
+            <span class="menu-index">03</span>
+            <span class="menu-label"><span class="btn-text">本週各館報班</span><span class="menu-en">Weekly Schedule</span></span>
+            <span class="btn-arrow">›</span>
+        </div>
 
-<div class="menu-btn" onclick="openModal('shopLocationModal')">
-<span class="menu-index">04</span>
-<span class="menu-label"><span class="btn-text">各館位置</span><span class="menu-en">Locations</span></span>
-<span class="btn-arrow">›</span>
-</div>
+        <div class="menu-btn" onclick="openModal('shopLocationModal')">
+            <span class="menu-index">04</span>
+            <span class="menu-label"><span class="btn-text">各館位置</span><span class="menu-en">Locations</span></span>
+            <span class="btn-arrow">›</span>
+        </div>
 
-<a class="menu-btn" href="https://sin1234tw-oss.github.io/sin05/" style="text-decoration: none;">
-<span class="menu-index">05</span>
-<span class="menu-label"><span class="btn-text">照片搜尋</span><span class="menu-en">Photo Search</span></span>
-<span class="btn-arrow">›</span>
-</a>
+        <a class="menu-btn" href="https://sin1234tw-oss.github.io/sin05/" style="text-decoration: none;">
+            <span class="menu-index">05</span>
+            <span class="menu-label"><span class="btn-text">照片搜尋</span><span class="menu-en">Photo Search</span></span>
+            <span class="btn-arrow">›</span>
+        </a>
 
-<div class="menu-btn" onclick="openModal('contactModal')">
-<span class="menu-index">06</span>
-<span class="menu-label"><span class="btn-text">快速聯繫窗口</span><span class="menu-en">Contact</span></span>
-<span class="btn-arrow">›</span>
-</div>
-</div>
+        <div class="menu-btn" onclick="openModal('contactModal')">
+            <span class="menu-index">06</span>
+            <span class="menu-label"><span class="btn-text">快速聯繫窗口</span><span class="menu-en">Contact</span></span>
+            <span class="btn-arrow">›</span>
+        </div>
+    </div>
 
-<div id="priceModal" class="modal">
-<div class="modal-content">
-<span class="close-btn" onclick="closeModal('priceModal')">×</span>
-<div class="modal-title-header">精選消費方式</div>
-<div class="content-wrapper">
-<div class="price-time-section">
-<span class="highlight-neon">基本金額 2900 - 3900 起</span>
-<span class="sub-text">依所選擇之美容師定價為準</span>
-<div style="margin-top: 8px;"><span class="highlight-gold">時間 60 分 (含沖澡)</span></div>
-</div>
-<div class="service-card">
-<span class="extra-title" style="font-size: 1.05rem;">總消費怎麼算</span>
-<span class="highlight-gold">沒加值：檯費</span><br>
-<span class="highlight-neon">有加值：檯費 + 加值金額</span>
-</div>
-<div class="custom-hr"></div>
-<div class="mode-section">
-<span class="highlight-gold" style="font-size: 1.05rem; margin-bottom: 2px;">專屬挑選模式:</span>
-<div class="mode-card"><span class="mode-title">1. 現場挑選</span>現場依序安排，挑選滿意再行消費。</div>
-<div class="mode-card"><span class="mode-title">2. 幹部推薦</span>由現場專業幹部為您量身預約推薦（預約後不可更換）。</div>
-</div>
-<div class="custom-hr"></div>
-<div>
-<span class="highlight-gold" style="font-size: 1.05rem; margin-bottom: 6px;">精選服務項目：</span>
-<div class="service-card">專業深層指油壓按摩<br>頂級卸甲 ＋ 重點手工舒壓保養</div>
-</div>
-<div class="custom-hr"></div>
-<div class="extra-card"><span class="extra-title">額外加值請跟按摩師洽談</span>｜音樂課程1000-2000 ｜體育課程3000-8000起</div>
-</div>
-</div>
-</div>
+    <div id="priceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('priceModal')">×</span>
+            <div class="modal-title-header">精選消費方式</div>
+            <div class="content-wrapper">
+                <div class="price-time-section">
+                    <div class="price-label">基本檯費</div>
+                    <div class="price-amount">2900 - 3900<small>起</small></div>
+                    <div class="price-note">依照選擇之美容師定價為準</div>
+                    <div class="info-rows">
+                        <div class="info-row">
+                            <span class="info-label">服務時間</span>
+                            <span class="info-value"><strong>60分</strong> <small>（包含沖澡）</small></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">服務方式</span>
+                            <span class="info-value">一對一・可淋浴・獨立包廂</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">包廂費</span>
+                            <span class="info-value"><strong>100</strong> <small>（依照各店制定）</small></span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-title">總消費怎麼算</div>
+                    <div class="info-rows" style="margin-top: 10px;">
+                        <div class="info-row">
+                            <span class="info-label">沒加值</span>
+                            <span class="info-value">檯費 + 包廂費</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label info-label-strong">有加值</span>
+                            <span class="info-value" style="color: #e6c65c; font-weight: 700;">檯費 + 包廂費 + 加值金額</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-title">付費流程</div>
+                    <div class="flow-rows">
+                        <div class="flow-row">
+                            <span class="flow-num">01</span>
+                            <span class="flow-text">選好美容師或預約完成後，至<strong>櫃檯</strong>支付<strong>檯費 + 包廂費</strong></span>
+                        </div>
+                        <div class="flow-row">
+                            <span class="flow-num">02</span>
+                            <span class="flow-text">有加值時，於<strong>包廂內</strong>支付給美容師</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="custom-hr"></div>
+                <div class="mode-section">
+                    <div class="section-title">專屬挑選模式</div>
+                    <div class="mode-card"><span class="mode-title">1. 現場挑選</span>現場依序安排，挑選滿意再行消費。</div>
+                    <div class="mode-card"><span class="mode-title">2. 幹部推薦</span>由現場專業幹部為您量身預約推薦（預約後不可更換）。</div>
+                    <div class="notice" style="margin-top: 4px;"><strong>預約取消須知</strong><br>幹部推薦預約如需取消，請於<strong>兩小時前</strong>告知；逾時未告知，幹部會被店家罰整檯費用，此費用由您吸收。</div>
+                </div>
+                <div class="custom-hr"></div>
+                <div>
+                    <div class="section-title" style="margin-bottom: 10px;">精選服務項目</div>
+                    <div class="service-card">專業深層指油壓按摩<br>頂級卸甲 ＋ 重點手工舒壓保養</div>
+                </div>
+                <div class="custom-hr"></div>
+                <div class="extra-card"><span class="extra-title">額外加值請跟按摩師洽談</span>｜音樂課程 <strong>1000-2000起</strong>　｜體育課程 <strong>3000-8000起</strong></div>
+                <div class="closing-line">遊戲規則說清楚，彼此不困擾<br><strong>玩耍開心最重要</strong></div>
+            </div>
+        </div>
+    </div>
 
-<div id="shopLocationModal" class="modal">
-<div class="modal-content">
-<span class="close-btn" onclick="closeModal('shopLocationModal')">×</span>
-<div class="modal-title-header">各館位置</div>
-<div class="schedule-text" style="line-height: 1.8;">1館 長春路62<br>2館 林森北路282<br>3館 林森北路289<br>4館 林森北路289<br>5館 林森北路409<br>6館 錦州街36<br>7館 南京東路2段11</div>
-</div>
-</div>
+    <div id="shopLocationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('shopLocationModal')">×</span>
+            <div class="modal-title-header">各館位置</div>
+            <div class="schedule-text" style="line-height: 1.8;">1館  長春路62<br>2館  林森北路282<br>3館  林森北路289<br>4館  林森北路289<br>5館  林森北路409<br>6館  錦州街36<br>7館  南京東路2段11</div>
+        </div>
+    </div>
 
-<div id="shopMenuModal" class="modal">
-<div class="modal-content">
-<span class="close-btn" onclick="closeModal('shopMenuModal')">×</span>
-<div class="modal-title-header">請選擇指定館別</div>
-<div class="sub-menu-container">
-<div class="sub-menu-btn" onclick="fetchShopTab('1館-夏威夷', '1')">1館 - 夏威夷</div>
-<div class="sub-menu-btn" onclick="fetchShopTab('2館-沐湯會', '2')">2館 - 沐湯會</div>
-<div class="sub-menu-btn" onclick="fetchShopTab('3館-愛寶', '3')">3館 - 愛寶</div>
-<div class="sub-menu-btn" onclick="fetchShopTab('4館-建置中', '4')">4館 - 建置中</div>
-<div class="sub-menu-btn" onclick="fetchShopTab('5館-潘朵拉', '5')">5館 - 潘朵拉</div>
-<div class="sub-menu-btn" onclick="fetchShopTab('6館-手中情', '6')">6館 - 手中情</div>
-<div class="sub-menu-btn" onclick="fetchShopTab('7館-樂鑽', '7')">7館 - 樂鑽</div>
-</div>
-</div>
-</div>
+    <div id="shopMenuModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('shopMenuModal')">×</span>
+            <div class="modal-title-header">請選擇指定館別</div>
+            <div class="sub-menu-container">
+                <div class="sub-menu-btn" onclick="fetchShopTab('1館-夏威夷', '1')">1館 - 夏威夷</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('2館-沐湯會', '2')">2館 - 沐湯會</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('3館-愛寶', '3')">3館 - 愛寶</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('4館-建置中', '4')">4館 - 建置中</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('5館-潘朵拉', '5')">5館 - 潘朵拉</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('6館-手中情', '6')">6館 - 手中情</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('7館-樂鑽', '7')">7館 - 樂鑽</div>
+            </div>
+        </div>
+    </div>
 
-<div id="weeklyScheduleMenuModal" class="modal">
-<div class="modal-content">
-<span class="close-btn" onclick="closeModal('weeklyScheduleMenuModal')">×</span>
-<div class="modal-title-header">請選擇預約館別</div>
-<div class="sub-menu-container">
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('1館-夏威夷', '1班表')">1館 - 夏威夷</div>
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('2館-茶湯會', '2班表')">2館 - 茶湯會</div>
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('3館-愛寶', '3班表')">3館 - 愛寶</div>
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('4館-芯苑', '4班表')">4館 - 芯苑</div>
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('5館-潘朵拉', '5班表')">5館 - 潘朵拉</div>
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('6館-手中情', '6班表')">6館 - 手中情</div>
-<div class="sub-menu-btn" onclick="fetchWeeklyPhotos('7館-樂鑽', '7班表')">7館 - 樂鑽</div>
-</div>
-</div>
-</div>
+    <div id="weeklyScheduleMenuModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('weeklyScheduleMenuModal')">×</span>
+            <div class="modal-title-header" id="weeklyTitle" style="letter-spacing: 2px;">本週報班 <span style="font-size: 0.85rem; color: #a68d55; letter-spacing: 1px;">(12月7號-12月13號)</span></div>
+            <div class="sub-menu-container">
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('1館-夏威夷', '1班表')">1館 - 夏威夷</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('2館-茶湯會', '2班表')">2館 - 茶湯會</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('3館-愛寶', '3班表')">3館 - 愛寶</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('4館-芯苑', '4班表')">4館 - 芯苑</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('5館-潘朵拉', '5班表')">5館 - 潘朵拉</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('6館-手中情', '6班表')">6館 - 手中情</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('7館-樂鑽', '7班表')">7館 - 樂鑽</div>
+            </div>
+        </div>
+    </div>
 
-<div id="contactModal" class="modal">
-<div class="modal-content">
-<span class="close-btn" onclick="closeModal('contactModal')">×</span>
-<div class="modal-title-header">快速聯繫窗口</div>
-<div class="contact-card">
-<div style="color: #c9a227; font-size: 0.95rem; font-weight: 600; letter-spacing: 2px;">官方 LINE ID</div>
-<div class="contact-id">wa1234cc</div>
-<div style="color: #9a865f; font-size: 0.95rem; line-height: 1.5; padding: 0 10px;">點擊下方金色按鈕即可自動導向 LINE<br>或複製上方 ID 進行搜尋加入好友。</div>
-<a class="contact-action-btn" href="https://line.me/ti/p/bYEPM3Bkqw" target="_blank" rel="noopener noreferrer">點我立刻跳轉</a>
-</div>
-</div>
-</div>
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('contactModal')">×</span>
+            <div class="modal-title-header">快速聯繫窗口</div>
+            <div class="contact-card">
+                <div style="color: #c9a227; font-size: 0.95rem; font-weight: 600; letter-spacing: 2px;">官方 LINE ID</div>
+                <div class="contact-id">wa1234cc</div>
+                <div style="color: #9a865f; font-size: 0.95rem; line-height: 1.5; padding: 0 10px;">點擊下方金色按鈕即可自動導向 LINE<br>或複製上方 ID 進行搜尋加入好友。</div>
+                <a class="contact-action-btn" href="https://line.me/ti/p/bYEPM3Bkqw" target="_blank" rel="noopener noreferrer">點我立刻跳轉</a>
+            </div>
+        </div>
+    </div>
 
-<div id="shopDetailModal" class="modal">
-<div class="modal-content">
-<span class="close-btn" onclick="closeShopDetail()">×</span>
-<div id="dynamicShopTitle" class="modal-title-header">館別名稱</div>
-<div id="dynamicSchedule" class="schedule-text">正在即時讀取加密分頁資料...</div>
-<div id="dynamicImageArea" class="multi-column-grid"></div>
-</div>
-</div>
+    <div id="shopDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeShopDetail()">×</span>
+            <div id="dynamicShopTitle" class="modal-title-header">館別名稱</div>
+            <div id="dynamicSchedule" class="schedule-text">正在即時讀取加密分頁資料...</div>
+            <div id="dynamicImageArea" class="multi-column-grid"></div>
+        </div>
+    </div>
 
-<div id="photoLightbox" class="lightbox" onclick="closeLightbox()">
-<img id="lightboxImg" src="" alt="原圖無損放大">
-</div>
+    <div id="photoLightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="原圖無損放大">
+    </div>
 
-<div class="brand-footer">SIN 製作</div>
+    <div class="brand-footer">SIN 製作</div>
 
 <script>
 const SPREADSHEET_ID = '1i0yb8gEWBHBJaY6KGtc_NasIC6oe5XUBx9wwoO3_MiM';
@@ -374,6 +441,23 @@ const weekdays = ["週日", "週一", "週二", "週三", "週四", "週五", "�
 const dayOfWeek = weekdays[today.getDay()];
 return ` (${month}/${date} ${dayOfWeek})`;
 }
+
+/* 本週報班標題：自動顯示本週一到週日的日期 */
+function getWeekRange() {
+const today = new Date();
+const diffToMonday = (today.getDay() + 6) % 7; // 週一為一週開始
+const monday = new Date(today);
+monday.setDate(today.getDate() - diffToMonday);
+const sunday = new Date(monday);
+sunday.setDate(monday.getDate() + 6);
+return { monday, sunday };
+}
+function setWeeklyTitle() {
+const { monday, sunday } = getWeekRange();
+const fmt = d => `${d.getMonth() + 1}月${d.getDate()}號`;
+document.getElementById('weeklyTitle').innerHTML = `本週報班 <span style="font-size: 0.85rem; color: #a68d55; letter-spacing: 1px;">(${fmt(monday)}-${fmt(sunday)})</span>`;
+}
+setWeeklyTitle();
 
 /* 1. 當日動態 (自動帶入日期) */
 function fetchShopTab(tabName, folderNum) {
