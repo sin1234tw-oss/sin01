@@ -225,8 +225,12 @@
         .mode-card { background: transparent; border: none; border-bottom: 1px solid rgba(201, 162, 39, 0.13); padding: 14px 0; border-radius: 0; font-size: 0.95rem; color: #d9d0ba; line-height: 1.7; }
         .mode-title { color: #ead9ab; font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; display: block; }
         .service-card { background: transparent; border: none; border-top: 1px solid rgba(201, 162, 39, 0.16); border-bottom: 1px solid rgba(201, 162, 39, 0.16); padding: 18px 0; border-radius: 0; color: #f0e8d5; font-size: 1rem; text-align: center; line-height: 1.7; }
-        .extra-card { font-size: 0.9rem; color: #9a865f; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 14px; line-height: 1.5; }
-        .extra-title { color: #e6c65c; font-weight: 700; display: block; margin-bottom: 4px; }
+        .extra-card { font-size: 0.95rem; color: #9a865f; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 14px; line-height: 1.5; }
+        .extra-title { color: #e6c65c; font-weight: 700; display: block; margin-bottom: 8px; text-align: center; letter-spacing: 2px; }
+        .extra-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 2px; border-bottom: 1px solid rgba(201, 162, 39, 0.13); }
+        .extra-row:last-child { border-bottom: none; }
+        .extra-name { color: #f0e8d5; letter-spacing: 2px; }
+        .extra-price { color: #e6c65c; font-weight: 700; white-space: nowrap; }
     </style>
 </head>
 <body>
@@ -333,7 +337,7 @@
                     <div class="service-card">專業深層指油壓按摩<br>頂級卸甲 ＋ 重點手工舒壓保養</div>
                 </div>
                 <div class="custom-hr"></div>
-                <div class="extra-card"><span class="extra-title">額外加值請跟按摩師洽談</span>｜音樂課程 <strong>1000-2000起</strong>　｜體育課程 <strong>3000-8000起</strong></div>
+                <div class="extra-card"><span class="extra-title">額外加值請跟按摩師洽談</span><div class="extra-row"><span class="extra-name">音樂課程</span><span class="extra-price">1000-2000起</span></div><div class="extra-row"><span class="extra-name">體育課程</span><span class="extra-price">3000-8000起</span></div></div>
                 <div class="closing-line">遊戲規則說清楚，彼此不困擾<br><strong>玩耍開心最重要</strong></div>
             </div>
         </div>
