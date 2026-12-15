@@ -577,6 +577,7 @@ scheduleContainer.style.display = "none";
 imgArea.style.display = "grid";
 imgArea.style.gridTemplateColumns = "1fr 1fr";
 imgArea.style.gap = "8px";
+imgArea.style.alignItems = "start";
 const missing = [];
 persons.forEach(function(person) {
 const imgUrl = "https://sin1234tw-oss.github.io/sin05/" + githubFolderNumber + "/" + encodeURIComponent(person.name) + ".jpg";
@@ -595,15 +596,15 @@ img.onerror = function(){
 };
 photoWrap.appendChild(img);
 const info = document.createElement('div');
-info.style.cssText = "padding:8px;line-height:1.6;font-size:0.8rem;color:#e8e0cc;";
-info.innerHTML = '<b style="color:#e6c65c;font-size:0.95rem;"></b>' +
+info.style.cssText = "padding:7px;line-height:1.55;font-size:0.72rem;color:#e8e0cc;";
+info.innerHTML = '<b style="color:#e6c65c;font-size:0.85rem;"></b>' +
   (person.time ? '<br>空班 <span class="tc"></span>' : '') +
   (person.stats ? '<br><span class="st"></span>' : '');
 info.querySelector('b').textContent = person.name + (person.price ? '　' + person.price + '單' : '');
 if (person.isNew) {
   const tag = document.createElement('span');
   tag.textContent = '新人';
-  tag.style.cssText = "margin-left:6px;padding:1px 7px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:0.72rem;font-weight:700;vertical-align:2px;";
+  tag.style.cssText = "margin-left:6px;padding:0 5px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:0.62rem;font-weight:700;vertical-align:2px;";
   info.querySelector('b').after(tag);
 }
 if (person.time) {
@@ -611,7 +612,7 @@ if (person.time) {
   person.time.split('.').forEach(function(t){
     const chip = document.createElement('span');
     chip.textContent = t.trim();
-    chip.style.cssText = "display:inline-block;margin:2px 3px 2px 0;padding:1px 7px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:0.78rem;";
+    chip.style.cssText = "display:inline-block;margin:2px 3px 2px 0;padding:0 5px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:0.65rem;";
     tc.appendChild(chip);
   });
 }
