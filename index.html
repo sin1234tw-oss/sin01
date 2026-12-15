@@ -484,14 +484,21 @@ setWeeklyTitle();
 const VENUE_NOTES = {'1':'','2':'包廂+100，看各家規定','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
   const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
-  const re = /【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
+  const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
   const hits=[]; let m;
-  while((m=re.exec(clean))!==null){ hits.push({name:(m[1]||m[3]||'').trim(), index:m.index, end:re.lastIndex}); }
+  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||'').trim(), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
   hits.forEach(function(h,i){
     if(!h.name || seen[h.name]) return; seen[h.name]=1;
-    const block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length).replace(/^\s*\d{2}(?=[\s（(]|$)/,'');
-    const timeM = block.match(/🈵[^\n]*/) || block.match(/\d{1,2}(?:[-.]\d{1,2})+/) || block.match(/^\s*(\d{1,2})\s*$/m);
+    let block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length);
+    const ageM = block.match(/^\s*(\d{2})(?=[\s（(]|$)/);
+    if (ageM) {
+      const rest = block.slice(ageM[0].length);
+      const beforeStats = rest.split(/\d{3}\s*[\/.]/)[0];
+      if (/🈵|\d{1,2}(?:[-.]\d{1,2})+|^\s*\d{1,2}\s*$/m.test(beforeStats)) block = rest;
+    }
+    const timeBlock = block.replace(/\d{3}\s*[\/.]\s*\d{2}\s*[\/.]\s*[A-Ha-h]/g,'');
+    const timeM = timeBlock.match(/🈵[^\n]*/) || timeBlock.match(/人到[再在]約/) || timeBlock.match(/🈳\s*([\d\s.]+)/) || timeBlock.match(/\d{1,2}(?:[-.]\d{1,2})+/) || timeBlock.match(/(?:^|\n)\s*(\d{3,4}|\d{1,2})\s*(?:\n|$)/) || timeBlock.match(/^\s*(\d{3,4}|\d{1,2})(?=[\s\n]|$)/);
     const statM = block.match(/(\d{3})\s*[\/.]\s*(\d{2})\s*[\/.]\s*([A-Ha-h])/);
     let desc = block
       .replace(/^\s*\d{2}\s*/,'')
@@ -501,7 +508,7 @@ function parsePersons(text){
       .replace(/🈵[^\n]*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, time:timeM?timeM[0].trim().replace(/(\d{1,2})-(\d)/g,'$1$20'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
+    persons.push({name:h.name, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
   });
   return persons;
 }
@@ -537,11 +544,15 @@ const scheduleContainer = document.getElementById('dynamicSchedule');
 const imgArea = document.getElementById('dynamicImageArea');
 
 try {
+let sheetNote = "";
 if (data && data.table && data.table.rows && data.table.rows.length > 0) {
-const firstRow = data.table.rows[0];
-if (firstRow && firstRow.c) {
-const textCell = firstRow.c[0];
-scheduleContainer.textContent = (textCell && textCell.v!== null)? String(textCell.v): "今日暫無文字班表更新。";
+const rows = data.table.rows;
+const cellText = function(r){ return (r && r.c && r.c[0] && r.c[0].v !== null) ? String(r.c[0].v) : ""; };
+if (rows.length > 1 && cellText(rows[1])) {
+sheetNote = cellText(rows[0]).trim();
+scheduleContainer.textContent = cellText(rows[1]);
+} else {
+scheduleContainer.textContent = cellText(rows[0]) || "今日暫無文字班表更新。";
 }
 } else {
 scheduleContainer.textContent = "今日暫無文字班表更新。";
@@ -550,7 +561,7 @@ scheduleContainer.textContent = "今日暫無文字班表更新。";
 const scheduleText = scheduleContainer.textContent || "";
 const persons = parsePersons(scheduleText);
 const noteBox = document.getElementById('venueNote');
-const note = VENUE_NOTES[githubFolderNumber] || "";
+const note = sheetNote || VENUE_NOTES[githubFolderNumber] || "";
 noteBox.textContent = note;
 noteBox.style.display = note ? "block" : "none";
 const missingBox = document.getElementById('missingPhotos');
@@ -599,6 +610,9 @@ card.appendChild(photoWrap);
 card.appendChild(info);
 imgArea.appendChild(card);
 });
+} else if (!scheduleText.trim() || scheduleText.trim() === "班表更新中") {
+scheduleContainer.style.display = "block";
+scheduleContainer.textContent = "班表更新中";
 } else {
 scheduleContainer.style.display = "block";
 const maxPhotos = 150;

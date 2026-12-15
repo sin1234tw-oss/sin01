@@ -67,14 +67,21 @@ function goBack(){document.getElementById('detail').style.display='none';documen
 const VENUE_NOTES = {'1':'','2':'包廂+100，看各家規定','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
   const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
-  const re = /【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
+  const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
   const hits=[]; let m;
-  while((m=re.exec(clean))!==null){ hits.push({name:(m[1]||m[3]||'').trim(), index:m.index, end:re.lastIndex}); }
+  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||'').trim(), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
   hits.forEach(function(h,i){
     if(!h.name || seen[h.name]) return; seen[h.name]=1;
-    const block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length).replace(/^\s*\d{2}(?=[\s（(]|$)/,'');
-    const timeM = block.match(/🈵[^\n]*/) || block.match(/\d{1,2}(?:[-.]\d{1,2})+/) || block.match(/^\s*(\d{1,2})\s*$/m);
+    let block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length);
+    const ageM = block.match(/^\s*(\d{2})(?=[\s（(]|$)/);
+    if (ageM) {
+      const rest = block.slice(ageM[0].length);
+      const beforeStats = rest.split(/\d{3}\s*[\/.]/)[0];
+      if (/🈵|\d{1,2}(?:[-.]\d{1,2})+|^\s*\d{1,2}\s*$/m.test(beforeStats)) block = rest;
+    }
+    const timeBlock = block.replace(/\d{3}\s*[\/.]\s*\d{2}\s*[\/.]\s*[A-Ha-h]/g,'');
+    const timeM = timeBlock.match(/🈵[^\n]*/) || timeBlock.match(/人到[再在]約/) || timeBlock.match(/🈳\s*([\d\s.]+)/) || timeBlock.match(/\d{1,2}(?:[-.]\d{1,2})+/) || timeBlock.match(/(?:^|\n)\s*(\d{3,4}|\d{1,2})\s*(?:\n|$)/) || timeBlock.match(/^\s*(\d{3,4}|\d{1,2})(?=[\s\n]|$)/);
     const statM = block.match(/(\d{3})\s*[\/.]\s*(\d{2})\s*[\/.]\s*([A-Ha-h])/);
     let desc = block
       .replace(/^\s*\d{2}\s*/,'')
@@ -84,7 +91,7 @@ function parsePersons(text){
       .replace(/🈵[^\n]*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, time:timeM?timeM[0].trim().replace(/(\d{1,2})-(\d)/g,'$1$20'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
+    persons.push({name:h.name, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
   });
   return persons;
 }
@@ -105,13 +112,16 @@ function fetchShopTab(tabName,folderNum){
 function googleTabCallback(data){
   const box=document.getElementById('dSchedule'),area=document.getElementById('dImages');
   try{
+    let sheetNote='';
     if(data&&data.table&&data.table.rows&&data.table.rows.length>0){
-      const c=data.table.rows[0].c;
-      box.textContent=(c&&c[0]&&c[0].v!==null)?String(c[0].v):'今日暫無文字班表更新。';
+      const rows=data.table.rows;
+      const cellText=r=>(r&&r.c&&r.c[0]&&r.c[0].v!==null)?String(r.c[0].v):'';
+      if(rows.length>1&&cellText(rows[1])){sheetNote=cellText(rows[0]).trim();box.textContent=cellText(rows[1]);}
+      else box.textContent=cellText(rows[0])||'今日暫無文字班表更新。';
     }else box.textContent='今日暫無文字班表更新。';
     const persons=parsePersons(box.textContent||'');
     const noteBox=document.getElementById('dNote');
-    const note=VENUE_NOTES[folder]||'';
+    const note=sheetNote||VENUE_NOTES[folder]||'';
     noteBox.textContent=note;noteBox.style.display=note?'block':'none';
     const missing=[];const missingBox=document.getElementById('dMissing');
     if(persons.length){
@@ -137,6 +147,8 @@ function googleTabCallback(data){
         if(person.desc)info.querySelector('.ds').textContent=person.desc;
         card.appendChild(pw);card.appendChild(info);area.appendChild(card);
       });
+    }else if(!box.textContent.trim()||box.textContent.trim()==='班表更新中'){
+      box.style.display='block';box.textContent='班表更新中';
     }else{
       box.style.display='block';
       for(let i=1;i<=150;i++){
