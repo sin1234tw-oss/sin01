@@ -486,7 +486,7 @@ function parsePersons(text){
   const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
   const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
   const hits=[]; let m;
-  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||'').trim(), index:m.index, end:re.lastIndex}); }
+  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||'').trim(), price:(m[1]||m[4]||''), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
   hits.forEach(function(h,i){
     if(!h.name || seen[h.name]) return; seen[h.name]=1;
@@ -510,9 +510,10 @@ function parsePersons(text){
       .replace(/[<>]/g,'')
       .replace(/\d{1,2}(?:[-.]\d{1,2})+/g,'')
       .replace(/🈵[^\n]*/g,'')
+      .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
+    persons.push({name:h.name, price:h.price||((block.match(/^\s*(\d{2})(?=[\s\n（(]|$)/)||[])[1]||''), time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
   });
   return persons;
 }
@@ -596,9 +597,8 @@ const info = document.createElement('div');
 info.style.cssText = "padding:8px;line-height:1.6;font-size:0.8rem;color:#e8e0cc;";
 info.innerHTML = '<b style="color:#e6c65c;font-size:0.95rem;"></b>' +
   (person.time ? '<br>空班 <span class="tc"></span>' : '') +
-  (person.stats ? '<br><span class="st"></span>' : '') +
-  (person.desc ? '<br><span class="ds" style="color:#999;"></span>' : '');
-info.querySelector('b').textContent = person.name;
+  (person.stats ? '<br><span class="st"></span>' : '');
+info.querySelector('b').textContent = person.name + (person.price ? '　' + person.price + '單' : '');
 if (person.time) {
   const tc = info.querySelector('.tc');
   person.time.split('.').forEach(function(t){
@@ -609,7 +609,6 @@ if (person.time) {
   });
 }
 if (person.stats) info.querySelector('.st').textContent = person.stats;
-if (person.desc) info.querySelector('.ds').textContent = person.desc;
 card.appendChild(photoWrap);
 card.appendChild(info);
 imgArea.appendChild(card);
