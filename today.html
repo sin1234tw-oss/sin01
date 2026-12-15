@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>各館當日動態</title>
+<style>
+body{background:radial-gradient(circle at 50% -10%,#211a10 0%,#0b0b0b 48%,#050505 100%);color:#ece5d3;font-family:"PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;margin:0;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:0 24px 24px;box-sizing:border-box;letter-spacing:.03em}
+.wrap{width:100%;max-width:430px}
+h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:64px 0 12px;font-size:2.1rem;font-weight:600;text-align:center;color:#ead9ab;letter-spacing:8px;text-indent:8px}
+.sub{text-align:center;color:#a68d55;font-size:.66rem;letter-spacing:5px;text-indent:5px;margin-bottom:44px}
+.sub::after{content:"";display:block;width:36px;height:1px;background:#c9a227;margin:20px auto 0}
+.date{text-align:center;color:#e6c65c;font-size:1rem;letter-spacing:3px;margin-bottom:18px}
+.list{border-top:1px solid rgba(201,162,39,.22)}
+.item{display:flex;align-items:center;gap:18px;padding:20px 2px;border-bottom:1px solid rgba(201,162,39,.16);cursor:pointer}
+.item:active{background:rgba(201,162,39,.09)}
+.idx{color:#a68d55;font-size:.72rem;letter-spacing:2px;width:28px}
+.name{flex:1;color:#f2ead8;font-size:1.08rem;letter-spacing:4px}
+.arrow{color:#c9a227;font-size:1.45rem;font-weight:300}
+#detail{display:none}
+.back{color:#e6c65c;font-size:.95rem;letter-spacing:2px;cursor:pointer;padding:8px 0 18px}
+.dtitle{font-family:"Noto Serif TC","Songti TC",serif;color:#ead9ab;font-size:1.35rem;font-weight:600;letter-spacing:3px;border-bottom:1px solid rgba(201,162,39,.2);padding-bottom:16px;margin-bottom:20px}
+.schedule{white-space:pre-wrap;word-break:break-all;background:#111;padding:18px;border-radius:10px;border:1px solid rgba(201,162,39,.14);font-size:1rem;line-height:1.85;color:#f0e8d5;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+@media(min-width:400px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+.imgwrap{position:relative;aspect-ratio:1/1;cursor:pointer;border-radius:6px;border:1px solid rgba(201,162,39,.15);background:#0d0d0d;overflow:hidden}
+.imgwrap img{width:100%;height:100%;object-fit:contain;display:block}
+.badge{position:absolute;bottom:2px;right:2px;background:rgba(0,0,0,.72);color:#e8d5a3;border-radius:3px;padding:1px 3px;font-size:.6rem}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.98);z-index:2000;justify-content:center;align-items:center;cursor:zoom-out}
+.lightbox img{max-width:95%;max-height:92vh;object-fit:contain;border:1px solid rgba(201,162,39,.5);border-radius:8px}
+.footer{font-size:.72rem;color:#6f6250;letter-spacing:4px;margin-top:auto;padding:48px 0 16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <h1>各館當日動態</h1>
+    <div class="sub">TODAY'S SCHEDULE</div>
+    <div class="date" id="todayDate"></div>
+    <div class="list">
+      <div class="item" onclick="fetchShopTab('1館-夏威夷','1')"><span class="idx">01</span><span class="name">1館 - 夏威夷</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('2館-沐湯會','2')"><span class="idx">02</span><span class="name">2館 - 沐湯會</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('3館-愛寶','3')"><span class="idx">03</span><span class="name">3館 - 愛寶</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('4館-建置中','4')"><span class="idx">04</span><span class="name">4館 - 建置中</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('5館-潘朵拉','5')"><span class="idx">05</span><span class="name">5館 - 潘朵拉</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('6館-手中情','6')"><span class="idx">06</span><span class="name">6館 - 手中情</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('7館-樂鑽','7')"><span class="idx">07</span><span class="name">7館 - 樂鑽</span><span class="arrow">›</span></div>
+    </div>
+  </div>
+  <div id="detail">
+    <div class="back" onclick="goBack()">‹ 返回各館</div>
+    <div class="dtitle" id="dTitle"></div>
+    <div class="schedule" id="dSchedule">即時資料庫安全連線中...</div>
+    <div class="grid" id="dImages"></div>
+  </div>
+  <div class="footer">SIN 製作</div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><img id="lightboxImg" alt="原圖放大"></div>
+<script>
+const SPREADSHEET_ID='1i0yb8gEWBHBJaY6KGtc_NasIC6oe5XUBx9wwoO3_MiM';
+let folder='1';
+function fmtToday(){const t=new Date();const w=["週日","週一","週二","週三","週四","週五","週六"];return `${t.getMonth()+1}/${t.getDate()} ${w[t.getDay()]}`;}
+document.getElementById('todayDate').textContent=fmtToday();
+function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
+function fetchShopTab(tabName,folderNum){
+  folder=folderNum;
+  document.getElementById('home').style.display='none';
+  document.getElementById('detail').style.display='block';
+  window.scrollTo(0,0);
+  document.getElementById('dTitle').textContent=tabName+' ('+fmtToday()+')';
+  document.getElementById('dSchedule').textContent='即時資料庫安全連線中...';
+  document.getElementById('dImages').innerHTML='';
+  const old=document.getElementById('jsonp');if(old)old.remove();
+  const s=document.createElement('script');s.id='jsonp';
+  s.src=`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&sheet=${encodeURIComponent(tabName)}&cachebust=`+Date.now();
+  document.body.appendChild(s);
+}
+function googleTabCallback(data){
+  const box=document.getElementById('dSchedule'),area=document.getElementById('dImages');
+  try{
+    if(data&&data.table&&data.table.rows&&data.table.rows.length>0){
+      const c=data.table.rows[0].c;
+      box.textContent=(c&&c[0]&&c[0].v!==null)?String(c[0].v):'今日暫無文字班表更新。';
+    }else box.textContent='今日暫無文字班表更新。';
+    for(let i=1;i<=150;i++){
+      const url=`https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folder}/${i}.jpg`;
+      const w=document.createElement('div');w.className='imgwrap';
+      w.onclick=()=>{document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').style.display='flex';};
+      const img=document.createElement('img');img.src=url;img.loading='lazy';img.onerror=()=>w.remove();
+      const b=document.createElement('div');b.className='badge';b.textContent='🔍';
+      w.appendChild(img);w.appendChild(b);area.appendChild(w);
+    }
+  }catch(e){box.textContent='讀取資料失敗，請檢查資料連結。';}
+}
+</script>
+</body>
+</html>
