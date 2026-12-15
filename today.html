@@ -52,18 +52,43 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:64px 0 12px;f
   <div id="detail">
     <div class="back" onclick="goBack()">‹ 返回各館</div>
     <div class="dtitle" id="dTitle"></div>
-    <div class="schedule" id="dSchedule">即時資料庫安全連線中...</div>
+    <div id="dNote" style="display:none;margin-bottom:12px;padding:10px 12px;border:1px solid rgba(201,162,39,.4);border-radius:6px;color:#e6c65c;font-size:.95rem;text-align:center"></div><div class="schedule" id="dSchedule">即時資料庫安全連線中...</div>
     <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div>
   </div>
   <div class="footer">SIN 製作</div>
 </div>
-<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><div class="lightbox-close">✕</div><img id="lightboxImg" alt="原圖放大"></div>
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><div class="lightbox-close">✕</div><div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:13px 34px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:1.05rem;font-weight:700;z-index:2001;cursor:pointer">✕ 關閉</div><img id="lightboxImg" alt="原圖放大"></div>
 <script>
 const SPREADSHEET_ID='1i0yb8gEWBHBJaY6KGtc_NasIC6oe5XUBx9wwoO3_MiM';
 let folder='1';
 function fmtToday(){const t=new Date();const w=["週日","週一","週二","週三","週四","週五","週六"];return `${t.getMonth()+1}/${t.getDate()} ${w[t.getDay()]}`;}
 document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
+const VENUE_NOTES = {'1':'','2':'包廂+100，看各家規定','3':'','4':'','5':'','6':'','7':'','8':''};
+function parsePersons(text){
+  const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
+  const re = /【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
+  const hits=[]; let m;
+  while((m=re.exec(clean))!==null){ hits.push({name:(m[1]||m[3]||'').trim(), index:m.index, end:re.lastIndex}); }
+  const persons=[]; const seen={};
+  hits.forEach(function(h,i){
+    if(!h.name || seen[h.name]) return; seen[h.name]=1;
+    const block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length).replace(/^\s*\d{2}(?=[\s（(]|$)/,'');
+    const timeM = block.match(/🈵[^\n]*/) || block.match(/\d{1,2}(?:[-.]\d{1,2})+/) || block.match(/^\s*(\d{1,2})\s*$/m);
+    const statM = block.match(/(\d{3})\s*[\/.]\s*(\d{2})\s*[\/.]\s*([A-Ha-h])/);
+    let desc = block
+      .replace(/^\s*\d{2}\s*/,'')
+      .replace(/[（(]原[^）)]*[）)]/g,'')
+      .replace(/\d{3}\s*[\/.]\s*\d{2}\s*[\/.]\s*[A-Ha-h]/g,'')
+      .replace(/\d{1,2}(?:[-.]\d{1,2})+/g,'')
+      .replace(/🈵[^\n]*/g,'')
+      .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
+      .slice(0,2).join(' ');
+    persons.push({name:h.name, time:timeM?timeM[0].trim().replace(/(\d{1,2})-(\d)/g,'$1$20'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
+  });
+  return persons;
+}
+
 function fetchShopTab(tabName,folderNum){
   folder=folderNum;
   document.getElementById('home').style.display='none';
@@ -84,17 +109,44 @@ function googleTabCallback(data){
       const c=data.table.rows[0].c;
       box.textContent=(c&&c[0]&&c[0].v!==null)?String(c[0].v):'今日暫無文字班表更新。';
     }else box.textContent='今日暫無文字班表更新。';
-    const names=[];const nameRe=/【([^】]{1,12})】|\(\d{2}\)\s*([^\s（(]{1,8})/g;let nm;
-    while((nm=nameRe.exec(box.textContent||''))!==null){const n=(nm[1]||nm[2]||'').trim();if(n&&names.indexOf(n)===-1)names.push(n);}
+    const persons=parsePersons(box.textContent||'');
+    const noteBox=document.getElementById('dNote');
+    const note=VENUE_NOTES[folder]||'';
+    noteBox.textContent=note;noteBox.style.display=note?'block':'none';
     const missing=[];const missingBox=document.getElementById('dMissing');
-    const urls=names.length?names.map(n=>'https://sin1234tw-oss.github.io/sin05/'+folder+'/'+encodeURIComponent(n)+'.jpg'):Array.from({length:150},(_,i)=>`https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folder}/${i+1}.jpg`);
-    urls.forEach((url,idx)=>{
-      const w=document.createElement('div');w.className='imgwrap';
-      w.onclick=()=>{document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').style.display='flex';};
-      const img=document.createElement('img');img.src=url;img.loading='lazy';img.onerror=()=>{w.remove();if(names.length){missing.push(names[idx]);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');}};
-      const b=document.createElement('div');b.className='badge';b.textContent='🔍';
-      w.appendChild(img);w.appendChild(b);area.appendChild(w);
-    });
+    if(persons.length){
+      box.style.display='none';
+      area.style.gridTemplateColumns='1fr 1fr';
+      persons.forEach(function(person){
+        const url='https://sin1234tw-oss.github.io/sin05/'+folder+'/'+encodeURIComponent(person.name)+'.jpg';
+        const card=document.createElement('div');
+        card.style.cssText='border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111';
+        const pw=document.createElement('div');
+        pw.style.cssText='aspect-ratio:1/1;background:#1c1c1c;cursor:pointer';
+        pw.onclick=()=>{document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').style.display='flex';};
+        const img=document.createElement('img');img.src=url;img.loading='lazy';
+        img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+        img.onerror=()=>{pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">暫無照片</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
+        pw.appendChild(img);
+        const info=document.createElement('div');
+        info.style.cssText='padding:8px;line-height:1.6;font-size:.8rem;color:#e8e0cc';
+        info.innerHTML='<b style="color:#e6c65c;font-size:.95rem"></b>'+(person.time?'<br>空班 <span class="tc"></span>':'')+(person.stats?'<br><span class="st"></span>':'')+(person.desc?'<br><span class="ds" style="color:#999"></span>':'');
+        info.querySelector('b').textContent=person.name;
+        if(person.time){const tc=info.querySelector('.tc');person.time.split('.').forEach(function(t){const chip=document.createElement('span');chip.textContent=t.trim();chip.style.cssText='display:inline-block;margin:2px 3px 2px 0;padding:1px 7px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.78rem';tc.appendChild(chip);});}
+        if(person.stats)info.querySelector('.st').textContent=person.stats;
+        if(person.desc)info.querySelector('.ds').textContent=person.desc;
+        card.appendChild(pw);card.appendChild(info);area.appendChild(card);
+      });
+    }else{
+      box.style.display='block';
+      for(let i=1;i<=150;i++){
+        const url=`https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folder}/${i}.jpg`;
+        const w=document.createElement('div');w.className='imgwrap';
+        w.onclick=()=>{document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').style.display='flex';};
+        const img=document.createElement('img');img.src=url;img.loading='lazy';img.onerror=()=>w.remove();
+        w.appendChild(img);area.appendChild(w);
+      }
+    }
   }catch(e){box.textContent='讀取資料失敗，請檢查資料連結。';}
 }
 </script>
