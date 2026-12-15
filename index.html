@@ -483,14 +483,15 @@ setWeeklyTitle();
 /* 1. 當日動態 (自動帶入日期) */
 const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
-  const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
-  const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
+  const clean = String(text||'').replace(/\(new\)/gi,'(新人)').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
+  const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})|(?:\(new\)|\(新人\))\s*([^\s（(【]{1,8})|^\s*([^\s（(【]{1,8})\s+(\d{2})單/gm;
   const hits=[]; let m;
-  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||'').trim(), price:(m[1]||m[4]||''), index:m.index, end:re.lastIndex}); }
+  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim(), price:(m[1]||m[4]||m[8]||''), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
   hits.forEach(function(h,i){
     if(!h.name || seen[h.name]) return; seen[h.name]=1;
     let block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length);
+    const priceFallback = (block.match(/^\s*(\d{2})(?:單|(?=[\s\n（(]|$))/)||[])[1]||'';
     const ageM = block.match(/^\s*(\d{2})(?=[\s（(]|$)/);
     if (ageM) {
       const rest = block.slice(ageM[0].length);
@@ -513,7 +514,7 @@ function parsePersons(text){
       .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, price:h.price||((block.match(/^\s*(\d{2})(?=[\s\n（(]|$)/)||[])[1]||''), time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
+    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)+block.slice(0,40)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
   });
   return persons;
 }
@@ -599,6 +600,12 @@ info.innerHTML = '<b style="color:#e6c65c;font-size:0.95rem;"></b>' +
   (person.time ? '<br>空班 <span class="tc"></span>' : '') +
   (person.stats ? '<br><span class="st"></span>' : '');
 info.querySelector('b').textContent = person.name + (person.price ? '　' + person.price + '單' : '');
+if (person.isNew) {
+  const tag = document.createElement('span');
+  tag.textContent = '新人';
+  tag.style.cssText = "margin-left:6px;padding:1px 7px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:0.72rem;font-weight:700;vertical-align:2px;";
+  info.querySelector('b').after(tag);
+}
 if (person.time) {
   const tc = info.querySelector('.tc');
   person.time.split('.').forEach(function(t){
