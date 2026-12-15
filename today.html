@@ -82,8 +82,10 @@ function googleTabCallback(data){
       const c=data.table.rows[0].c;
       box.textContent=(c&&c[0]&&c[0].v!==null)?String(c[0].v):'今日暫無文字班表更新。';
     }else box.textContent='今日暫無文字班表更新。';
-    for(let i=1;i<=150;i++){
-      const url=`https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folder}/${i}.jpg`;
+    const names=[];const nameRe=/【([^】]{1,12})】|\(\d{2}\)\s*([^\s（(]{1,8})/g;let nm;
+    while((nm=nameRe.exec(box.textContent||''))!==null){const n=(nm[1]||nm[2]||'').trim();if(n&&names.indexOf(n)===-1)names.push(n);}
+    const urls=names.length?names.map(n=>'https://sin1234tw-oss.github.io/sin05/'+folder+'/'+encodeURIComponent(n)+'.jpg'):Array.from({length:150},(_,i)=>`https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folder}/${i+1}.jpg`);
+    for(const url of urls){
       const w=document.createElement('div');w.className='imgwrap';
       w.onclick=()=>{document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').style.display='flex';};
       const img=document.createElement('img');img.src=url;img.loading='lazy';img.onerror=()=>w.remove();

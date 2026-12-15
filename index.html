@@ -75,7 +75,7 @@
 
         /* 選單容器 */
         .menu-container { width: 100%; max-width: 430px; display: flex; flex-direction: column; border-top: 1px solid rgba(201, 162, 39, 0.22); }
-
+        
         /* 按鈕進化：黑金奢華外殼 */
         .menu-btn {
             background: transparent;
@@ -96,7 +96,7 @@
         .menu-btn:active { background: rgba(201, 162, 39, 0.09); }
         .btn-text { color: #f2ead8; font-size: 1.08rem; font-weight: 500; letter-spacing: 4px; }
         .btn-arrow { color: #c9a227; font-size: 1.45rem; font-weight: 300; line-height: 1; }
-
+        
         /* 奢華彈窗核心結構（毛玻璃透光質感，黑金色調） */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; }
         .modal-content {
@@ -116,7 +116,7 @@
             box-sizing: border-box;
         }
         .close-btn { position: absolute; top: 12px; right: 18px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
-
+        
         /* 彈窗子分頁與卡片樣式 */
         .modal-title-header { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; text-align: left; color: #ead9ab; font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 24px; letter-spacing: 4px; border-bottom: 1px solid rgba(201, 162, 39, 0.2); padding-bottom: 16px; padding-right: 36px; }
         .sub-menu-container { display: flex; flex-direction: column; margin-top: 5px; border-top: 1px solid rgba(201, 162, 39, 0.16); }
@@ -136,10 +136,10 @@
         }
         .sub-menu-btn:hover { background: rgba(201, 162, 39, 0.05); color: #ead9ab; padding-left: 8px; }
         .sub-menu-btn:active { background: rgba(201, 162, 39, 0.1); }
-
+        
         /* 班表文字框：岩石鑿刻透光感 */
         .schedule-text { white-space: pre-wrap; word-break: break-all; background: #111111; padding: 18px; border-radius: 10px; border: 1px solid rgba(201, 162, 39, 0.14); font-size: 1rem; line-height: 1.85; color: #f0e8d5; margin-bottom: 20px; }
-
+        
         /* 聯繫窗口專屬卡片 */
         .contact-card { background: transparent; border: none; padding: 8px 0 4px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
         .contact-id { font-size: 1.4rem; color: #f0e8d5; font-weight: 600; letter-spacing: 2px; padding: 10px 26px; border-radius: 8px; border: 1px solid rgba(201, 162, 39, 0.35); }
@@ -157,7 +157,7 @@
         @media (min-width: 400px) {
             .multi-column-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } 
         }
-
+        
         /* 照片外框：固定正方形區域 */
         .img-wrapper {
             position: relative;
@@ -172,7 +172,7 @@
         }
         .img-wrapper:hover { border-color: rgba(201, 162, 39, 0.55); z-index: 5; }
         .img-wrapper:active { transform: scale(0.96); }
-
+        
         /* 照片本體 */
         .schedule-image { 
             width: 100%; 
@@ -215,10 +215,10 @@
         .closing-line { text-align: center; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; color: #cbb27a; font-size: 0.98rem; letter-spacing: 2px; line-height: 1.9; padding: 10px 0 4px; }
         .closing-line strong { color: #e6c65c; font-weight: 700; }
         .highlight-gold { color: #f0e8d5; font-weight: 600; font-size: 1rem; display: inline-block; }
-
+        
         /* 金色突出強調文字 */
         .highlight-neon { color: #e6c65c; font-weight: 700; font-size: 1.3rem; display: inline-block; letter-spacing: 1px; }
-
+        
         .sub-text { color: #9a865f; font-size: 0.9rem; display: block; margin-top: 5px; }
         .custom-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent); margin: 6px 0; }
         .mode-section { display: flex; flex-direction: column; gap: 10px; }
@@ -254,7 +254,7 @@
             <span class="menu-label"><span class="btn-text">本週各館報班</span><span class="menu-en">Weekly Schedule</span></span>
             <span class="btn-arrow">›</span>
         </div>
-
+        
         <div class="menu-btn" onclick="openModal('shopLocationModal')">
             <span class="menu-index">04</span>
             <span class="menu-label"><span class="btn-text">各館位置</span><span class="menu-en">Locations</span></span>
@@ -505,10 +505,25 @@ scheduleContainer.textContent = (textCell && textCell.v!== null)? String(textCel
 scheduleContainer.textContent = "今日暫無文字班表更新。";
 }
 
+const scheduleText = scheduleContainer.textContent || "";
+const names = [];
+const nameRe = /【([^】]{1,12})】|\(\d{2}\)\s*([^\s（(]{1,8})/g;
+let nm;
+while ((nm = nameRe.exec(scheduleText)) !== null) {
+const n = (nm[1] || nm[2] || "").trim();
+if (n && names.indexOf(n) === -1) names.push(n);
+}
+if (names.length > 0) {
+names.forEach(function(n) {
+const imgUrl = "https://sin1234tw-oss.github.io/sin05/" + githubFolderNumber + "/" + encodeURIComponent(n) + ".jpg";
+createImageElement(imgUrl, imgArea);
+});
+} else {
 const maxPhotos = 150;
 for (let i = 1; i <= maxPhotos; i++) {
 const imgUrl = `https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${githubFolderNumber}/${i}.jpg`;
 createImageElement(imgUrl, imgArea);
+}
 }
 } catch (e) {
 console.error(e);
