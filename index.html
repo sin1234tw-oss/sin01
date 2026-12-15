@@ -629,7 +629,7 @@ scheduleContainer.style.display = "block";
 const maxPhotos = 150;
 for (let i = 1; i <= maxPhotos; i++) {
 const imgUrl = `https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${githubFolderNumber}/${i}.jpg`;
-createImageElement(imgUrl, imgArea);
+createImageElement(imgUrl, imgArea, null, true);
 }
 }
 } catch (e) {
@@ -658,19 +658,21 @@ openModal('shopDetailModal');
 const maxPhotos = 100;
 for (let i = 1; i <= maxPhotos; i++) {
 const imgUrl = `https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folderName}/${i}.jpg`;
-createImageElement(imgUrl, imgArea);
+createImageElement(imgUrl, imgArea, null, true);
 }
 }
 
 /* 通用無損網格渲染元件 */
-function createImageElement(url, container, onMissing) {
+function createImageElement(url, container, onMissing, fullSize) {
 const wrapper = document.createElement('div');
 wrapper.className = 'img-wrapper';
+if (fullSize) wrapper.style.aspectRatio = 'auto';
 wrapper.onclick = function() { openLightbox(url);};
 
 const img = document.createElement('img');
 img.src = url;
 img.className = 'schedule-image';
+if (fullSize) { img.style.height = 'auto'; img.style.objectFit = 'contain'; }
 img.loading = 'lazy';
 img.onerror = function() { wrapper.remove(); if (onMissing) onMissing(); };
 
