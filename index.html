@@ -399,12 +399,12 @@
         </div>
     </div>
 
-    <div id="shopDetailModal" class="modal">
-        <div class="modal-content">
+    <div id="shopDetailModal" class="modal" style="background:radial-gradient(circle at 50% -10%,#211a10 0%,#0b0b0b 48%,#050505 100%);backdrop-filter:none;">
+        <div class="modal-content" style="background:transparent;border:none;margin:0 auto;padding:24px;width:100%;max-width:560px;max-height:100vh;box-sizing:border-box;">
             <span class="close-btn" onclick="closeShopDetail()">×</span>
             <div style="display:flex;gap:10px;margin-bottom:14px;">
                 <button onclick="closeShopDetail()" style="flex:1;padding:12px;background:transparent;border:1px solid rgba(201,162,39,.6);border-radius:6px;color:#e6c65c;font-size:1rem;cursor:pointer;">‹ 返回上一頁</button>
-                <button onclick="goHome()" style="flex:1;padding:12px;background:#c9a227;border:none;border-radius:6px;color:#0a0a0a;font-size:1rem;font-weight:700;cursor:pointer;">回主選單</button>
+                <button onclick="goHome()" style="flex:1;padding:12px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.4);border-radius:6px;color:#e6c65c;font-size:1rem;cursor:pointer;">回主選單</button>
             </div>
             <div id="dynamicShopTitle" class="modal-title-header">館別名稱</div>
             <div id="venueNote" style="display:none;margin-bottom:12px;padding:10px 12px;border:1px solid rgba(201,162,39,.4);border-radius:6px;color:#e6c65c;font-size:0.95rem;text-align:center;"></div>
@@ -476,7 +476,7 @@ return { monday, sunday };
 function setWeeklyTitle() {
 const { monday, sunday } = getWeekRange();
 const fmt = d => `${d.getMonth() + 1}月${d.getDate()}號`;
-document.getElementById('weeklyTitle').innerHTML = `本週報班 <span style="font-size: 0.85rem; color: #a68d55; letter-spacing: 1px;">(${fmt(monday)}-${fmt(sunday)})</span>`;
+document.getElementById('weeklyTitle').innerHTML = `本週報班<div style="font-size: 0.85rem; color: #a68d55; letter-spacing: 1px; margin-top:4px;">(${fmt(monday)}-${fmt(sunday)})</div>`;
 }
 setWeeklyTitle();
 
@@ -525,7 +525,7 @@ closeModal('shopMenuModal');
 githubFolderNumber = folderNum;
 
 const dateSuffix = getFormattedToday();
-document.getElementById('dynamicShopTitle').innerHTML = tabName + ' <span style="font-size:0.65em;color:#a68d55;">' + dateSuffix.trim() + '</span>';
+document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>';
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
@@ -642,7 +642,7 @@ scheduleContainer.textContent = "讀取資料失敗，請檢查資料連結。";
 function fetchWeeklyPhotos(tabName, folderName) {
 currentParentModal = 'weeklyScheduleMenuModal'; // 註記來源為「本週各館報班」
 closeModal('weeklyScheduleMenuModal');
-document.getElementById('dynamicShopTitle').innerText = tabName + " ｜ 本週報班動態";
+document.getElementById('dynamicShopTitle').innerText = tabName + " ｜ 本週報班班表";
 document.getElementById('dynamicSchedule').style.display = "none";
 
 const imgArea = document.getElementById('dynamicImageArea');

@@ -107,7 +107,7 @@ function fetchShopTab(tabName,folderNum){
   document.getElementById('home').style.display='none';
   document.getElementById('detail').style.display='block';
   window.scrollTo(0,0);
-  document.getElementById('dTitle').innerHTML=tabName+' <span style="font-size:.65em;color:#a68d55">('+fmtToday()+')</span>';
+  document.getElementById('dTitle').innerHTML=tabName+'<div style="font-size:.65em;color:#a68d55;margin-top:4px">('+fmtToday()+')</div>';
   document.getElementById('dSchedule').textContent='即時資料庫安全連線中...';
   document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';
   const old=document.getElementById('jsonp');if(old)old.remove();
