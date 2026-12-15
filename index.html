@@ -481,7 +481,7 @@ document.getElementById('weeklyTitle').innerHTML = `本週報班 <span style="fo
 setWeeklyTitle();
 
 /* 1. 當日動態 (自動帶入日期) */
-const VENUE_NOTES = {'1':'','2':'包廂+100，看各家規定','3':'','4':'','5':'','6':'','7':'','8':''};
+const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
   const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
   const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
@@ -552,10 +552,10 @@ if (rows.length > 1 && cellText(rows[1])) {
 sheetNote = cellText(rows[0]).trim();
 scheduleContainer.textContent = cellText(rows[1]);
 } else {
-scheduleContainer.textContent = cellText(rows[0]) || "今日暫無文字班表更新。";
+scheduleContainer.textContent = cellText(rows[0]) || "等待更新中";
 }
 } else {
-scheduleContainer.textContent = "今日暫無文字班表更新。";
+scheduleContainer.textContent = "等待更新中";
 }
 
 const scheduleText = scheduleContainer.textContent || "";
@@ -581,7 +581,7 @@ photoWrap.style.cssText = "aspect-ratio:1/1;background:#1c1c1c;cursor:pointer;";
 photoWrap.onclick = function(){ openLightbox(imgUrl); };
 const img = document.createElement('img');
 img.src = imgUrl; img.loading = 'lazy';
-img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
+img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
 img.onerror = function(){
   photoWrap.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:0.85rem;">暫無照片</div>';
   missing.push(person.name);
@@ -612,7 +612,7 @@ imgArea.appendChild(card);
 });
 } else if (!scheduleText.trim() || scheduleText.trim() === "班表更新中") {
 scheduleContainer.style.display = "block";
-scheduleContainer.textContent = "班表更新中";
+scheduleContainer.textContent = "等待更新中";
 } else {
 scheduleContainer.style.display = "block";
 const maxPhotos = 150;

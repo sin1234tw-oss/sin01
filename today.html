@@ -64,7 +64,7 @@ let folder='1';
 function fmtToday(){const t=new Date();const w=["週日","週一","週二","週三","週四","週五","週六"];return `${t.getMonth()+1}/${t.getDate()} ${w[t.getDay()]}`;}
 document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
-const VENUE_NOTES = {'1':'','2':'包廂+100，看各家規定','3':'','4':'','5':'','6':'','7':'','8':''};
+const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
   const clean = String(text||'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
   const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})/g;
@@ -117,8 +117,8 @@ function googleTabCallback(data){
       const rows=data.table.rows;
       const cellText=r=>(r&&r.c&&r.c[0]&&r.c[0].v!==null)?String(r.c[0].v):'';
       if(rows.length>1&&cellText(rows[1])){sheetNote=cellText(rows[0]).trim();box.textContent=cellText(rows[1]);}
-      else box.textContent=cellText(rows[0])||'今日暫無文字班表更新。';
-    }else box.textContent='今日暫無文字班表更新。';
+      else box.textContent=cellText(rows[0])||'等待更新中';
+    }else box.textContent='等待更新中';
     const persons=parsePersons(box.textContent||'');
     const noteBox=document.getElementById('dNote');
     const note=sheetNote||VENUE_NOTES[folder]||'';
@@ -135,7 +135,7 @@ function googleTabCallback(data){
         pw.style.cssText='aspect-ratio:1/1;background:#1c1c1c;cursor:pointer';
         pw.onclick=()=>{document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').style.display='flex';};
         const img=document.createElement('img');img.src=url;img.loading='lazy';
-        img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+        img.style.cssText='width:100%;height:100%;object-fit:contain;display:block';
         img.onerror=()=>{pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">暫無照片</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
         pw.appendChild(img);
         const info=document.createElement('div');
@@ -148,7 +148,7 @@ function googleTabCallback(data){
         card.appendChild(pw);card.appendChild(info);area.appendChild(card);
       });
     }else if(!box.textContent.trim()||box.textContent.trim()==='班表更新中'){
-      box.style.display='block';box.textContent='班表更新中';
+      box.style.display='block';box.textContent='等待更新中';
     }else{
       box.style.display='block';
       for(let i=1;i<=150;i++){
