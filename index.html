@@ -501,9 +501,13 @@ function parsePersons(text){
     const timeM = timeBlock.match(/🈵[^\n]*/) || timeBlock.match(/人到[再在]約/) || timeBlock.match(/🈳\s*([\d\s.]+)/) || timeBlock.match(/\d{1,2}(?:[-.]\d{1,2})+/) || timeBlock.match(/(?:^|\n)\s*(\d{3,4}|\d{1,2})\s*(?:\n|$)/) || timeBlock.match(/^\s*(\d{3,4}|\d{1,2})(?=[\s\n]|$)/);
     const statM = block.match(/(\d{3})\s*[\/.]\s*(\d{2})\s*[\/.]\s*([A-Ha-h])/);
     let desc = block
-      .replace(/^\s*\d{2}\s*/,'')
+      .replace(/^\s*\d{2}(?![\d.\/])\s*/,'')
       .replace(/[（(]原[^）)]*[）)]/g,'')
       .replace(/\d{3}\s*[\/.]\s*\d{2}\s*[\/.]\s*[A-Ha-h]/g,'')
+      .replace(/🈳[^\n]*/g,'')
+      .replace(/^[\s.\/]*[A-Ha-h]?\s*</,'')
+      .replace(/\d+\s*\/\s*\d+\s*\/\s*[A-Ha-h]/g,'')
+      .replace(/[<>]/g,'')
       .replace(/\d{1,2}(?:[-.]\d{1,2})+/g,'')
       .replace(/🈵[^\n]*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
@@ -519,7 +523,7 @@ closeModal('shopMenuModal');
 githubFolderNumber = folderNum;
 
 const dateSuffix = getFormattedToday();
-document.getElementById('dynamicShopTitle').innerText = tabName + dateSuffix;
+document.getElementById('dynamicShopTitle').innerHTML = tabName + ' <span style="font-size:0.65em;color:#a68d55;">' + dateSuffix.trim() + '</span>';
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
