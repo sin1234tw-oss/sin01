@@ -642,14 +642,16 @@ scheduleContainer.textContent = "讀取資料失敗，請檢查資料連結。";
 function fetchWeeklyPhotos(tabName, folderName) {
 currentParentModal = 'weeklyScheduleMenuModal'; // 註記來源為「本週各館報班」
 closeModal('weeklyScheduleMenuModal');
-document.getElementById('dynamicShopTitle').innerText = tabName + " ｜ 本週報班班表";
+document.getElementById('dynamicShopTitle').innerHTML = tabName + "<div style=\"font-size:0.65em;color:#a68d55;margin-top:4px;\">本週報班班表</div>";
 document.getElementById('dynamicSchedule').style.display = "none";
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
 document.getElementById('missingPhotos').textContent = "";
 document.getElementById('venueNote').style.display = "none";
-imgArea.style.gridTemplateColumns = "";
+imgArea.style.display = "grid";
+imgArea.style.gridTemplateColumns = "1fr";
+imgArea.style.gap = "12px";
 
 openModal('shopDetailModal');
 
