@@ -559,11 +559,16 @@ const cellText = function(r){ return (r && r.c && r.c[0] && r.c[0].v !== null) ?
 if (rows.length > 1 && cellText(rows[1])) {
 sheetNote = cellText(rows[0]).trim();
 scheduleContainer.textContent = cellText(rows[1]);
+} else if (cellText(rows[0]) && parsePersons(cellText(rows[0])).length > 0) {
+// 舊格式：班表直接貼在第一格
+scheduleContainer.textContent = cellText(rows[0]);
 } else {
-scheduleContainer.textContent = cellText(rows[0]) || "等待更新中";
+// 第二格已清空（早上5點自動清）：第一格是備註，動態顯示等待更新
+sheetNote = cellText(rows[0]).trim();
+scheduleContainer.textContent = "班表等待更新中";
 }
 } else {
-scheduleContainer.textContent = "等待更新中";
+scheduleContainer.textContent = "班表等待更新中";
 }
 
 const scheduleText = scheduleContainer.textContent || "";
@@ -623,9 +628,9 @@ card.appendChild(photoWrap);
 card.appendChild(info);
 imgArea.appendChild(card);
 });
-} else if (!scheduleText.trim() || scheduleText.trim() === "班表更新中") {
+} else if (!scheduleText.trim() || scheduleText.trim() === "班表更新中" || scheduleText.trim() === "班表等待更新中" || scheduleText.trim() === "等待更新中") {
 scheduleContainer.style.display = "block";
-scheduleContainer.textContent = "等待更新中";
+scheduleContainer.textContent = "班表等待更新中";
 } else {
 scheduleContainer.style.display = "block";
 const maxPhotos = 150;

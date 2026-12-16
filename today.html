@@ -123,8 +123,9 @@ function googleTabCallback(data){
       const rows=data.table.rows;
       const cellText=r=>(r&&r.c&&r.c[0]&&r.c[0].v!==null)?String(r.c[0].v):'';
       if(rows.length>1&&cellText(rows[1])){sheetNote=cellText(rows[0]).trim();box.textContent=cellText(rows[1]);}
-      else box.textContent=cellText(rows[0])||'等待更新中';
-    }else box.textContent='等待更新中';
+      else if(cellText(rows[0])&&parsePersons(cellText(rows[0])).length)box.textContent=cellText(rows[0]);
+      else{sheetNote=cellText(rows[0]).trim();box.textContent='班表等待更新中';}
+    }else box.textContent='班表等待更新中';
     const persons=parsePersons(box.textContent||'');
     const noteBox=document.getElementById('dNote');
     const note=sheetNote||VENUE_NOTES[folder]||'';
@@ -154,8 +155,8 @@ function googleTabCallback(data){
         
         card.appendChild(pw);card.appendChild(info);area.appendChild(card);
       });
-    }else if(!box.textContent.trim()||box.textContent.trim()==='班表更新中'){
-      box.style.display='block';box.textContent='等待更新中';
+    }else if(!box.textContent.trim()||box.textContent.trim()==='班表更新中'||box.textContent.trim()==='班表等待更新中'||box.textContent.trim()==='等待更新中'){
+      box.style.display='block';box.textContent='班表等待更新中';
     }else{
       box.style.display='block';
       for(let i=1;i<=150;i++){
