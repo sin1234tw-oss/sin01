@@ -486,13 +486,13 @@ setWeeklyTitle();
 const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
   const clean = String(text||'').replace(/\(new\)/gi,'(新人)').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
-  const re = /【(\d{2})】\s*([^\s【]{1,8})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,8})|(?:\(new\)|\(新人\))\s*([^\s（(【]{1,8})|^\s*([^\s（(【]{1,8})\s+(\d{2})單/gm;
+  const re = /【(\d{2})】\s*([^\s【（(]{1,12})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,12})|(?:\(new\)|\(新人\))\s*([^\s（(【]{1,12})|^\s*([^\s（(【]{1,12})\s+(\d{2})單/gm;
   const hits=[]; let m;
-  while((m=re.exec(clean))!==null){ hits.push({name:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim(), price:(m[1]||m[4]||m[8]||''), index:m.index, end:re.lastIndex}); }
+  while((m=re.exec(clean))!==null){ hits.push({raw:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim(), name:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim().replace(/[（(]原[^）)]*[）)]?$/,'').replace(/\d{3}[./]\d{2}.*$/,'').replace(/\d{3}[./].*$/,''), price:(m[1]||m[4]||m[8]||''), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
   hits.forEach(function(h,i){
     if(!h.name || seen[h.name]) return; seen[h.name]=1;
-    let block = clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length);
+    let block = (h.raw && h.raw.length > h.name.length ? h.raw.slice(h.name.length) : '') + clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length);
     const priceFallback = (block.match(/^\s*(\d{2})(?:單|(?=[\s\n（(]|$))/)||[])[1]||'';
     const ageM = block.match(/^\s*(\d{2})(?=[\s（(]|$)/);
     if (ageM) {
@@ -516,7 +516,7 @@ function parsePersons(text){
       .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)+block.slice(0,40)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', desc:desc});
+    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)+block.slice(0,40)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
   });
   return persons;
 }
@@ -585,18 +585,28 @@ imgArea.style.display = "grid";
 imgArea.style.gridTemplateColumns = "1fr 1fr";
 imgArea.style.gap = "8px";
 imgArea.style.alignItems = "start";
+function photoUrls(name, folder){
+  var vs = [name, name.toLowerCase(), name.toUpperCase(),
+    name.charAt(0).toUpperCase() + name.slice(1).toLowerCase(),
+    name.split('').map(function(c,i){ return i%2 ? c.toLowerCase() : c.toUpperCase(); }).join(''),
+    name.split('').map(function(c,i){ return i%2 ? c.toUpperCase() : c.toLowerCase(); }).join('')];
+  return vs.filter(function(v,i){ return vs.indexOf(v) === i; })
+    .map(function(v){ return "https://sin1234tw-oss.github.io/sin05/" + folder + "/" + encodeURIComponent(v) + ".jpg"; });
+}
 const missing = [];
 persons.forEach(function(person) {
-const imgUrl = "https://sin1234tw-oss.github.io/sin05/" + githubFolderNumber + "/" + encodeURIComponent(person.name) + ".jpg";
+const urls = photoUrls(person.name, githubFolderNumber); let urlIdx = 0; let imgUrl = urls[0];
 const card = document.createElement('div');
 card.style.cssText = "border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111;";
 const photoWrap = document.createElement('div');
 photoWrap.style.cssText = "aspect-ratio:1/1;background:#1c1c1c;cursor:pointer;";
-photoWrap.onclick = function(){ openLightbox(imgUrl); };
+photoWrap.onclick = function(){ openLightbox(img.src); };
 const img = document.createElement('img');
 img.src = imgUrl; img.loading = 'lazy';
 img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
 img.onerror = function(){
+  urlIdx++;
+  if (urlIdx < urls.length){ img.src = urls[urlIdx]; return; }
   photoWrap.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:0.85rem;">暫無照片</div>';
   missing.push(person.name);
   missingBox.textContent = "缺照片（" + missing.length + "）：" + missing.join("、");
@@ -606,7 +616,8 @@ const info = document.createElement('div');
 info.style.cssText = "padding:7px;line-height:1.55;font-size:0.72rem;color:#e8e0cc;";
 info.innerHTML = '<b style="color:#e6c65c;font-size:0.85rem;"></b>' +
   (person.time ? '<br>空班 <span class="tc"></span>' : '') +
-  (person.stats ? '<br><span class="st"></span>' : '');
+  (person.stats ? '<br><span class="st"></span>' : '') +
+  (person.origin ? '<br><span class="org" style="font-size:0.62rem;color:#a99f83;"></span>' : '');
 info.querySelector('b').textContent = person.name + (person.price ? '　' + person.price + '單' : '');
 if (person.isNew) {
   const tag = document.createElement('span');
@@ -624,6 +635,7 @@ if (person.time) {
   });
 }
 if (person.stats) info.querySelector('.st').textContent = person.stats;
+if (person.origin) info.querySelector('.org').textContent = '(' + person.origin + ')';
 card.appendChild(photoWrap);
 card.appendChild(info);
 imgArea.appendChild(card);
