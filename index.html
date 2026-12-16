@@ -730,13 +730,16 @@ let reviewCtx=null;
 function reviewEl(html){const d=document.createElement('div');d.innerHTML=html;return d.firstElementChild;}
 function closeReviewOverlay(id){const e=document.getElementById(id);if(e)e.remove();}
 function probeReviews(baseUrl,name,cb){
-  const found=[];let pending=50;
-  for(let i=1;i<=50;i++){(function(n){
+  const candidates=[{n:0,file:name+'-客評.jpg'},{n:0,file:name+'-客評.png'}];
+  for(let i=1;i<=50;i++){candidates.push({n:i,file:name+'-客評'+i+'.jpg'});candidates.push({n:i,file:name+'-客評'+i+'.png'});}
+  const found={};let pending=candidates.length;
+  candidates.forEach(function(c){
     const img=new Image();
-    img.onload=function(){found.push({n:n,src:img.src});if(--pending===0)cb(found.sort((a,b)=>b.n-a.n));};
-    img.onerror=function(){if(--pending===0)cb(found.sort((a,b)=>b.n-a.n));};
-    img.src=baseUrl+encodeURIComponent(name+'-客評'+n+'.jpg');
-  })(i);}
+    img.onload=function(){if(!found[c.n])found[c.n]={n:c.n,src:img.src};
+      if(--pending===0)cb(Object.values(found).sort((a,b)=>b.n-a.n));};
+    img.onerror=function(){if(--pending===0)cb(Object.values(found).sort((a,b)=>b.n-a.n));};
+    img.src=baseUrl+encodeURIComponent(c.file);
+  });
 }
 function openReviewLightbox(ctx){
   reviewCtx=ctx;
@@ -755,7 +758,7 @@ function openReviewLightbox(ctx){
   document.body.appendChild(ov);
   ov.querySelector('#rlTitle').textContent=ctx.name;
   const big=ov.querySelector('#rlBig'),cap=ov.querySelector('#rlCap'),thumbs=ov.querySelector('#rlThumbs');
-  function setBig(src,label){big.src=src;cap.textContent=ctx.name+' · '+label;
+  function setBig(src,label){big.src=src;cap.textContent=label?ctx.name+' · '+label:ctx.name;
     thumbs.querySelectorAll('img').forEach(function(t){t.style.borderColor=t.src===src?'#e6c65c':'rgba(201,162,39,.3)';});}
   function addThumb(src,label){
     const t=document.createElement('img');t.src=src;t.alt=label;
@@ -763,7 +766,7 @@ function openReviewLightbox(ctx){
     t.onclick=function(){setBig(src,label);};t.onerror=function(){t.remove();};
     thumbs.appendChild(t);return t;
   }
-  if(ctx.mainSrc){addThumb(ctx.mainSrc,'本人照片');setBig(ctx.mainSrc,'本人照片');}
+  if(ctx.mainSrc){addThumb(ctx.mainSrc,'');setBig(ctx.mainSrc,'');}
   probeReviews(ctx.baseUrl,ctx.name,function(reviews){
     if(!document.getElementById('reviewLightbox'))return;
     if(reviews.length)ov.querySelector('#rlReviewLabel').style.display='block';
