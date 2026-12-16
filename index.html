@@ -501,7 +501,7 @@ function parsePersons(text){
       if (/🈵|\d{1,2}(?:[-.]\d{1,2})+|^\s*\d{1,2}\s*$/m.test(beforeStats)) block = rest;
     }
     const timeBlock = block.replace(/\d{3}\s*[\/.]\s*\d{2}\s*[\/.]\s*[A-Ha-h]/g,'');
-    const timeM = timeBlock.match(/🈵[^\n]*/) || timeBlock.match(/人到[再在]約/) || timeBlock.match(/🈳\s*([\d\s.]+)/) || timeBlock.match(/\d{1,2}(?:[-.]\d{1,2})+/) || timeBlock.match(/(?:^|\n)\s*(\d{3,4}|\d{1,2})\s*(?:\n|$)/) || timeBlock.match(/^\s*(\d{3,4}|\d{1,2})(?=[\s\n]|$)/);
+    const timeM = timeBlock.match(/🈵[^\n]*/) || timeBlock.match(/請假|失聯|休檔/) || timeBlock.match(/人到[再在]約/) || timeBlock.match(/🈳\s*([\d\s.]+)/) || timeBlock.match(/\d{1,2}(?:[-.]\d{1,2})+/) || timeBlock.match(/(?:^|\n)\s*(\d{3,4}|\d{1,2})\s*(?:\n|$)/) || timeBlock.match(/^\s*(\d{3,4}|\d{1,2})(?=[\s\n]|$)/);
     const statM = block.match(/(\d{3})\s*[\/.]\s*(\d{2})\s*[\/.]\s*([A-Ha-h])/);
     let desc = block
       .replace(/^\s*\d{2}(?![\d.\/])\s*/,'')
