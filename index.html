@@ -691,11 +691,30 @@ imgArea.style.gap = "12px";
 
 openModal('shopDetailModal');
 
-const maxPhotos = 100;
-for (let i = 1; i <= maxPhotos; i++) {
+imgArea.innerHTML = '<div style="color:#a99f83;font-size:.9rem;text-align:center;padding:18px 0;">班表照片載入中…</div>';
+fetch('https://api.github.com/repos/sin1234tw-oss/sin01/contents/' + encodeURIComponent(folderName))
+.then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+.then(function(files){
+imgArea.innerHTML = "";
+const imgs = (Array.isArray(files) ? files : [])
+.filter(function(f){ return f.type === 'file' && /\.(jpg|jpeg|png|webp)$/i.test(f.name); })
+.sort(function(a,b){ return a.name.localeCompare(b.name, 'zh-Hant', {numeric:true}); });
+if (!imgs.length) {
+imgArea.innerHTML = '<div style="color:#a99f83;font-size:.9rem;text-align:center;padding:18px 0;">本週報班等待更新中</div>';
+return;
+}
+imgs.forEach(function(f){
+const imgUrl = f.download_url || ('https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/' + encodeURIComponent(folderName) + '/' + encodeURIComponent(f.name));
+createImageElement(imgUrl, imgArea, null, true);
+});
+})
+.catch(function(){
+imgArea.innerHTML = "";
+for (let i = 1; i <= 100; i++) {
 const imgUrl = `https://raw.githubusercontent.com/sin1234tw-oss/sin01/main/${folderName}/${i}.jpg`;
 createImageElement(imgUrl, imgArea, null, true);
 }
+});
 }
 
 /* 通用無損網格渲染元件 */
