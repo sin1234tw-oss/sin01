@@ -117,6 +117,45 @@
             box-shadow: 0 24px 60px rgba(0,0,0,0.65);
             box-sizing: border-box;
         }
+        /* 消費方式整頁滿版 */
+        #priceModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        #priceModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 28px 24px 36px; }
+        #priceModal .modal-content { padding: 20px 22px 18px; }
+        #priceModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
+        #priceModal .content-wrapper { gap: 8px; }
+        #priceModal .price-amount { font-size: 1.55rem; }
+        #priceModal .price-note { margin-top: 4px; font-size: .8rem; }
+        #priceModal .info-rows { margin-top: 10px; }
+        #priceModal .info-row { padding: 8px 0; }
+        #priceModal .info-value { font-size: .9rem; }
+        #priceModal .section-title { font-size: .92rem; }
+        #priceModal .flow-row { padding: 8px 0; }
+        #priceModal .flow-text { font-size: .9rem; line-height: 1.5; }
+        #priceModal .mode-card { padding: 8px 0; font-size: .88rem; line-height: 1.55; }
+        #priceModal .mode-title { font-size: .95rem; margin-bottom: 2px; }
+        #priceModal .notice { padding: 10px 12px; font-size: .86rem; line-height: 1.6; }
+        #priceModal .service-card { padding: 10px 0; font-size: .92rem; line-height: 1.6; }
+        #priceModal .extra-card { padding-top: 8px; font-size: .88rem; }
+        #priceModal .extra-row { padding: 7px 2px; }
+        #priceModal .closing-line { padding: 6px 0 0; font-size: .9rem; line-height: 1.7; }
+        #priceModal .custom-hr { margin: 2px 0; }
+        /* 02-06 選單整頁滿版 */
+        #shopMenuModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        #shopMenuModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
+        #shopMenuModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
+        #shopMenuModal .sub-menu-btn { padding: 13px 2px; }
+        #weeklyScheduleMenuModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        #weeklyScheduleMenuModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
+        #weeklyScheduleMenuModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
+        #weeklyScheduleMenuModal .sub-menu-btn { padding: 13px 2px; }
+        #shopLocationModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        #shopLocationModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
+        #shopLocationModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
+        #shopLocationModal .sub-menu-btn { padding: 13px 2px; }
+        #promoModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        #promoModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
+        #promoModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
+        #promoModal .sub-menu-btn { padding: 13px 2px; }
         .close-btn { position: absolute; top: 12px; right: 18px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
         
         /* 彈窗子分頁與卡片樣式 */
@@ -398,46 +437,48 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('promoModal')">×</span>
             <div style="padding:2px 0;position:relative;">
-                <div style="text-align:left;color:#a68d55;letter-spacing:3px;font-weight:600;font-size:.6552rem;">— 2027 —</div>
-                <div style="text-align:left;font-family:'Noto Serif TC',serif;color:#ead9ab;font-size:1.134rem;font-weight:600;letter-spacing:3px;margin:6px 0 3px;">優惠方案</div>
-                <div style="text-align:left;color:#a99f83;font-size:.5208rem;letter-spacing:4px;border-bottom:1px solid rgba(201,162,39,.2);padding-bottom:12px;">SPECIAL OFFER</div>
-                <div style="margin-top:16px;border:1px solid rgba(201,162,39,.25);border-radius:9px;background:transparent;padding:12px 8px;text-align:center;">
-                    <div style="color:#f2ead8;font-size:0.991rem;font-weight:700;letter-spacing:2px;">累積 <span style="color:#e6c65c;">8 點</span>，下次消費折扣 <span style="color:#e6c65c;">$500</span> 一次</div>
-                    <div style="margin-top:9px;display:flex;justify-content:center;gap:5px;">
-                        <span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">1</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">2</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">3</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">4</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">5</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">6</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">7</span><span style="width:20px;height:20px;line-height:20px;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-size:.6552rem;font-weight:700;">8</span>
+                <div style="text-align:left;color:#d8b96a;letter-spacing:5px;font-weight:700;font-size:0.765rem;">— 2027 —</div>
+                <div style="text-align:left;font-family:'Noto Serif TC',serif;color:#f2ead8;font-size:1.35rem;font-weight:700;letter-spacing:6px;margin:8px 0 4px;">優惠方案</div>
+                <div style="text-align:left;color:#a99f83;font-size:0.558rem;letter-spacing:5px;border-bottom:1px solid rgba(201,162,39,.2);padding-bottom:12px;">SPECIAL OFFER</div>
+                <div style="margin-top:13px;">
+                    <div style="color:#e6c65c;font-size:1rem;font-weight:700;letter-spacing:4px;margin-bottom:8px;">回客集點</div>
+                    <div style="border-top:1px solid rgba(201,162,39,.18);">
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0;border-bottom:1px solid rgba(201,162,39,.13);"><span style="color:#a68d55;font-size:0.738rem;font-weight:600;letter-spacing:3px;flex:none;">集點門檻</span><span style="color:#f0e8d5;font-size:0.855rem;text-align:right;">累積 <strong style="color:#e6c65c;">8 點</strong></span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0;border-bottom:1px solid rgba(201,162,39,.13);"><span style="color:#a68d55;font-size:0.738rem;font-weight:600;letter-spacing:3px;flex:none;">折扣內容</span><span style="color:#f0e8d5;font-size:0.855rem;text-align:right;">下次消費折扣 <strong style="color:#e6c65c;">500</strong> 一次</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0;border-bottom:1px solid rgba(201,162,39,.13);"><span style="color:#a68d55;font-size:0.738rem;font-weight:600;letter-spacing:3px;flex:none;">適用對象</span><span style="color:#f0e8d5;font-size:0.855rem;text-align:right;">僅限有加幹部好友之回客</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0;border-bottom:1px solid rgba(201,162,39,.13);"><span style="color:#a68d55;font-size:0.738rem;font-weight:600;letter-spacing:3px;flex:none;">點數登記</span><span style="color:#f0e8d5;font-size:0.855rem;text-align:right;">由幹部登記</span></div>
                     </div>
                 </div>
-                <div style="text-align:center;margin-top:12px;"><span style="display:inline-block;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.1);color:#e6c65c;font-size:.714rem;font-weight:700;letter-spacing:2px;padding:5px 14px;">僅限有加幹部好友的回客</span></div>
-                <div style="margin-top:17px;color:#f2ead8;font-weight:700;letter-spacing:2px;"><span style="color:#d8b96a;">01</span>　集點方式 <span style="color:#a99f83;font-size:.5208rem;letter-spacing:2px;font-weight:400;">HOW TO EARN</span></div>
-                <div style="margin-top:9px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:11px;background:transparent;">
-                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">1</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.857rem;">當年度回沖 <small style="color:#a99f83;font-weight:400;font-size:.6552rem;">（隔年重新計算）</small></span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:.6888rem;padding:3px 9px;">+1 點</span></div>
-                    <div style="color:#ddd3b8;font-size:.756rem;margin:6px 0 0 36px;">同一館、同一個妹子，可累積一點</div>
+                <div style="margin-top:14px;color:#f2ead8;font-weight:700;letter-spacing:2px;"><span style="color:#d8b96a;">01</span>　集點方式 <span style="color:#a99f83;font-size:0.431rem;letter-spacing:2px;font-weight:400;">HOW TO EARN</span></div>
+                <div style="margin-top:7px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:9px;background:transparent;">
+                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">1</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.709rem;">當年度回沖 <small style="color:#a99f83;font-weight:400;font-size:0.543rem;">（隔年重新計算）</small></span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:0.571rem;padding:2px 9px;">+1 點</span></div>
+                    <div style="color:#ddd3b8;font-size:0.626rem;margin:6px 0 0 36px;">同一館、同一個妹子，可累積一點</div>
                 </div>
-                <div style="margin-top:8px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:11px;background:transparent;">
-                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">2</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.857rem;">填寫客評 <small style="color:#a99f83;font-weight:400;font-size:.6552rem;">（回沖不用填寫）</small></span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:.6888rem;padding:3px 9px;">+1 點</span></div>
-                    <div style="color:#ddd3b8;font-size:.756rem;margin:6px 0 0 36px;">給予詳細客評，可累積一點</div>
+                <div style="margin-top:7px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:9px;background:transparent;">
+                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">2</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.709rem;">填寫客評 <small style="color:#a99f83;font-weight:400;font-size:0.543rem;">（回沖不用填寫）</small></span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:0.571rem;padding:2px 9px;">+1 點</span></div>
+                    <div style="color:#ddd3b8;font-size:0.626rem;margin:6px 0 0 36px;">給予詳細客評，可累積一點</div>
                 </div>
-                <div style="text-align:center;color:#d8b96a;font-weight:700;letter-spacing:2px;font-size:.7392rem;margin:12px 0 3px;">— 回客帶好友來嘗鮮 —</div>
-                <div style="margin-top:8px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:11px;background:transparent;">
-                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">3</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.857rem;">回客帶／介紹新朋友來</span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:.6888rem;padding:3px 9px;">幾位幾點</span></div>
-                    <div style="color:#ddd3b8;font-size:.756rem;margin:6px 0 0 36px;">帶或介紹新朋友來消費且成功</div>
+                <div style="text-align:center;color:#d8b96a;font-weight:700;letter-spacing:2px;font-size:0.612rem;margin:12px 0 3px;">— 回客帶好友來嘗鮮 —</div>
+                <div style="margin-top:7px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:9px;background:transparent;">
+                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">3</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.709rem;">回客帶／介紹新朋友來</span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:0.571rem;padding:2px 9px;">幾位幾點</span></div>
+                    <div style="color:#ddd3b8;font-size:0.626rem;margin:6px 0 0 36px;">帶或介紹新朋友來消費且成功</div>
                     <div style="margin:8px 0 0 36px;display:flex;flex-wrap:wrap;gap:5px;">
-                        <span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:.6552rem;font-weight:700;padding:3px 9px;">1 位 → 1 點</span><span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:.6552rem;font-weight:700;padding:3px 9px;">2 位 → 2 點</span><span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:.6552rem;font-weight:700;padding:3px 9px;">3 位 → 3 點</span><span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:.6552rem;font-weight:700;padding:3px 9px;">以此類推</span>
+                        <span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:0.543rem;font-weight:700;padding:2px 9px;">1 位 → 1 點</span><span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:0.543rem;font-weight:700;padding:2px 9px;">2 位 → 2 點</span><span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:0.543rem;font-weight:700;padding:2px 9px;">3 位 → 3 點</span><span style="border:1px solid rgba(201,162,39,.4);border-radius:779px;color:#e6c65c;font-size:0.543rem;font-weight:700;padding:2px 9px;">以此類推</span>
                     </div>
                 </div>
-                <div style="margin-top:8px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:11px;background:transparent;">
-                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">4</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.857rem;">新朋友加幹部好友</span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:.6888rem;padding:3px 9px;">再 +1 點</span></div>
-                    <div style="color:#ddd3b8;font-size:.756rem;margin:6px 0 0 36px;">朋友消費成功並加幹部好友，回客可再得一點</div>
+                <div style="margin-top:7px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:9px;background:transparent;">
+                    <div style="display:flex;align-items:center;gap:9px;"><span style="flex:none;width:27px;height:27px;line-height:27px;text-align:center;border:1px solid rgba(201,162,39,.7);border-radius:50%;color:#e6c65c;font-weight:700;">4</span><span style="flex:1;color:#f2ead8;font-weight:700;font-size:0.709rem;">新朋友加幹部好友</span><span style="flex:none;border:1px solid rgba(201,162,39,.65);border-radius:779px;background:rgba(201,162,39,.12);color:#e6c65c;font-weight:700;font-size:0.571rem;padding:2px 9px;">再 +1 點</span></div>
+                    <div style="color:#ddd3b8;font-size:0.626rem;margin:6px 0 0 36px;">朋友消費成功並加幹部好友，回客可再得一點</div>
                 </div>
-                <div style="margin-top:17px;color:#f2ead8;font-weight:700;letter-spacing:2px;"><span style="color:#d8b96a;">02</span>　舉例說明 <span style="color:#a99f83;font-size:.5208rem;letter-spacing:2px;font-weight:400;">EXAMPLE</span></div>
-                <div style="margin-top:9px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:12px;background:transparent;font-size:.798rem;">
-                    <div style="display:flex;justify-content:space-between;gap:11px;padding:4px 0;"><span style="color:#f2ead8;font-weight:700;">A 帶 B、C 來消費成功</span><span style="color:#e6c65c;font-weight:700;white-space:nowrap;">A 得 2 點</span></div>
-                    <div style="display:flex;justify-content:space-between;gap:11px;padding:4px 0;"><span style="color:#f2ead8;font-weight:700;">B 加幹部好友</span><span style="color:#e6c65c;font-weight:700;white-space:nowrap;">A 再得 1 點</span></div>
-                    <div style="display:flex;justify-content:space-between;gap:11px;padding:9px 0 2px;border-top:1px solid rgba(201,162,39,.2);margin-top:6px;"><span style="color:#ddd3b8;">A 本人沒消費／沒來現場</span><span style="color:#e6c65c;font-weight:700;white-space:nowrap;">一樣共得 3 點</span></div>
+                <div style="margin-top:14px;color:#f2ead8;font-weight:700;letter-spacing:2px;"><span style="color:#d8b96a;">02</span>　舉例說明 <span style="color:#a99f83;font-size:0.431rem;letter-spacing:2px;font-weight:400;">EXAMPLE</span></div>
+                <div style="margin-top:7px;border:1px solid rgba(201,162,39,.16);border-radius:9px;padding:10px;background:transparent;font-size:0.661rem;">
+                    <div style="display:flex;justify-content:space-between;gap:11px;padding:3px 0;"><span style="color:#f2ead8;font-weight:700;">A 帶 B、C 來消費成功</span><span style="color:#e6c65c;font-weight:700;white-space:nowrap;">A 得 2 點</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:11px;padding:3px 0;"><span style="color:#f2ead8;font-weight:700;">B 加幹部好友</span><span style="color:#e6c65c;font-weight:700;white-space:nowrap;">A 再得 1 點</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:11px;padding:7px 0 2px;border-top:1px solid rgba(201,162,39,.2);margin-top:5px;"><span style="color:#ddd3b8;">A 本人沒消費／沒來現場</span><span style="color:#e6c65c;font-weight:700;white-space:nowrap;">一樣共得 3 點</span></div>
                 </div>
-                <div style="margin-top:14px;border:1px solid rgba(201,162,39,.25);border-radius:9px;background:transparent;padding:12px 8px;text-align:center;">
-                    <div style="color:#f2ead8;font-size:0.941rem;font-weight:700;">累積 8 點，下次消費折扣 <span style="color:#e6c65c;">$500</span></div>
-                    <div style="color:#a99f83;font-size:.672rem;margin-top:4px;">我都會登記</div>
+                <div style="margin-top:11px;border:1px solid rgba(201,162,39,.25);border-radius:9px;background:transparent;padding:8px 8px;text-align:center;">
+                    <div style="color:#f2ead8;font-size:0.779rem;font-weight:700;">累積 8 點，下次消費折扣 <span style="color:#e6c65c;">$500</span></div>
+                    <div style="color:#a99f83;font-size:0.556rem;margin-top:3px;">我都會登記</div>
                 </div>
             </div>
         </div>
