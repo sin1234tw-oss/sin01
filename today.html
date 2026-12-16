@@ -140,7 +140,7 @@ function googleTabCallback(data){
         card.style.cssText='border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111';
         const pw=document.createElement('div');
         pw.style.cssText='aspect-ratio:1/1;background:#1c1c1c;cursor:pointer';
-        pw.onclick=()=>{openReviewLightbox({folder:folder,name:person.name,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+folder+'/'});};
+        pw.onclick=()=>{openReviewLightbox({folder:folder,name:person.name,price:person.price,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+folder+'/'});};
         const img=document.createElement('img');img.src=url;img.loading='lazy';
         img.style.cssText='width:100%;height:100%;object-fit:contain;display:block';
         img.onerror=()=>{urlIdx++;if(urlIdx<urls.length){img.src=urls[urlIdx];return;}pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">暫無照片</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
@@ -204,7 +204,7 @@ function openReviewLightbox(ctx){
     +'<button id="rlClose2" style="width:100%;padding:12px;margin-top:10px;background:transparent;border:1px solid rgba(201,162,39,.5);border-radius:8px;color:#e6c65c;font-size:.95rem;cursor:pointer">✕ 關閉</button>'
     +'</div></div>');
   document.body.appendChild(ov);
-  ov.querySelector('#rlTitle').textContent=ctx.name;
+  ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');
   const big=ov.querySelector('#rlBig'),cap=ov.querySelector('#rlCap'),thumbs=ov.querySelector('#rlThumbs');
   function setBig(src,label){big.src=src;cap.textContent=label?ctx.name+' · '+label:ctx.name;
     thumbs.querySelectorAll('img').forEach(function(t){t.style.borderColor=t.src===src?'#e6c65c':'rgba(201,162,39,.3)';});}

@@ -422,6 +422,23 @@
         <img id="lightboxImg" src="" alt="原圖無損放大" onclick="closeLightbox()">
     </div>
 
+    <div style="text-align:center;margin-top:36px;">
+        <div style="color:#77683f;font-size:.6rem;letter-spacing:1.5px;line-height:1.85;margin-bottom:8px;">未滿 18 歲，禁止消費<br>本站不提供、不媒介任何違法行為</div>
+        <button onclick="document.getElementById('disclaimerBox').style.display='flex'" style="background:transparent;border:1px solid rgba(201,162,39,.18);border-radius:999px;color:#77683f;font-size:.58rem;letter-spacing:1.5px;padding:3px 10px;cursor:pointer;">免責聲明</button>
+    </div>
+    <div id="disclaimerBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:3200;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;" onclick="if(event.target===this)this.style.display='none'">
+        <div style="max-width:480px;width:100%;border:1px solid rgba(201,162,39,.5);border-radius:14px;background:linear-gradient(170deg,#12100a,#050505);padding:26px 24px;color:#ddd3b8;box-shadow:inset 0 0 0 4px #050505,inset 0 0 0 5px rgba(201,162,39,.22);">
+            <div style="color:#a99f83;font-size:.58rem;letter-spacing:4px;text-align:center;">DISCLAIMER</div>
+            <div style="color:#e6c65c;font-size:1rem;font-weight:700;letter-spacing:5px;text-align:center;margin:7px 0 2px;">免責聲明</div>
+            <div style="height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:16px 0;"></div>
+            <div style="text-align:center;color:#e6c65c;font-size:.82rem;font-weight:700;letter-spacing:2px;line-height:1.9;margin-bottom:12px;">未滿 18 歲，禁止消費<br><span style="color:#ddd3b8;font-weight:500;font-size:.78rem;">本站不提供、不媒介任何違法行為</span></div>
+            <div style="font-size:.8rem;line-height:1.9;">
+                <p style="margin:0;">本站內容僅供參考，瀏覽與使用本站所生之風險，由使用者自行承擔。班表、價格與照片可能隨時變動或有誤，恕不另行通知，實際情況以幹部確認為準。因本站內容所生之任何損失，本站不負賠償責任。</p>
+            </div>
+            <div style="height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:18px 0 0;"></div>
+            <button onclick="document.getElementById('disclaimerBox').style.display='none'" style="width:100%;padding:12px;margin-top:18px;background:transparent;border:1px solid rgba(201,162,39,.45);border-radius:8px;color:#c9a227;font-size:.85rem;font-weight:600;letter-spacing:3px;cursor:pointer;">我知道了</button>
+        </div>
+    </div>
     <div class="brand-footer">SIN 製作</div>
 
 <script>
@@ -600,7 +617,7 @@ const card = document.createElement('div');
 card.style.cssText = "border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111;";
 const photoWrap = document.createElement('div');
 photoWrap.style.cssText = "aspect-ratio:1/1;background:#1c1c1c;cursor:pointer;";
-photoWrap.onclick = function(){ openReviewLightbox({folder:githubFolderNumber,name:person.name,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+githubFolderNumber+'/'}); };
+photoWrap.onclick = function(){ openReviewLightbox({folder:githubFolderNumber,name:person.name,price:person.price,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+githubFolderNumber+'/'}); };
 const img = document.createElement('img');
 img.src = imgUrl; img.loading = 'lazy';
 img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
@@ -756,7 +773,7 @@ function openReviewLightbox(ctx){
     +'<button id="rlClose2" style="width:100%;padding:12px;margin-top:10px;background:transparent;border:1px solid rgba(201,162,39,.5);border-radius:8px;color:#e6c65c;font-size:.95rem;cursor:pointer">✕ 關閉</button>'
     +'</div></div>');
   document.body.appendChild(ov);
-  ov.querySelector('#rlTitle').textContent=ctx.name;
+  ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');
   const big=ov.querySelector('#rlBig'),cap=ov.querySelector('#rlCap'),thumbs=ov.querySelector('#rlThumbs');
   function setBig(src,label){big.src=src;cap.textContent=label?ctx.name+' · '+label:ctx.name;
     thumbs.querySelectorAll('img').forEach(function(t){t.style.borderColor=t.src===src?'#e6c65c':'rgba(201,162,39,.3)';});}
