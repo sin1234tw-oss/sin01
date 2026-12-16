@@ -147,11 +147,24 @@
         #shopMenuModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
         #shopMenuModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
         #shopMenuModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
-        #shopMenuModal .sub-menu-btn { padding: 13px 2px; }
+        #shopMenuModal .sub-menu-btn {
+            background: linear-gradient(160deg, rgba(201,162,39,.09), rgba(255,255,255,.015) 55%, rgba(0,0,0,.25));
+            border: 1px solid rgba(201,162,39,.28);
+            color: #f0e8d5;
+            padding: 18px 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color .2s, background .2s, transform .15s;
+            letter-spacing: 2px;
+            box-shadow: inset 0 1px 0 rgba(240,220,170,.08);
+        }
         #weeklyScheduleMenuModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
         #weeklyScheduleMenuModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
         #weeklyScheduleMenuModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
-        #weeklyScheduleMenuModal .sub-menu-btn { padding: 13px 2px; }
+        
         #shopLocationModal { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
         #shopLocationModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
         #shopLocationModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
@@ -160,27 +173,27 @@
         #promoModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
         #promoModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
         #promoModal .sub-menu-btn { padding: 13px 2px; }
-        .close-btn { position: absolute; top: 58px; right: 24px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
+        .close-btn { position: absolute; top: 12px; right: 92px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
         
         /* 彈窗子分頁與卡片樣式 */
         .modal-title-header { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; text-align: left; color: #ead9ab; font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 24px; letter-spacing: 4px; border-bottom: 1px solid rgba(201, 162, 39, 0.2); padding-bottom: 16px; padding-right: 36px; }
-        .sub-menu-container { display: flex; flex-direction: column; margin-top: 5px; border-top: 1px solid rgba(201, 162, 39, 0.16); }
+        .sub-menu-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; }
         .sub-menu-btn {
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid rgba(201, 162, 39, 0.14);
+            background: linear-gradient(160deg, rgba(201,162,39,.09), rgba(255,255,255,.015) 55%, rgba(0,0,0,.25));
+            border: 1px solid rgba(201,162,39,.28);
             color: #f0e8d5;
-            padding: 17px 2px;
+            padding: 18px 10px;
             font-size: 1rem;
             font-weight: 500;
-            border-radius: 0;
-            text-align: left;
+            border-radius: 12px;
+            text-align: center;
             cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+            transition: border-color .2s, background .2s, transform .15s;
             letter-spacing: 2px;
+            box-shadow: inset 0 1px 0 rgba(240,220,170,.08);
         }
-        .sub-menu-btn:hover { background: rgba(201, 162, 39, 0.05); color: #ead9ab; padding-left: 8px; }
-        .sub-menu-btn:active { background: rgba(201, 162, 39, 0.1); }
+        .sub-menu-btn:hover { border-color: rgba(230,198,92,.65); color: #ead9ab; }
+        .sub-menu-btn:active { transform: scale(.985); }
         
         /* 班表文字框：岩石鑿刻透光感 */
         .schedule-text { white-space: pre-wrap; word-break: break-all; background: #111111; padding: 18px; border-radius: 10px; border: 1px solid rgba(201, 162, 39, 0.14); font-size: 1rem; line-height: 1.85; color: #f0e8d5; margin-bottom: 20px; }
@@ -188,7 +201,7 @@
         /* 聯繫窗口專屬卡片 */
         .contact-card { background: transparent; border: none; padding: 8px 0 4px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
         .contact-id { font-size: 1.4rem; color: #f0e8d5; font-weight: 600; letter-spacing: 2px; padding: 10px 26px; border-radius: 8px; border: 1px solid rgba(201, 162, 39, 0.35); }
-        .contact-action-btn { display: inline-block; width: 92%; background: #c9a227; color: #111111; text-decoration: none; font-size: 1.05rem; font-weight: 700; padding: 14px 0; border-radius: 8px; text-align: center; letter-spacing: 2px; }
+        .contact-action-btn { display: inline-block; width: 92%; background: linear-gradient(160deg, rgba(201,162,39,.22), rgba(201,162,39,.08)); border: 1px solid rgba(230,198,92,.55); color: #ead9ab; text-decoration: none; font-size: 1.02rem; font-weight: 600; padding: 15px 0; border-radius: 12px; text-align: center; letter-spacing: 3px; box-shadow: inset 0 1px 0 rgba(240,220,170,.15); }
         .contact-action-btn:active { transform: scale(0.96); }
 
         /* 密集型多排網格 */
@@ -409,14 +422,14 @@
             <span class="close-btn" onclick="closeModal('shopMenuModal')">×</span>
             <div class="modal-title-header">請選擇指定館別</div>
             <div class="sub-menu-container">
-                <div class="sub-menu-btn" onclick="fetchShopTab('1館-臺姬殿', '1')">1館 - 臺姬殿</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('2館-沐湯會', '2')">2館 - 沐湯會</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('3館-愛寶', '3')">3館 - 愛寶</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('4館-建置中', '4')">4館 - 建置中</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('5館-潘朵拉', '5')">5館 - 潘朵拉</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('6館-手中情', '6')">6館 - 手中情</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('7館-伯爵', '7')">7館 - 伯爵</div>
-                <div class="sub-menu-btn" onclick="fetchShopTab('8館-大巨蛋', '8')">8館 - 大巨蛋</div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('1館-臺姬殿', '1')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 1</div><div style="letter-spacing:3px;">1館 · 臺姬殿</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('2館-沐湯會', '2')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 2</div><div style="letter-spacing:3px;">2館 · 沐湯會</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('3館-愛寶', '3')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 3</div><div style="letter-spacing:3px;">3館 · 愛寶</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('4館-建置中', '4')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 4</div><div style="letter-spacing:3px;">4館 · 建置中</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('5館-潘朵拉', '5')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 5</div><div style="letter-spacing:3px;">5館 · 潘朵拉</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('6館-手中情', '6')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 6</div><div style="letter-spacing:3px;">6館 · 手中情</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('7館-伯爵', '7')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 7</div><div style="letter-spacing:3px;">7館 · 伯爵</div></div>
+                <div class="sub-menu-btn" onclick="fetchShopTab('8館-大巨蛋', '8')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 8</div><div style="letter-spacing:3px;">8館 · 大巨蛋</div></div>
             </div>
         </div>
     </div>
@@ -426,14 +439,14 @@
             <span class="close-btn" onclick="closeModal('weeklyScheduleMenuModal')">×</span>
             <div class="modal-title-header" id="weeklyTitle" style="letter-spacing: 2px;">本週報班 <span style="font-size: 0.85rem; color: #a68d55; letter-spacing: 1px;">(12月7號-12月13號)</span></div>
             <div class="sub-menu-container">
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('1館-臺姬殿', '1班表')">1館 - 臺姬殿</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('2館-沐湯會', '2班表')">2館 - 沐湯會</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('3館-愛寶', '3班表')">3館 - 愛寶</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('4館-建置中', '4班表')">4館 - 建置中</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('5館-潘朵拉', '5班表')">5館 - 潘朵拉</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('6館-手中情', '6班表')">6館 - 手中情</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('7館-伯爵', '7班表')">7館 - 伯爵</div>
-                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('8館-大巨蛋', '8班表')">8館 - 大巨蛋</div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('1館-臺姬殿', '1班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 1</div><div style="letter-spacing:3px;">1館 · 臺姬殿</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('2館-沐湯會', '2班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 2</div><div style="letter-spacing:3px;">2館 · 沐湯會</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('3館-愛寶', '3班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 3</div><div style="letter-spacing:3px;">3館 · 愛寶</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('4館-建置中', '4班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 4</div><div style="letter-spacing:3px;">4館 · 建置中</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('5館-潘朵拉', '5班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 5</div><div style="letter-spacing:3px;">5館 · 潘朵拉</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('6館-手中情', '6班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 6</div><div style="letter-spacing:3px;">6館 · 手中情</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('7館-伯爵', '7班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 7</div><div style="letter-spacing:3px;">7館 · 伯爵</div></div>
+                <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('8館-大巨蛋', '8班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 8</div><div style="letter-spacing:3px;">8館 · 大巨蛋</div></div>
             </div>
         </div>
     </div>
@@ -496,9 +509,9 @@
             <span class="close-btn" onclick="closeModal('contactModal')">×</span>
             <div class="modal-title-header">快速聯繫窗口</div>
             <div class="contact-card">
-                <div style="color: #c9a227; font-size: 0.95rem; font-weight: 600; letter-spacing: 2px;">官方 LINE ID</div>
+                <div style="color: #c9a227; font-size: 0.95rem; font-weight: 600; letter-spacing: 2px;">LINE ID</div>
                 <div class="contact-id">wa1234cc</div>
-                <div style="color: #9a865f; font-size: 0.95rem; line-height: 1.5; padding: 0 10px;">點擊下方金色按鈕即可自動導向 LINE<br>或複製上方 ID 進行搜尋加入好友。</div>
+                <div style="color: #9a865f; font-size: 0.95rem; line-height: 1.5; padding: 0 10px;">點擊下方按鈕即可自動導向 LINE<br>或複製上方 ID 進行搜尋加入好友。</div>
                 <a class="contact-action-btn" href="https://line.me/ti/p/bYEPM3Bkqw" target="_blank" rel="noopener noreferrer">點我立刻跳轉</a>
             </div>
         </div>
@@ -1044,7 +1057,7 @@ const MAP={
 '回客集點':'Loyalty Points','集點門檻':'Points Needed','累積':'Collect','8 點':'8 points','折扣內容':'Reward','下次消費折扣':'Discount on your next visit:','一次':'one time','適用對象':'Eligibility','僅限有加幹部好友之回客':'Returning guests who added our staff as a friend only','點數登記':'Points Record','由幹部登記':'Recorded by our staff',
 '集點方式':'How to Earn','當年度回沖':'Return Visit (same year)','（隔年重新計算）':'(resets next year)','+1 點':'+1 pt','同一館、同一個妹子，可累積一點':'Same venue, same girl: earn 1 point','填寫客評':'Write a Review','（回沖不用填寫）':'(not needed for return visits)','給予詳細客評，可累積一點':'Leave a detailed review to earn 1 point','— 回客帶好友來嘗鮮 —':'— Bring Your Friends —','回客帶／介紹新朋友來':'Bring / Refer New Friends','幾位幾點':'1 pt per friend','帶或介紹新朋友來消費且成功':'Bring or refer new friends who complete a visit','1 位 → 1 點':'1 friend → 1 pt','2 位 → 2 點':'2 friends → 2 pts','3 位 → 3 點':'3 friends → 3 pts','以此類推':'and so on','新朋友加幹部好友':'Friend Adds Our Staff','再 +1 點':'Extra +1 pt','朋友消費成功並加幹部好友，回客可再得一點':'When your friend completes a visit and adds our staff, you earn 1 more point',
 '舉例說明':'Example','A 帶 B、C 來消費成功':'A brings B and C, both complete visits','A 得 2 點':'A earns 2 pts','B 加幹部好友':'B adds our staff as a friend','A 再得 1 點':'A earns 1 more pt','A 本人有消費（回沖或客評）':'If A also visits (return visit or review)','再 +1 點':'Extra +1 pt','A 有消費，共得':'With A visiting, total','4 點':'4 pts','A 沒消費／沒來現場，共得':'Without A visiting, total','3 點':'3 pts','累積 8 點，下次消費折扣':'Collect 8 points, get a discount next visit:','我都會登記':'I will keep your points recorded',
-'官方 LINE ID':'Official LINE ID','點擊下方金色按鈕即可自動導向 LINE':'Tap the gold button below to open LINE','或複製上方 ID 進行搜尋加入好友。':'or copy the ID above and search to add us.','點我立刻跳轉':'Open LINE Now','‹ 返回上一頁':'‹ Back','回主選單':'Main Menu','館別名稱':'Venue','正在即時讀取加密分頁資料...':'Loading live schedule...','✕ 關閉':'✕ Close',
+'LINE ID':'LINE ID','點擊下方按鈕即可自動導向 LINE':'Tap the gold button below to open LINE','或複製上方 ID 進行搜尋加入好友。':'or copy the ID above and search to add us.','點我立刻跳轉':'Open LINE Now','‹ 返回上一頁':'‹ Back','回主選單':'Main Menu','館別名稱':'Venue','正在即時讀取加密分頁資料...':'Loading live schedule...','✕ 關閉':'✕ Close',
 '未滿 18 歲，禁止消費':'No service under 18','本站不提供、不媒介任何違法行為':'This site does not provide or arrange any illegal activity','免責聲明':'Disclaimer','本站內容僅供參考，瀏覽與使用本站所生之風險，由使用者自行承擔。班表、價格與照片可能隨時變動或有誤，恕不另行通知，實際情況以幹部確認為準。因本站內容所生之任何損失，本站不負賠償責任。':'Content on this site is for reference only and is used at your own risk. Schedules, prices and photos may change or contain errors without notice; please confirm with our staff. We are not liable for any loss arising from use of this site.','我知道了':'I Understand','SIN 製作':'Made by SIN','這是每天的初始班表':'This is the initial daily lineup','如需即時班表、或想問目前狀況':'For the latest lineup or current availability','請洽幹部，謝謝配合':'please contact our staff. Thank you.','班表等待更新中':'Schedule updating soon','暫無照片':'No photo yet','即時資料庫安全連線中...':'Loading...','新人':'NEW','請假':'Day off','滿':'Full','人到再約':'Walk-in only'
 };
 let lang=localStorage.getItem('sinLang')||'zh';
