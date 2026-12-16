@@ -160,7 +160,7 @@
         #promoModal .modal-content { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: none; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% -10%, #211a10 0%, #0b0b0b 48%, #050505 100%); padding: 20px 22px 18px; }
         #promoModal .modal-title-header { margin-bottom: 14px; padding-bottom: 10px; font-size: 1.2rem; }
         #promoModal .sub-menu-btn { padding: 13px 2px; }
-        .close-btn { position: absolute; top: 12px; right: 18px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
+        .close-btn { position: absolute; top: 58px; right: 24px; color: #c9a227; font-size: 28px; font-weight: 300; cursor: pointer; z-index: 1001; }
         
         /* 彈窗子分頁與卡片樣式 */
         .modal-title-header { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; text-align: left; color: #ead9ab; font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 24px; letter-spacing: 4px; border-bottom: 1px solid rgba(201, 162, 39, 0.2); padding-bottom: 16px; padding-right: 36px; }
@@ -1045,7 +1045,7 @@ const MAP={
 '集點方式':'How to Earn','當年度回沖':'Return Visit (same year)','（隔年重新計算）':'(resets next year)','+1 點':'+1 pt','同一館、同一個妹子，可累積一點':'Same venue, same girl: earn 1 point','填寫客評':'Write a Review','（回沖不用填寫）':'(not needed for return visits)','給予詳細客評，可累積一點':'Leave a detailed review to earn 1 point','— 回客帶好友來嘗鮮 —':'— Bring Your Friends —','回客帶／介紹新朋友來':'Bring / Refer New Friends','幾位幾點':'1 pt per friend','帶或介紹新朋友來消費且成功':'Bring or refer new friends who complete a visit','1 位 → 1 點':'1 friend → 1 pt','2 位 → 2 點':'2 friends → 2 pts','3 位 → 3 點':'3 friends → 3 pts','以此類推':'and so on','新朋友加幹部好友':'Friend Adds Our Staff','再 +1 點':'Extra +1 pt','朋友消費成功並加幹部好友，回客可再得一點':'When your friend completes a visit and adds our staff, you earn 1 more point',
 '舉例說明':'Example','A 帶 B、C 來消費成功':'A brings B and C, both complete visits','A 得 2 點':'A earns 2 pts','B 加幹部好友':'B adds our staff as a friend','A 再得 1 點':'A earns 1 more pt','A 本人有消費（回沖或客評）':'If A also visits (return visit or review)','再 +1 點':'Extra +1 pt','A 有消費，共得':'With A visiting, total','4 點':'4 pts','A 沒消費／沒來現場，共得':'Without A visiting, total','3 點':'3 pts','累積 8 點，下次消費折扣':'Collect 8 points, get a discount next visit:','我都會登記':'I will keep your points recorded',
 '官方 LINE ID':'Official LINE ID','點擊下方金色按鈕即可自動導向 LINE':'Tap the gold button below to open LINE','或複製上方 ID 進行搜尋加入好友。':'or copy the ID above and search to add us.','點我立刻跳轉':'Open LINE Now','‹ 返回上一頁':'‹ Back','回主選單':'Main Menu','館別名稱':'Venue','正在即時讀取加密分頁資料...':'Loading live schedule...','✕ 關閉':'✕ Close',
-'未滿 18 歲，禁止消費':'No service under 18','本站不提供、不媒介任何違法行為':'This site does not provide or arrange any illegal activity','免責聲明':'Disclaimer','本站內容僅供參考，瀏覽與使用本站所生之風險，由使用者自行承擔。班表、價格與照片可能隨時變動或有誤，恕不另行通知，實際情況以幹部確認為準。因本站內容所生之任何損失，本站不負賠償責任。':'Content on this site is for reference only and is used at your own risk. Schedules, prices and photos may change or contain errors without notice; please confirm with our staff. We are not liable for any loss arising from use of this site.','我知道了':'I Understand','SIN 製作':'Made by SIN','這是每天的初始班表':'This is the initial daily lineup','如需即時班表、或想問目前狀況':'For the latest lineup or current availability','請洽幹部，謝謝配合':'please contact our staff. Thank you.'
+'未滿 18 歲，禁止消費':'No service under 18','本站不提供、不媒介任何違法行為':'This site does not provide or arrange any illegal activity','免責聲明':'Disclaimer','本站內容僅供參考，瀏覽與使用本站所生之風險，由使用者自行承擔。班表、價格與照片可能隨時變動或有誤，恕不另行通知，實際情況以幹部確認為準。因本站內容所生之任何損失，本站不負賠償責任。':'Content on this site is for reference only and is used at your own risk. Schedules, prices and photos may change or contain errors without notice; please confirm with our staff. We are not liable for any loss arising from use of this site.','我知道了':'I Understand','SIN 製作':'Made by SIN','這是每天的初始班表':'This is the initial daily lineup','如需即時班表、或想問目前狀況':'For the latest lineup or current availability','請洽幹部，謝謝配合':'please contact our staff. Thank you.','班表等待更新中':'Schedule updating soon','暫無照片':'No photo yet','即時資料庫安全連線中...':'Loading...','新人':'NEW','請假':'Day off','滿':'Full','人到再約':'Walk-in only'
 };
 let lang=localStorage.getItem('sinLang')||'zh';
 const btn=document.createElement('button');
@@ -1069,6 +1069,7 @@ function apply(){
     }
   });
 }
+setInterval(function(){var open=false;document.querySelectorAll('.modal').forEach(function(m){if(m.style.display&&m.style.display!=='none')open=true;});btn.style.display='block';btn.style.right='14px';},200);/*langBtnHide*/
 btn.onclick=function(){ lang = lang==='zh' ? 'en' : 'zh'; localStorage.setItem('sinLang',lang); apply(); };
 let timer=null;
 new MutationObserver(function(){ if(lang==='en'){ clearTimeout(timer); timer=setTimeout(apply,120); } }).observe(document.body,{childList:true,subtree:true});
