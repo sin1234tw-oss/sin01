@@ -76,28 +76,32 @@
         }
 
         /* 選單容器 */
-        .menu-container { width: 100%; max-width: 430px; display: flex; flex-direction: column; border-top: 1px solid rgba(201, 162, 39, 0.22); }
+        .menu-container { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         
         /* 按鈕進化：黑金奢華外殼 */
         .menu-btn {
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid rgba(201, 162, 39, 0.16);
-            border-radius: 0;
-            padding: 12px 2px;
+            background: linear-gradient(160deg, rgba(201,162,39,.09), rgba(255,255,255,.015) 55%, rgba(0,0,0,.25));
+            border: 1px solid rgba(201,162,39,.28);
+            border-radius: 12px;
+            padding: 18px 10px 16px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 18px;
+            gap: 6px;
             cursor: pointer;
-            transition: background 0.2s ease, padding-left 0.2s ease;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(240,220,170,.08);
+            transition: border-color .2s, background .2s, transform .15s;
         }
+        .menu-btn:last-child { grid-column: 1 / -1; }
         .menu-index { color: #a68d55; font-size: 0.72rem; font-weight: 500; letter-spacing: 2px; width: 28px; flex: none; }
-        .menu-label { display: flex; flex-direction: column; gap: 4px; flex: 1; text-align: left; }
-        .menu-en { color: #7d7260; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
-        .menu-btn:hover { background: rgba(201, 162, 39, 0.045); padding-left: 8px; }
+        .menu-label { display: flex; flex-direction: column-reverse; gap: 5px; align-items: center; text-align: center; }
+        .menu-en { color: #a68d55; font-size: 0.58rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; }
+        .menu-btn:hover { border-color: rgba(230,198,92,.65); background: linear-gradient(160deg, rgba(201,162,39,.16), rgba(255,255,255,.02) 55%, rgba(0,0,0,.25)); }
+        .menu-btn:active { transform: scale(.985); }
         .menu-btn:active { background: rgba(201, 162, 39, 0.09); }
-        .btn-text { color: #f2ead8; font-size: 0.98rem; font-weight: 500; letter-spacing: 4px; }
-        .btn-arrow { color: #c9a227; font-size: 1.45rem; font-weight: 300; line-height: 1; }
+        .btn-text { color: #f2ead8; font-family: "Noto Serif TC", serif; font-size: 1.02rem; font-weight: 600; letter-spacing: 3px; }
+        .menu-index{display:none}.btn-arrow{display:none; color: #c9a227; font-size: 1.45rem; font-weight: 300; line-height: 1; }
         
         /* 奢華彈窗核心結構（毛玻璃透光質感，黑金色調） */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; }
@@ -277,7 +281,7 @@
 </head>
 <body>
 
-    <div style="text-align:center;margin-top:14px;"><img src="icon-512.png" alt="XL" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,162,39,.45);box-shadow:0 0 22px rgba(201,162,39,.18);"></div>
+    <div style="text-align:center;margin-top:14px;"><img src="icon-512.png" alt="XL" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid rgba(230,198,92,.7);box-shadow:0 0 26px rgba(230,198,92,.45),0 0 54px rgba(230,198,92,.22);"></div>
     <h1 class="main-title">享樂紓壓</h1>
     <div class="brand-subtitle"><span style="display:block;font-family:'Noto Serif TC',serif;font-size:1rem;color:#e6c65c;letter-spacing:10px;text-indent:10px;margin-bottom:5px;">極致放鬆</span><span style="font-size:0.66rem;letter-spacing:5px;">MASSAGE &amp; RELAXATION</span></div>
 
@@ -522,8 +526,8 @@
     </div>
 
     <div style="text-align:center;margin-top:14px;">
-        <div style="color:#77683f;font-size:.6rem;letter-spacing:1.5px;line-height:1.7;margin-bottom:5px;">未滿 18 歲，禁止消費<br>本站不提供、不媒介任何違法行為</div>
-        <button onclick="document.getElementById('disclaimerBox').style.display='flex'" style="background:transparent;border:1px solid rgba(201,162,39,.18);border-radius:999px;color:#77683f;font-size:.58rem;letter-spacing:1.5px;padding:3px 10px;cursor:pointer;">免責聲明</button>
+        <div style="color:#cbbd97;font-size:.62rem;letter-spacing:1.5px;line-height:1.7;margin-bottom:5px;">未滿 18 歲，禁止消費<br>本站不提供、不媒介任何違法行為</div>
+        <button onclick="document.getElementById('disclaimerBox').style.display='flex'" style="background:transparent;border:1px solid rgba(111,98,80,.5);border-radius:999px;color:#6f6250;font-size:.58rem;letter-spacing:1.5px;padding:3px 10px;cursor:pointer;">免責聲明</button>
     </div>
     <div id="disclaimerBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:3200;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;" onclick="if(event.target===this)this.style.display='none'">
         <div style="max-width:480px;width:100%;border:1px solid rgba(201,162,39,.5);border-radius:14px;background:linear-gradient(170deg,#12100a,#050505);padding:26px 24px;color:#ddd3b8;box-shadow:inset 0 0 0 4px #050505,inset 0 0 0 5px rgba(201,162,39,.22);">
