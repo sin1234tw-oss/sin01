@@ -107,7 +107,7 @@ function fetchShopTab(tabName,folderNum){
   document.getElementById('home').style.display='none';
   document.getElementById('detail').style.display='block';
   window.scrollTo(0,0);
-  document.getElementById('dTitle').innerHTML=tabName+'<div style="font-size:.65em;color:#a68d55;margin-top:4px">('+fmtToday()+')</div>';
+  document.getElementById('dTitle').innerHTML=tabName+'<div style="font-size:.65em;color:#a68d55;margin-top:4px">('+fmtToday()+')</div>'+'<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合</div>';
   document.getElementById('dSchedule').textContent='即時資料庫安全連線中...';
   document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';
   const old=document.getElementById('jsonp');if(old)old.remove();
