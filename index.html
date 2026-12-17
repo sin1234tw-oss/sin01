@@ -624,8 +624,8 @@ setWeeklyTitle();
 /* 1. 當日動態 (自動帶入日期) */
 const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
-  const clean = String(text||'').replace(/\(new\)/gi,'(新人)').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
-  const re = /【(\d{2})】\s*([^\s【（(]{1,12})|【([^】]{1,12})】|\((\d{2})\)\s*([^\s（(]{1,12})|(?:\(new\)|\(新人\))\s*([^\s（(【]{1,12})|^\s*([^\s（(【]{1,12})\s+(\d{2})單/gm;
+  const clean = String(text||'').replace(/\(new\)/gi,'(新人)').replace(/🆕/g,'(新人)').replace(/[💎👑🪩🐳]/g,'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
+  const re = /【(\d{2})】\s*([^\s【（(]{1,12})|【([^】]{1,12})】|[（(](\d{2})[）)]\s*([^\s（(]{1,12})|(?:\(new\)|\(新人\))\s*([^\s（(【]{1,12})|^\s*([^\s（(【]{1,12})\s+(\d{2})單/gm;
   const hits=[]; let m;
   while((m=re.exec(clean))!==null){ hits.push({raw:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim(), name:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim().replace(/[（(]原[^）)]*[）)]?$/,'').replace(/\d{3}[./]\d{2}.*$/,'').replace(/\d{3}[./].*$/,''), price:(m[1]||m[4]||m[8]||''), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
