@@ -244,7 +244,7 @@
 
         /* 奢華高清大圖燈箱 */
         .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.98); z-index: 2000; justify-content: center; align-items: center; cursor: zoom-out; }
-        .lightbox-close { position: fixed; top: 18px; right: 18px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(201,162,39,.7); background: rgba(0,0,0,.75); color: #e6c65c; font-size: 28px; line-height: 50px; text-align: center; z-index: 2001; cursor: pointer; }
+        .lightbox-close { position: fixed; top: 12px; right: 92px; padding: 7px 18px; border-radius: 999px; border: 1px solid rgba(201,162,39,.5); background: linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08)); color: #ead9ab; font-size: .78rem; letter-spacing: 2px; text-align: center; z-index: 2001; cursor: pointer; }
         .lightbox img { max-width: 95%; max-height: 92vh; object-fit: contain; border: 1px solid rgba(201, 162, 39, 0.5); border-radius: 8px; animation: zoomIn 0.15s ease; }
         @keyframes zoomIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
@@ -344,7 +344,7 @@
 
     <div id="priceModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('priceModal')">×</span>
+            <button onclick="closeModal('priceModal')" style="position:absolute;top:12px;right:92px;padding:7px 18px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;z-index:1001;">回主選單</button>
             <div class="modal-title-header">精選消費方式</div>
             <div class="content-wrapper">
                 <div class="price-time-section">
@@ -413,7 +413,7 @@
 
     <div id="shopLocationModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('shopLocationModal')">×</span>
+            <button onclick="closeModal('shopLocationModal')" style="position:absolute;top:12px;right:92px;padding:7px 18px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;z-index:1001;">回主選單</button>
             <div class="modal-title-header">各館位置</div>
             <div class="schedule-text" style="line-height: 1.8;">1館  長春路62<br>2館  林森北路282<br>3館  林森北路289<br>4館  林森北路289<br>5館  林森北路409<br>6館  錦州街36<br>7館  南京東路2段11</div>
         </div>
@@ -421,7 +421,7 @@
 
     <div id="shopMenuModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('shopMenuModal')">×</span>
+            <button onclick="closeModal('shopMenuModal')" style="position:absolute;top:12px;right:92px;padding:7px 18px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;z-index:1001;">回主選單</button>
             <div class="modal-title-header">請選擇指定館別</div>
             <div class="sub-menu-container">
                 <div class="sub-menu-btn" onclick="fetchShopTab('1館-臺姬殿', '1')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 1</div><div style="letter-spacing:3px;">1館 · 臺姬殿</div></div>
@@ -438,7 +438,7 @@
 
     <div id="weeklyScheduleMenuModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('weeklyScheduleMenuModal')">×</span>
+            <button onclick="closeModal('weeklyScheduleMenuModal')" style="position:absolute;top:12px;right:92px;padding:7px 18px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;z-index:1001;">回主選單</button>
             <div class="modal-title-header" id="weeklyTitle" style="letter-spacing: 2px;">本週報班 <span style="font-size: 0.85rem; color: #a68d55; letter-spacing: 1px;">(12月7號-12月13號)</span></div>
             <div class="sub-menu-container">
                 <div class="sub-menu-btn" onclick="fetchWeeklyPhotos('1館-臺姬殿', '1班表')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 1</div><div style="letter-spacing:3px;">1館 · 臺姬殿</div></div>
@@ -455,7 +455,7 @@
 
     <div id="promoModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('promoModal')">×</span>
+            <button onclick="closeModal('promoModal')" style="position:absolute;top:12px;right:92px;padding:7px 18px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;z-index:1001;">回主選單</button>
             <div style="padding:2px 0;position:relative;">
                 <div style="text-align:left;color:#d8b96a;letter-spacing:5px;font-weight:700;font-size:0.765rem;">— 2027 —</div>
                 <div style="text-align:left;font-family:'Noto Serif TC',serif;color:#f2ead8;font-size:1.35rem;font-weight:700;letter-spacing:6px;margin:8px 0 4px;">優惠方案</div>
@@ -508,7 +508,7 @@
 
     <div id="contactModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('contactModal')">×</span>
+            <button onclick="closeModal('contactModal')" style="position:absolute;top:12px;right:92px;padding:7px 18px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;z-index:1001;">回主選單</button>
             <div class="modal-title-header">快速聯繫窗口</div>
             <div class="contact-card">
                 <div style="color: #c9a227; font-size: 0.95rem; font-weight: 600; letter-spacing: 2px;">LINE ID</div>
@@ -521,7 +521,6 @@
 
     <div id="shopDetailModal" class="modal" style="background:radial-gradient(circle at 50% -10%,#211a10 0%,#0b0b0b 48%,#050505 100%);backdrop-filter:none;">
         <div class="modal-content" style="background:transparent;border:none;margin:0 auto;padding:24px;width:100%;max-width:560px;max-height:100vh;box-sizing:border-box;">
-            <span class="close-btn" onclick="closeShopDetail()">×</span>
             <div style="display:flex;gap:8px;margin-bottom:14px;justify-content:center;">
                 <button onclick="closeShopDetail()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(240,220,170,.10);">‹ 返回上一頁</button>
                 <button onclick="goHome()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(240,220,170,.15);">回主選單</button>
@@ -539,7 +538,7 @@
     </div>
 
     <div id="photoLightbox" class="lightbox" onclick="closeLightbox()">
-        <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+        <div class="lightbox-close" onclick="closeLightbox()">‹ 返回</div>
         <div onclick="closeLightbox()" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:13px 34px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:1.05rem;font-weight:700;z-index:2001;cursor:pointer;">✕ 關閉</div>
         <img id="lightboxImg" src="" alt="原圖無損放大" onclick="closeLightbox()">
     </div>
