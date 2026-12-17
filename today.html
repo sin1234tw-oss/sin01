@@ -11,12 +11,12 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:44px 0 10px;f
 .sub{text-align:center;color:#a68d55;font-size:.66rem;letter-spacing:5px;text-indent:5px;margin-bottom:44px}
 .sub::after{content:"";display:block;width:36px;height:1px;background:#c9a227;margin:20px auto 0}
 .date{text-align:center;color:#e6c65c;font-size:1rem;letter-spacing:3px;margin-bottom:18px}
-.list{border-top:1px solid rgba(201,162,39,.22)}
-.item{display:flex;align-items:center;gap:18px;padding:15px 2px;border-bottom:1px solid rgba(201,162,39,.16);cursor:pointer}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 6px;border:1px solid rgba(201,162,39,.35);border-radius:10px;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));cursor:pointer;box-shadow:inset 0 1px 0 rgba(240,220,170,.10)}
 .item:active{background:rgba(201,162,39,.09)}
-.idx{color:#a68d55;font-size:.72rem;letter-spacing:2px;width:28px}
-.name{flex:1;color:#f2ead8;font-size:1.08rem;letter-spacing:4px}
-.arrow{color:#c9a227;font-size:1.45rem;font-weight:300}
+.idx{color:#a68d55;font-size:.62rem;letter-spacing:3px}
+.name{color:#f2ead8;font-size:1rem;letter-spacing:2px}
+.arrow{display:none}
 #detail{display:none}
 .back{color:#e6c65c;font-size:.95rem;letter-spacing:2px;cursor:pointer;padding:8px 0 18px}
 .dtitle{font-family:"Noto Serif TC","Songti TC",serif;color:#ead9ab;font-size:1.35rem;font-weight:600;letter-spacing:3px;border-bottom:1px solid rgba(201,162,39,.2);padding-bottom:16px;margin-bottom:20px}
@@ -35,25 +35,25 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:44px 0 10px;f
 <body>
 <div class="wrap">
   <div id="home">
-    <h1>各館當日動態</h1>
+    <div style="text-align:center;margin-top:28px"><img src="icon-512.png" alt="XL" style="width:92px;height:92px;border-radius:50%;object-fit:cover;filter:drop-shadow(0 0 14px rgba(230,198,92,.45))"></div><h1 style="margin-top:14px">各館當日動態</h1>
     <div class="sub">TODAY'S SCHEDULE</div>
     <div class="date" id="todayDate"></div>
     <div class="list">
-      <div class="item" onclick="fetchShopTab('1館-臺姬殿','1')"><span class="idx">01</span><span class="name">1館 - 臺姬殿</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('2館-沐湯會','2')"><span class="idx">02</span><span class="name">2館 - 沐湯會</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('3館-愛寶','3')"><span class="idx">03</span><span class="name">3館 - 愛寶</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('4館-建置中','4')"><span class="idx">04</span><span class="name">4館 - 建置中</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('5館-潘朵拉','5')"><span class="idx">05</span><span class="name">5館 - 潘朵拉</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('6館-手中情','6')"><span class="idx">06</span><span class="name">6館 - 手中情</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('7館-伯爵','7')"><span class="idx">07</span><span class="name">7館 - 伯爵</span><span class="arrow">›</span></div>
-      <div class="item" onclick="fetchShopTab('8館-大巨蛋','8')"><span class="idx">08</span><span class="name">8館 - 大巨蛋</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('1館-臺姬殿','1')"><span class="idx">VENUE 01</span><span class="name">1館 - 臺姬殿</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('2館-沐湯會','2')"><span class="idx">VENUE 02</span><span class="name">2館 - 沐湯會</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('3館-愛寶','3')"><span class="idx">VENUE 03</span><span class="name">3館 - 愛寶</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('4館-建置中','4')"><span class="idx">VENUE 04</span><span class="name">4館 - 建置中</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('5館-潘朵拉','5')"><span class="idx">VENUE 05</span><span class="name">5館 - 潘朵拉</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('6館-手中情','6')"><span class="idx">VENUE 06</span><span class="name">6館 - 手中情</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('7館-伯爵','7')"><span class="idx">VENUE 07</span><span class="name">7館 - 伯爵</span><span class="arrow">›</span></div>
+      <div class="item" onclick="fetchShopTab('8館-大巨蛋','8')"><span class="idx">VENUE 08</span><span class="name">8館 - 大巨蛋</span><span class="arrow">›</span></div>
     </div>
   </div>
   <div id="detail">
     <div class="back" onclick="goBack()">‹ 返回各館</div>
     <div class="dtitle" id="dTitle"></div>
     <div id="dNote" style="display:none;margin-bottom:12px;padding:10px 12px;border:1px solid rgba(201,162,39,.4);border-radius:6px;color:#e6c65c;font-size:.95rem;text-align:center"></div><div class="schedule" id="dSchedule">即時資料庫安全連線中...</div>
-    <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div>
+    <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div><div style="display:flex;gap:8px;margin-top:18px;justify-content:center;"><button onclick="goBack()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;">‹ 返回上一頁</button><button onclick="goBack()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;">回主選單</button></div>
   </div>
   <div class="footer">SIN 製作</div>
 </div>
