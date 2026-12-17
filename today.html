@@ -7,7 +7,7 @@
 <style>
 body{background:radial-gradient(circle at 50% -10%,#211a10 0%,#0b0b0b 48%,#050505 100%);color:#ece5d3;font-family:"PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;margin:0;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:0 24px 24px;box-sizing:border-box;letter-spacing:.03em}
 .wrap{width:100%;max-width:430px}
-h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:44px 0 10px;font-size:1.8rem;font-weight:600;text-align:center;color:#ead9ab;letter-spacing:8px;text-indent:8px}
+h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:18px 0 8px;font-size:1.8rem;font-weight:600;text-align:center;color:#ead9ab;letter-spacing:4px;text-indent:4px}
 .sub{text-align:center;color:#a68d55;font-size:.66rem;letter-spacing:5px;text-indent:5px;margin-bottom:44px}
 .sub::after{content:"";display:block;width:36px;height:1px;background:#c9a227;margin:20px auto 0}
 .date{text-align:center;color:#e6c65c;font-size:1rem;letter-spacing:3px;margin-bottom:18px}
@@ -48,13 +48,12 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:44px 0 10px;f
       <div class="item" onclick="fetchShopTab('7館-伯爵','7')"><span class="idx">VENUE 07</span><span class="name">7館 - 伯爵</span><span class="arrow">›</span></div>
       <div class="item" onclick="fetchShopTab('8館-大巨蛋','8')"><span class="idx">VENUE 08</span><span class="name">8館 - 大巨蛋</span><span class="arrow">›</span></div>
     </div>
-    <div style="text-align:center;margin:14px 0 4px"><a href="https://sin1234tw-oss.github.io/sin01/" style="display:inline-block;padding:7px 22px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;text-decoration:none;">回主選單</a></div>
   </div>
   <div id="detail">
     <div class="back" onclick="goBack()">‹ 返回各館</div>
     <div class="dtitle" id="dTitle"></div>
     <div id="dNote" style="display:none;margin-bottom:12px;padding:10px 12px;border:1px solid rgba(201,162,39,.4);border-radius:6px;color:#e6c65c;font-size:.95rem;text-align:center"></div><div class="schedule" id="dSchedule">即時資料庫安全連線中...</div>
-    <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div><div style="display:flex;gap:8px;margin-top:18px;justify-content:center;"><button onclick="goBack()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;">‹ 返回上一頁</button><a href="https://sin1234tw-oss.github.io/sin01/" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;text-decoration:none;text-align:center;">回主選單</a></div>
+    <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div><div style="display:flex;gap:8px;margin-top:18px;justify-content:center;"><button onclick="goBack()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;">‹ 返回上一頁</button></div>
   </div>
       <div style="text-align:center;margin-top:14px;">
         <div style="color:#cbbd97;font-size:.62rem;letter-spacing:1.5px;line-height:1.7;margin-bottom:5px;">未滿 18 歲，禁止消費<br>本站不提供、不媒介任何違法行為</div>
@@ -73,7 +72,7 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:44px 0 10px;f
             <button onclick="document.getElementById('disclaimerBox').style.display='none'" style="width:100%;padding:12px;margin-top:18px;background:transparent;border:1px solid rgba(201,162,39,.45);border-radius:8px;color:#c9a227;font-size:.85rem;font-weight:600;letter-spacing:3px;cursor:pointer;">我知道了</button>
         </div>
     </div>
-    <div class="brand-footer"><img src="icon-512.png" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:8px;opacity:.85;">SIN 製作</div>
+    <div class="brand-footer" style="text-align:center;margin-top:10px"><img src="icon-512.png" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:8px;opacity:.85;">SIN 製作</div>
 
 </div>
 <div class="lightbox" id="lightbox" onclick="this.style.display='none'"><div class="lightbox-close">‹ 返回</div><div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:13px 34px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:1.05rem;font-weight:700;z-index:2001;cursor:pointer">✕ 關閉</div><img id="lightboxImg" alt="原圖放大"></div>
