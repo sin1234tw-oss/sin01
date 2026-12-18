@@ -666,7 +666,7 @@ closeModal('shopMenuModal');
 githubFolderNumber = folderNum;
 
 const dateSuffix = getFormattedToday();
-document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>' + '<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合</div>';
+document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>' + '<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數（客評慢慢累積中）</span></div>';
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
@@ -1029,7 +1029,12 @@ function openReviewForm(ctx){
     x.textAlign='right';x.fillStyle='#e8e0cc';x.fillText(data.time,670,y);y+=64;
     x.textAlign='center';x.fillStyle='#a99f83';x.font='24px sans-serif';
     x.fillText('截圖回傳 LINE 給幹部，核對後登記點數',375,y);
-    ov.querySelector('#rfShotImg').src=c.toDataURL('image/png');
+    const wm=new Image();wm.crossOrigin='anonymous';
+    wm.onload=function(){x.save();x.globalAlpha=.09;x.drawImage(wm,195,H/2-220,360,360);x.restore();
+      x.textAlign='center';x.fillStyle='rgba(201,162,39,.22)';x.font='bold 64px sans-serif';x.fillText('享 樂',375,H/2+200);
+      ov.querySelector('#rfShotImg').src=c.toDataURL('image/png');};
+    wm.onerror=function(){ov.querySelector('#rfShotImg').src=c.toDataURL('image/png');};
+    wm.src='icon-512.png'; /* 浮水印 */
     ov.querySelector('#rfDone').style.display='none';
     ov.querySelector('#rfShotBox').style.display='block';
     ov.scrollTop=0;
