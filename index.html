@@ -870,14 +870,8 @@ event.target.style.display = "none";
 }
 }
 
-/* PWA Service Worker 核心註冊 */
-if ('serviceWorker' in navigator) {
-window.addEventListener('load', () => {
-navigator.serviceWorker.register('./sw.js')
-.then(reg => console.log('PWA Service Worker 註冊成功', reg.scope))
-.catch(err => console.log('PWA Service Worker 註冊失敗', err));
-});
-}
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
+if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}
 </script>
 <script>
 /* ===== 客評：燈箱客評列＋留客評表單＋截圖卡 ===== */
