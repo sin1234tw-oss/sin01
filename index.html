@@ -243,7 +243,7 @@
 
         /* 奢華高清大圖燈箱 */
         .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.98); z-index: 2000; justify-content: center; align-items: center; cursor: zoom-out; }
-        .lightbox-close { position: fixed; top: 12px; right: 92px; padding: 7px 18px; border-radius: 999px; border: 1px solid rgba(201,162,39,.5); background: linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08)); color: #ead9ab; font-size: .78rem; letter-spacing: 2px; text-align: center; z-index: 2001; cursor: pointer; }
+        .lightbox-close { position: fixed; top: 12px; right: 104px; padding: 7px 18px; border-radius: 999px; border: 1px solid rgba(201,162,39,.5); background: linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08)); color: #ead9ab; font-size: .78rem; letter-spacing: 2px; text-align: center; z-index: 3300; cursor: pointer; }
         .lightbox img { max-width: 95%; max-height: 92vh; object-fit: contain; border: 1px solid rgba(201, 162, 39, 0.5); border-radius: 8px; animation: zoomIn 0.15s ease; }
         @keyframes zoomIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
@@ -666,7 +666,7 @@ closeModal('shopMenuModal');
 githubFolderNumber = folderNum;
 
 const dateSuffix = getFormattedToday();
-document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>' + '<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數（客評慢慢累積中）</span></div>';
+document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>' + '<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數<br>（客評慢慢累積中）</span></div>';
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
