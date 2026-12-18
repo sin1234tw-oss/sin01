@@ -293,6 +293,7 @@
         .modal-content::after { content:''; display:block; width:46px; height:46px; margin:22px auto 2px; border-radius:50%; background:url('icon-512.png') center/cover; opacity:.85; }
 *{ -webkit-tap-highlight-color: transparent; } button,a{outline:none} button:focus,a:focus{outline:none}
 </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -871,8 +872,7 @@ event.target.style.display = "none";
 }
 }
 
-if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
-if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 <script>
 /* ===== 客評：燈箱客評列＋留客評表單＋截圖卡 ===== */

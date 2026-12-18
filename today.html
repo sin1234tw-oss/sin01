@@ -32,6 +32,7 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:18px 0 8px;fo
 .footer{font-size:.72rem;color:#6f6250;letter-spacing:4px;margin-top:auto;padding:48px 0 16px;text-align:center}
 *{ -webkit-tap-highlight-color: transparent; } button,a{outline:none} button:focus,a:focus{outline:none}
 </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <div class="wrap">
@@ -357,6 +358,5 @@ function openReviewForm(ctx){
 }
 
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
-if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
 </html>
