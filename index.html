@@ -666,7 +666,7 @@ closeModal('shopMenuModal');
 githubFolderNumber = folderNum;
 
 const dateSuffix = getFormattedToday();
-document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>' + '<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數<br>（客評慢慢累積中）</span></div>';
+document.getElementById('dynamicShopTitle').innerHTML = tabName + '<div style="font-size:0.65em;color:#a68d55;margin-top:4px;">' + dateSuffix.trim() + '</div>' + '<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數<br>（客評慢慢累積中）</span><br><span id="updateTime" style="color:#d8d2c4"></span></div>';
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
@@ -710,6 +710,7 @@ scheduleContainer.textContent = "班表等待更新中";
 scheduleContainer.textContent = "班表等待更新中";
 }
 
+var _ut=document.getElementById('updateTime');if(_ut){var _t=(data&&data.table&&data.table.rows&&data.table.rows[2]&&data.table.rows[2].c&&data.table.rows[2].c[0])?String(data.table.rows[2].c[0].f||data.table.rows[2].c[0].v||''):'';var _m=_t.match(/(\d{1,2}):(\d{2})/);_ut.textContent=(_m&&scheduleContainer.textContent!=='班表等待更新中')?('更新完成時間 '+_m[1].padStart(2,'0')+':'+_m[2]):'';}
 const scheduleText = scheduleContainer.textContent || "";
 const persons = parsePersons(scheduleText);
 const noteBox = document.getElementById('venueNote');
