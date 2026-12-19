@@ -127,7 +127,7 @@ function fetchShopTab(tabName,folderNum){
   document.getElementById('home').style.display='none';
   document.getElementById('detail').style.display='block';
   window.scrollTo(0,0);
-  document.getElementById('dTitle').innerHTML=tabName+'<div style="font-size:.65em;color:#a68d55;margin-top:4px">('+fmtToday()+')</div>'+'<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;">這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數<br>（客評慢慢累積中）</span><br><span id="updateTime" style="color:#d8d2c4"></span></div>';
+  document.getElementById('dTitle').innerHTML=tabName+'<div style="font-size:.65em;color:#a68d55;margin-top:4px">('+fmtToday()+')</div>'+'<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;"><span id="venueAddr" style="color:#d8c493"></span><br>這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數<br>（客評慢慢累積中）</span><br><span id="updateTime" style="color:#d8d2c4"></span></div>';
   document.getElementById('dSchedule').textContent='即時資料庫安全連線中...';
   document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';
   const old=document.getElementById('jsonp');if(old)old.remove();
@@ -146,7 +146,7 @@ function googleTabCallback(data){
       else if(cellText(rows[0])&&parsePersons(cellText(rows[0])).length)box.textContent=cellText(rows[0]);
       else{sheetNote=cellText(rows[0]).trim();box.textContent='班表等待更新中';}
     }else box.textContent='班表等待更新中';
-    var _ut=document.getElementById('updateTime');if(_ut){var _t=(data&&data.table&&data.table.rows&&data.table.rows[2]&&data.table.rows[2].c&&data.table.rows[2].c[0])?String(data.table.rows[2].c[0].f||data.table.rows[2].c[0].v||''):'';var _m=_t.match(/(\d{1,2}):(\d{2})/);_ut.textContent=(_m&&box.textContent!=='班表等待更新中')?('更新完成時間 '+_m[1].padStart(2,'0')+':'+_m[2]):'';}
+    var _va=document.getElementById('venueAddr');if(_va){var _a=(data&&data.table&&data.table.rows&&data.table.rows[3]&&data.table.rows[3].c&&data.table.rows[3].c[0])?String(data.table.rows[3].c[0].v||''):'';_va.textContent=_a;_va.style.display=_a?'inline':'none';}var _ut=document.getElementById('updateTime');if(_ut){var _t=(data&&data.table&&data.table.rows&&data.table.rows[2]&&data.table.rows[2].c&&data.table.rows[2].c[0])?String(data.table.rows[2].c[0].f||data.table.rows[2].c[0].v||''):'';var _m=_t.match(/(\d{1,2}):(\d{2})/);_ut.textContent=(_m&&box.textContent!=='班表等待更新中')?('更新完成時間 '+_m[1].padStart(2,'0')+':'+_m[2]):'';}
     const persons=parsePersons(box.textContent||'');
     const noteBox=document.getElementById('dNote');
     const note=sheetNote||VENUE_NOTES[folder]||'';
