@@ -416,7 +416,7 @@
         <div class="modal-content">
             <button onclick="closeModal('shopLocationModal')" style="position:absolute;top:14px;right:92px;padding:5px 12px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.68rem;letter-spacing:1px;cursor:pointer;z-index:1001;">回主選單</button>
             <div class="modal-title-header">各館位置</div>
-            <div class="schedule-text" style="line-height: 1.8;">1館  長春路62<br>2館  林森北路282<br>3館  林森北路289<br>4館  林森北路289<br>5館  林森北路409<br>6館  錦州街36<br>7館  南京東路2段11</div>
+            <div class="schedule-text" id="locationsList" style="line-height: 1.8;">1館  長春路62<br>2館  林森北路282<br>3館  林森北路289<br>4館  林森北路289<br>5館  林森北路409<br>6館  錦州街36<br>7館  南京東路2段11</div>
         </div>
     </div>
 
@@ -678,7 +678,7 @@ openModal('shopDetailModal');
 const oldScript = document.getElementById('jsonp-tab-script');
 if (oldScript) oldScript.remove();
 
-const jsonpUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&sheet=${encodeURIComponent(tabName)}&cachebust=` + new Date().getTime();
+const jsonpUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&sheet=${encodeURIComponent(tabName)}&cachebust=` + new Date().getTime();
 
 const scriptElement = document.createElement('script');
 scriptElement.id = 'jsonp-tab-script';
@@ -1094,5 +1094,21 @@ new MutationObserver(function(){ if(lang==='en'){ clearTimeout(timer); timer=set
 apply();
 })();
 </script>
-</body>
+<script>
+(function(){
+var tabs=['1館-臺姬殿','2館-沐湯會','3館-愛寶','4館-建置中','5館-潘朵拉','6館-手中情','7館-伯爵','8館-大巨蛋'];
+var fallback=['長春路62','林森北路282','林森北路289','建置中','林森北路409','錦州街36','南京東路2段11','林森北路575'];
+var addrs=fallback.slice();
+function render(){var el=document.getElementById('locationsList');if(!el)return;
+ el.innerHTML=addrs.map(function(a,i){return a?((i+1)+'館  '+a):'';}).filter(Boolean).join('<br>');}
+window.__locCb=function(i,data){try{var rows=data.table.rows;for(var k=0;k<rows.length;k++){var v=rows[k].c&&rows[k].c[0]?String(rows[k].c[0].v||''):'';if(/(路|街|段)\d/.test(v)&&v.length<30){addrs[i]=v;break;}}}catch(e){}render();};
+tabs.forEach(function(tab,i){
+ var sc=document.createElement('script');
+ sc.src='https://docs.google.com/spreadsheets/d/'+SPREADSHEET_ID+'/gviz/tq?tqx=responseHandler:__locCb'+i+'&headers=0&sheet='+encodeURIComponent(tab)+'&cachebust='+Date.now();
+ window['__locCb'+i]=function(data){window.__locCb(i,data);};
+ document.head.appendChild(sc);
+});
+render();
+})();
+</script></body>
 </html>
