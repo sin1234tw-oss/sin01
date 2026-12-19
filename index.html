@@ -716,7 +716,7 @@ scheduleContainer.textContent = "班表等待更新中";
 scheduleContainer.textContent = "班表等待更新中";
 }
 
-var _va=document.getElementById('venueAddr');if(_va){var _a=(data&&data.table&&data.table.rows&&data.table.rows[3]&&data.table.rows[3].c&&data.table.rows[3].c[0])?String(data.table.rows[3].c[0].v||''):'';_va.textContent=_a;_va.style.display=_a?'inline':'none';}var _ut=document.getElementById('updateTime');if(_ut){var _t=(data&&data.table&&data.table.rows&&data.table.rows[2]&&data.table.rows[2].c&&data.table.rows[2].c[0])?String(data.table.rows[2].c[0].f||data.table.rows[2].c[0].v||''):'';var _m=_t.match(/(\d{1,2}):(\d{2})/);_ut.textContent=(_m&&scheduleContainer.textContent!=='班表等待更新中')?('更新完成時間 '+_m[1].padStart(2,'0')+':'+_m[2]):'';}
+var _va=document.getElementById('venueAddr');if(_va){var _a=(data&&data.table&&data.table.rows&&data.table.rows[3]&&data.table.rows[3].c&&data.table.rows[3].c[0])?String(data.table.rows[3].c[0].v||''):'';_va.textContent=_a;_va.style.display=_a?'inline':'none';}var _ut=document.getElementById('updateTime');if(_ut){var _t=(data&&data.table&&data.table.rows&&data.table.rows[2]&&data.table.rows[2].c&&data.table.rows[2].c[0])?String(data.table.rows[2].c[0].f||data.table.rows[2].c[0].v||''):'';var _m=_t.match(/(\d{1,2}):(\d{2})/);_ut.textContent=(_m&&scheduleContainer.textContent!=='班表等待更新中')?(((+_m[1]>18||(+_m[1]==18&&+_m[2]>0))?'晚場-更新完成時間':'更新完成時間 ')+_m[1].padStart(2,'0')+':'+_m[2]):'';}
 const scheduleText = scheduleContainer.textContent || "";
 const persons = parsePersons(scheduleText);
 const noteBox = document.getElementById('venueNote');
