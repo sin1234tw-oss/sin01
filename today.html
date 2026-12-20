@@ -36,7 +36,17 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:18px 0 8px;fo
 </head>
 <body>
 <div class="wrap">
-  <div id="home">
+  <div id="gate">
+    <div style="text-align:center;margin-top:28px"><img src="icon-512.png" alt="XL" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid rgba(230,198,92,.7);box-shadow:0 0 26px rgba(230,198,92,.45),0 0 54px rgba(230,198,92,.22);"></div><h1 style="margin-top:14px">各館當日動態</h1>
+    <div class="sub">TODAY'S SCHEDULE</div>
+    <div style="max-width:320px;margin:20px auto 0;text-align:center;">
+      <input id="gateInput" type="text" autocomplete="off" placeholder="請輸入客戶編號" onkeydown="if(event.key==='Enter')submitGate()" style="box-sizing:border-box;width:100%;padding:13px 14px;background:#17171b;color:#ece5d3;border:1px solid rgba(201,162,39,.6);border-radius:10px;font-size:1rem;text-align:center;letter-spacing:2px;outline:none;">
+      <button onclick="submitGate()" style="width:100%;margin-top:12px;padding:13px;background:linear-gradient(160deg,rgba(201,162,39,.28),rgba(201,162,39,.10));border:1px solid rgba(230,198,92,.6);border-radius:999px;color:#ead9ab;font-size:.95rem;letter-spacing:6px;text-indent:6px;cursor:pointer;">進入</button>
+      <div id="gateMsg" style="min-height:20px;margin-top:14px;color:#c9a45c;font-size:.82rem;letter-spacing:2px;"></div>
+      <div style="margin-top:22px;color:#a99f83;font-size:.78rem;line-height:1.9;letter-spacing:2px;">訪客請跟幹部拿密碼<br>回客請跟幹部拿編號<br>開通一次即可</div>
+    </div>
+  </div>
+  <div id="home" style="display:none">
     <div style="text-align:center;margin-top:28px"><img src="icon-512.png" alt="XL" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid rgba(230,198,92,.7);box-shadow:0 0 26px rgba(230,198,92,.45),0 0 54px rgba(230,198,92,.22);"></div><h1 style="margin-top:14px">各館當日動態</h1>
     <div class="sub">TODAY'S SCHEDULE</div>
     <div class="date" id="todayDate"></div>
@@ -84,6 +94,41 @@ let folder='1';
 function fmtToday(){const t=new Date();const w=["週日","週一","週二","週三","週四","週五","週六"];return `${t.getMonth()+1}/${t.getDate()} ${w[t.getDay()]}`;}
 document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
+const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';
+function gateNorm(v){v=String(v||'').trim();return /^[0-9]+$/.test(v)?v.padStart(4,'0'):v;}
+async function gateCheck(code){
+  const res=await fetch(GATE_URL+'?check='+encodeURIComponent(code));
+  const data=await res.json();
+  return !!data.ok;
+}
+function gateOpen(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('home').style.display='block';
+}
+async function submitGate(){
+  const code=gateNorm(document.getElementById('gateInput').value);
+  const msg=document.getElementById('gateMsg');
+  if(!code)return;
+  msg.textContent='核對中…';
+  try{
+    if(await gateCheck(code)){
+      localStorage.setItem('sinGateCode',code);
+      gateOpen();
+    }else{
+      msg.textContent='輸入錯誤';
+    }
+  }catch(e){
+    msg.textContent='核對失敗，請再試一次';
+  }
+}
+(async function(){
+  const saved=localStorage.getItem('sinGateCode')||'';
+  if(!saved)return;
+  try{
+    if(await gateCheck(saved))gateOpen();
+    else localStorage.removeItem('sinGateCode');
+  }catch(e){}
+})();
 const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};
 function parsePersons(text){
   const clean = String(text||'').replace(/\(new\)/gi,'(新人)').replace(/🆕/g,'(新人)').replace(/[💎👑🪩🐳]/g,'').replace(/\([a-zA-Z][a-zA-Z ]*\)/g,'');
