@@ -714,7 +714,7 @@ function parsePersons(text){
       .slice(0,2).join(' ');
     persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
   });
-  persons.sort(function(a,b){ var af=/滿/.test(a.time)?1:0, bf=/滿/.test(b.time)?1:0; if(af!==bf) return af-bf; return (b.isNew?1:0)-(a.isNew?1:0); });
+  persons.sort(function(a,b){ var ag=/請假/.test(a.time)?2:(/滿/.test(a.time)?1:0), bg=/請假/.test(b.time)?2:(/滿/.test(b.time)?1:0); if(ag!==bg) return ag-bg; return (b.isNew?1:0)-(a.isNew?1:0); });
   return persons;
 }
 
@@ -793,10 +793,12 @@ function photoUrls(name, folder){
     .map(function(v){ return "https://sin1234tw-oss.github.io/sin05/" + folder + "/" + encodeURIComponent(v) + ".jpg"; });
 }
 const missing = [];
-persons.forEach(function(person) {
+var _fullShown=false,_leaveShown=false;persons.forEach(function(person){if(/滿/.test(person.time||'')){if(!_fullShown){_fullShown=true;var _dv=document.createElement('div');_dv.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 6px;background:radial-gradient(ellipse at center,rgba(233,216,166,.18),rgba(201,164,92,.04) 60%,transparent 78%)';_dv.innerHTML='<div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#9a7b3f,#e9d8a6)"></div><span style="font-family:\'Noto Serif TC\',\'Songti TC\',serif;font-size:16px;font-weight:700;color:#1c1505;background:linear-gradient(100deg,#9a7b3f 0%,#e9d8a6 45%,#c9a45c 70%,#8a6d35 100%);border:1px solid rgba(255,243,214,.55);border-radius:6px;padding:2px 10px;box-shadow:0 0 12px rgba(233,216,166,.35),inset 0 1px 0 rgba(255,243,214,.65)">滿</span><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#e9d8a6,#9a7b3f,transparent)"></div>';imgArea.appendChild(_dv);}}
+if(/請假/.test(person.time||'')){if(!_leaveShown){_leaveShown=true;var _dv=document.createElement('div');_dv.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 6px;background:radial-gradient(ellipse at center,rgba(233,216,166,.18),rgba(201,164,92,.04) 60%,transparent 78%)';_dv.innerHTML='<div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#9a7b3f,#e9d8a6)"></div><span style="font-family:\'Noto Serif TC\',\'Songti TC\',serif;font-size:16px;font-weight:700;color:#1c1505;background:linear-gradient(100deg,#9a7b3f 0%,#e9d8a6 45%,#c9a45c 70%,#8a6d35 100%);border:1px solid rgba(255,243,214,.55);border-radius:6px;padding:2px 10px;box-shadow:0 0 12px rgba(233,216,166,.35),inset 0 1px 0 rgba(255,243,214,.65)">請假</span><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#e9d8a6,#9a7b3f,transparent)"></div>';imgArea.appendChild(_dv);}}
+        
 const urls = photoUrls(person.name, githubFolderNumber); let urlIdx = 0; let imgUrl = urls[0];
 const card = document.createElement('div');
-card.style.cssText = "border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111;";
+card.style.cssText = "border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111;" + (/滿|請假/.test(person.time||'') ? "opacity:.62;filter:grayscale(.35);" : "");
 const photoWrap = document.createElement('div');
 photoWrap.style.cssText = "aspect-ratio:1/1;background:#1c1c1c;cursor:pointer;";
 photoWrap.onclick = function(){ openReviewLightbox({folder:githubFolderNumber,name:person.name,price:person.price,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+githubFolderNumber+'/'}); };
