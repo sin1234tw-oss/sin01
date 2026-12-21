@@ -162,7 +162,7 @@ function parsePersons(text){
       .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)+block.slice(0,40)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
+    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
   });
   return persons;
 }
