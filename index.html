@@ -551,6 +551,7 @@
             <div id="dynamicSchedule" class="schedule-text">正在即時讀取加密分頁資料...</div>
             <div id="dynamicImageArea" class="multi-column-grid"></div>
             <div id="missingPhotos" style="margin-top:14px;font-size:0.85rem;color:#a68d55;line-height:1.8;"></div>
+            <div id="leaveList" style="margin-top:4px;font-size:0.85rem;color:#a68d55;line-height:1.8;"></div>
             <div style="display:flex;gap:8px;margin-top:18px;justify-content:center;">
                 <button onclick="closeShopDetail()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(240,220,170,.10);">‹ 返回上一頁</button>
                 <a href="https://line.me/ti/p/bYEPM3Bkqw" target="_blank" rel="noopener noreferrer" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer;text-decoration:none;text-align:center;box-shadow:inset 0 1px 0 rgba(240,220,170,.15);">加 LINE 預約</a>
@@ -713,6 +714,7 @@ function parsePersons(text){
       .slice(0,2).join(' ');
     persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
   });
+  persons.sort(function(a,b){ var af=/滿/.test(a.time)?1:0, bf=/滿/.test(b.time)?1:0; if(af!==bf) return af-bf; return (b.isNew?1:0)-(a.isNew?1:0); });
   return persons;
 }
 
@@ -775,6 +777,7 @@ noteBox.textContent = note;
 noteBox.style.display = note ? "block" : "none";
 const missingBox = document.getElementById('missingPhotos');
 missingBox.textContent = "";
+const leaveBox=document.getElementById('leaveList'); const leaveNames=persons.filter(function(x){return /請假/.test(x.time||'');}).map(function(x){return x.name;}); leaveBox.textContent=leaveNames.length?("請假（"+leaveNames.length+"）："+leaveNames.join("、")):"";
 if (persons.length > 0) {
 scheduleContainer.style.display = "none";
 imgArea.style.display = "grid";
@@ -862,7 +865,7 @@ document.getElementById('dynamicSchedule').style.display = "none";
 
 const imgArea = document.getElementById('dynamicImageArea');
 imgArea.innerHTML = "";
-document.getElementById('missingPhotos').textContent = "";
+document.getElementById('missingPhotos').textContent = ""; var _ll=document.getElementById('leaveList'); if(_ll)_ll.textContent="";
 document.getElementById('venueNote').style.display = "none";
 imgArea.style.display = "grid";
 imgArea.style.gridTemplateColumns = "1fr";

@@ -65,7 +65,7 @@ h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:18px 0 8px;fo
     <div class="back" onclick="goBack()">‹ 返回各館</div>
     <div class="dtitle" id="dTitle"></div>
     <div id="dNote" style="display:none;margin-bottom:12px;padding:10px 12px;border:1px solid rgba(201,162,39,.4);border-radius:6px;color:#e6c65c;font-size:.95rem;text-align:center"></div><div class="schedule" id="dSchedule">即時資料庫安全連線中...</div>
-    <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div><div style="display:flex;gap:8px;margin-top:18px;justify-content:center;"><button onclick="goBack()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;">‹ 返回上一頁</button><a href="https://line.me/ti/p/bYEPM3Bkqw" target="_blank" rel="noopener noreferrer" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;text-decoration:none;text-align:center;">加 LINE 預約</a></div>
+    <div class="grid" id="dImages"></div><div id="dMissing" style="margin-top:14px;font-size:.85rem;color:#a68d55;line-height:1.8"></div><div id="dLeave" style="margin-top:4px;font-size:.85rem;color:#a68d55;line-height:1.8"></div><div style="display:flex;gap:8px;margin-top:18px;justify-content:center;"><button onclick="goBack()" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(255,255,255,.015));border:1px solid rgba(201,162,39,.35);border-radius:999px;color:#d8c493;font-size:.78rem;letter-spacing:2px;cursor:pointer;">‹ 返回上一頁</button><a href="https://line.me/ti/p/bYEPM3Bkqw" target="_blank" rel="noopener noreferrer" style="flex:0 1 150px;padding:7px 0;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.78rem;letter-spacing:2px;text-decoration:none;text-align:center;">加 LINE 預約</a></div>
   </div>
       <div style="text-align:center;margin-top:14px;">
         <div style="color:#cbbd97;font-size:.62rem;letter-spacing:1.5px;line-height:1.7;margin-bottom:5px;">未滿 18 歲，禁止消費<br>本站不提供、不媒介任何違法行為</div>
@@ -164,6 +164,7 @@ function parsePersons(text){
       .slice(0,2).join(' ');
     persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
   });
+  persons.sort(function(a,b){ var af=/滿/.test(a.time)?1:0, bf=/滿/.test(b.time)?1:0; if(af!==bf) return af-bf; return (b.isNew?1:0)-(a.isNew?1:0); });
   return persons;
 }
 
@@ -174,7 +175,7 @@ function fetchShopTab(tabName,folderNum){
   window.scrollTo(0,0);
   document.getElementById('dTitle').innerHTML=tabName+'<div style="font-size:.65em;color:#a68d55;margin-top:4px">('+fmtToday()+')</div>'+'<div style="font-size:.52em;color:#9a865f;line-height:1.85;margin-top:8px;letter-spacing:1px;"><span id="venueAddr" style="color:#d8c493"></span><br>這是每天的初始班表<br>如需即時班表、或想問目前狀況<br>請洽幹部，謝謝配合<br><span style="color:#e6c65c;text-shadow:0 0 8px rgba(230,198,92,.65)">點選照片，可以留客評，累積點數<br>（客評慢慢累積中）</span><br><span id="updateTime" style="color:#d8d2c4"></span></div>';
   document.getElementById('dSchedule').textContent='即時資料庫安全連線中...';
-  document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';
+  document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';var _dl=document.getElementById('dLeave');if(_dl)_dl.textContent='';
   const old=document.getElementById('jsonp');if(old)old.remove();
   const s=document.createElement('script');s.id='jsonp';
   s.src=`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&range=A1:A4&sheet=${encodeURIComponent(tabName)}&cachebust=`+Date.now();
@@ -196,7 +197,7 @@ function googleTabCallback(data){
     const noteBox=document.getElementById('dNote');
     const note=sheetNote||VENUE_NOTES[folder]||'';
     noteBox.textContent=note;noteBox.style.display=note?'block':'none';
-    function photoUrls(name, folder){  var vs = [name, name.toLowerCase(), name.toUpperCase(),    name.charAt(0).toUpperCase() + name.slice(1).toLowerCase(),    name.split('').map(function(c,i){ return i%2 ? c.toLowerCase() : c.toUpperCase(); }).join(''),    name.split('').map(function(c,i){ return i%2 ? c.toUpperCase() : c.toLowerCase(); }).join('')];  return vs.filter(function(v,i){ return vs.indexOf(v) === i; })    .map(function(v){ return "https://sin1234tw-oss.github.io/sin05/" + folder + "/" + encodeURIComponent(v) + ".jpg"; });}const missing=[];const missingBox=document.getElementById('dMissing');
+    function photoUrls(name, folder){  var vs = [name, name.toLowerCase(), name.toUpperCase(),    name.charAt(0).toUpperCase() + name.slice(1).toLowerCase(),    name.split('').map(function(c,i){ return i%2 ? c.toLowerCase() : c.toUpperCase(); }).join(''),    name.split('').map(function(c,i){ return i%2 ? c.toUpperCase() : c.toLowerCase(); }).join('')];  return vs.filter(function(v,i){ return vs.indexOf(v) === i; })    .map(function(v){ return "https://sin1234tw-oss.github.io/sin05/" + folder + "/" + encodeURIComponent(v) + ".jpg"; });}const missing=[];const missingBox=document.getElementById('dMissing');const _leaveNames=persons.filter(function(x){return /請假/.test(x.time||'');}).map(function(x){return x.name;});var _leaveBox=document.getElementById('dLeave');if(_leaveBox)_leaveBox.textContent=_leaveNames.length?('請假（'+_leaveNames.length+'）：'+_leaveNames.join('、')):'';
     if(persons.length){
       box.style.display='none';
       area.style.gridTemplateColumns='1fr 1fr';area.style.alignItems='start';
