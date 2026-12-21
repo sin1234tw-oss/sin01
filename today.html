@@ -177,7 +177,7 @@ function fetchShopTab(tabName,folderNum){
   document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';
   const old=document.getElementById('jsonp');if(old)old.remove();
   const s=document.createElement('script');s.id='jsonp';
-  s.src=`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&sheet=${encodeURIComponent(tabName)}&cachebust=`+Date.now();
+  s.src=`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&range=A1:A4&sheet=${encodeURIComponent(tabName)}&cachebust=`+Date.now();
   document.body.appendChild(s);
 }
 function googleTabCallback(data){

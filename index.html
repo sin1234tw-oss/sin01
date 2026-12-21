@@ -734,7 +734,7 @@ openModal('shopDetailModal');
 const oldScript = document.getElementById('jsonp-tab-script');
 if (oldScript) oldScript.remove();
 
-const jsonpUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&sheet=${encodeURIComponent(tabName)}&cachebust=` + new Date().getTime();
+const jsonpUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&range=A1:A4&sheet=${encodeURIComponent(tabName)}&cachebust=` + new Date().getTime();
 
 const scriptElement = document.createElement('script');
 scriptElement.id = 'jsonp-tab-script';
@@ -1160,7 +1160,7 @@ function render(){var el=document.getElementById('locationsList');if(!el)return;
 window.__locCb=function(i,data){try{var rows=data.table.rows;for(var k=0;k<rows.length;k++){var v=rows[k].c&&rows[k].c[0]?String(rows[k].c[0].v||''):'';if(/(路|街|段)\d/.test(v)&&v.length<30){addrs[i]=v;break;}}}catch(e){}render();};
 tabs.forEach(function(tab,i){
  var sc=document.createElement('script');
- sc.src='https://docs.google.com/spreadsheets/d/'+SPREADSHEET_ID+'/gviz/tq?tqx=responseHandler:__locCb'+i+'&headers=0&sheet='+encodeURIComponent(tab)+'&cachebust='+Date.now();
+ sc.src='https://docs.google.com/spreadsheets/d/'+SPREADSHEET_ID+'/gviz/tq?tqx=responseHandler:__locCb'+i+'&headers=0&range=A1:A4&sheet='+encodeURIComponent(tab)+'&cachebust='+Date.now();
  window['__locCb'+i]=function(data){window.__locCb(i,data);};
  document.head.appendChild(sc);
 });
