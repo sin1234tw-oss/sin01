@@ -699,6 +699,15 @@ function parsePersons(text){
   const hits=[]; let m;
   while((m=re.exec(clean))!==null){ hits.push({raw:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim(), name:(m[2]||m[3]||m[5]||m[6]||m[7]||'').trim().replace(/[（(]原[^）)]*[）)]?$/,'').replace(/\d{3}[./]\d{2}.*$/,'').replace(/\d{3}[./].*$/,''), price:(m[1]||m[4]||m[8]||''), index:m.index, end:re.lastIndex}); }
   const persons=[]; const seen={};
+  const expandTime=function(raw){
+    let t=String(raw||'').trim().replace(/(?:🈵️?)+/g,'滿');
+    const range=t.match(/^(\d{1,2})-(\d{2})$/);
+    if(range){
+      let a=parseInt(range[1],10),b=parseInt(range[2],10),out=[];
+      if(a>=0&&a<=23&&b>=0&&b<=23){for(let h=a;;h=(h+1)%24){out.push(h);if(h===b||out.length>24)break;}return out.join('.');}
+    }
+    return t.replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.');
+  };
   hits.forEach(function(h,i){
     if(!h.name || seen[h.name]) return; seen[h.name]=1;
     let block = (h.raw && h.raw.length > h.name.length ? h.raw.slice(h.name.length) : '') + clean.slice(h.end, i+1<hits.length?hits[i+1].index:clean.length);
@@ -711,6 +720,11 @@ function parsePersons(text){
     }
     const timeBlock = block.replace(/\d{3}\s*[\/.]\s*\d{2}\s*[\/.]\s*[A-Ha-h]/g,'');
     const timeM = timeBlock.match(/🈵[^\n]*/) || timeBlock.match(/請假|失聯|休檔/) || timeBlock.match(/人到[再在]約/) || timeBlock.match(/🈳\s*([\d\s.]+)/) || timeBlock.match(/\d{1,2}(?:[-.]\d{1,2})+/) || timeBlock.match(/(?:^|\n)\s*(\d{3,4}|\d{1,2})\s*(?:\n|$)/) || timeBlock.match(/^\s*(\d{3,4}|\d{1,2})(?=[\s\n]|$)/);
+    let singleTime='';
+    if(!timeM && !/請假|失聯|休檔|🈵/.test(block)){
+      const toks=[...timeBlock.matchAll(/(?:^|\s)([0-9]|1[0-9]|2[0-3])(?=\s|$)/g)];
+      if(toks.length) singleTime=toks[toks.length-1][1];
+    }
     const statM = block.match(/(\d{3})\s*[\/.]\s*(\d{2})\s*[\/.]\s*([A-Ha-h])/);
     let desc = block
       .replace(/^\s*\d{2}(?![\d.\/])\s*/,'')
@@ -725,7 +739,7 @@ function parsePersons(text){
       .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?(timeM[1]||timeM[0]).trim().replace(/(?:🈵️?)+/g,'滿').replace(/(\d{1,2})-(\d)/g,'$1$20').replace(/\s+/g,'.'):'', stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
+    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?expandTime(timeM[1]||timeM[0]):singleTime, stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
   });
   persons.sort(function(a,b){ var ag=/請假/.test(a.time)?2:(/滿/.test(a.time)?1:0), bg=/請假/.test(b.time)?2:(/滿/.test(b.time)?1:0); if(ag!==bg) return ag-bg; return (b.isNew?1:0)-(a.isNew?1:0); });
   return persons;
