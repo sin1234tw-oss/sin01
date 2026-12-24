@@ -1390,22 +1390,39 @@ function guideSide(seg,pts,vLat,vLon,arrType){
     var dl=Math.sqrt(dx*dx+dy*dy);
     if(dl>20){
       var cross=(dx*oy-dy*ox)/dl;
-      if(cross>3)return 'left';
-      if(cross<-3)return 'right';
+      if(cross>0.5)return 'left';
+      if(cross<-0.5)return 'right';
+      if(Math.abs(dy)>=Math.abs(dx))return (vLon>a[1])===(dy<0)?'left':'right';
+      return (vLat>a[0])===(dx>0)?'left':'right';
     }
   }
   if(arrType===5)return 'right';
   if(arrType===6)return 'left';
   return '';
 }
-function simplifyGuide(leg,i,vLat,vLon){
+function bigRoadName(lat,lon,bear){
+  if(bear==null)return '';
+  var roads=[['民生西路',25.05780,90,'lat'],['中山北路',121.52300,0,'lon'],['林森北路',121.52550,0,'lon'],['長春路',25.05500,90,'lat'],['民權東路一段',25.06270,90,'lat'],['南京東路二段',25.05220,90,'lat'],['錦州街',25.06030,90,'lat'],['松江路',121.53280,0,'lon'],['新生北路',121.52760,0,'lon']];
+  var best='',bd=1e9;
+  roads.forEach(function(r){
+    var d=r[3]==='lat'?Math.abs(lat-r[1])*110540:Math.abs(lon-r[1])*100700;
+    var bdif=((bear-r[2])%180+180)%180;if(bdif>90)bdif=180-bdif;
+    if(d<65&&bdif<50&&d<bd){bd=d;best=r[0];}
+  });
+  if(best==='民生西路'&&lon>121.5232)best='民生東路一段';
+  return best;
+}
+function simplifyGuide(legs,i,vLat,vLon){
   var en=lang()==='en';
-  var pts=leg.shape?decodeShape(leg.shape):[];
-  var arrType=0,segs=[];
+  var pts=[],arrType=0,segs=[];
+  (Array.isArray(legs)?legs:[legs]).forEach(function(leg){
+  var off=pts.length;pts=pts.concat(leg.shape?decodeShape(leg.shape):[]);
   leg.maneuvers.forEach(function(m){
     if(m.type===4||m.type===5||m.type===6){arrType=m.type;return;}
-    segs.push({type:m.type,street:(m.street_names&&m.street_names[0])?String(m.street_names[0]).split('/')[0]:'',len:Math.round((m.length||0)*1000),bear:m.bearing_after,sb:m.begin_shape_index,se:m.end_shape_index});
-  });
+    var stn=(m.street_names&&m.street_names[0])?String(m.street_names[0]).split('/')[0]:'';if(/[巷弄]/.test(stn))stn='';/*巷名不報，走大路寫法*/
+    if(!stn&&(m.length||0)*1000>=80&&pts.length){var pa=pts[Math.min(pts.length-1,(m.begin_shape_index||0)+off)],pb=pts[Math.min(pts.length-1,(m.end_shape_index||0)+off)];stn=bigRoadName((pa[0]+pb[0])/2,(pa[1]+pb[1])/2,m.bearing_after);}
+    segs.push({type:m.type,street:stn,len:Math.round((m.length||0)*1000),bear:m.bearing_after,sb:(m.begin_shape_index||0)+off,se:(m.end_shape_index||0)+off});
+  });});
   var merged=[];
   segs.forEach(function(s){
     var p=merged[merged.length-1];
@@ -1418,7 +1435,7 @@ function simplifyGuide(leg,i,vLat,vLon){
     var p=kept[kept.length-1];
     var isLast=idx===merged.length-1;
     var diff=(p&&p.bear!=null&&s.bear!=null)?Math.abs(((s.bear-p.bear+540)%360)-180):0;
-    if(p&&(s.len<30||(!s.street&&((isLast&&s.len<100)||(s.len<80&&diff<35))))){p.len+=s.len;return;}
+    if(p&&(s.len<30||(diff<20&&((!s.street&&!p.street)||(s.street&&p.street)))||(!s.street&&((isLast&&s.len<100)||(s.len<80&&diff<35))))){if(s.street&&p.street&&s.street!==p.street&&p.street.indexOf(s.street)<0)p.street=(p.street==='民生西路'&&s.street==='民生東路一段')?'民生西路，過中山北路後民生東路一段':p.street+'／'+s.street;p.len+=s.len;p.bear=s.bear;p.se=s.se;return;}
     kept.push(s);
   });
   function turnOf(s,prev){
@@ -1475,22 +1492,39 @@ function showWalkGuide(i,st,exit,box,btn){
   if(box.getAttribute('data-loaded')){box.hidden=!box.hidden;return;}
   box.hidden=false;box.innerHTML='<div class="loc-note">'+T('規劃步行路線中…','Planning walking route…')+'</div>';
   resolveCoords(i).then(function(c){
-    var ec=exitCoord(st,exit);var body={locations:[{lat:ec[0],lon:ec[1]},{lat:c.lat,lon:c.lon}],costing:'pedestrian',directions_options:{language:lang()==='en'?'en-US':'zh',units:'kilometers'}};
-    function tryRoute(n){
+    var ec=exitCoord(st,exit);
+    function routeBody(locs,opts){var b={locations:locs,costing:'pedestrian',directions_options:{language:lang()==='en'?'en-US':'zh',units:'kilometers'}};if(opts)b.costing_options={pedestrian:opts};return b;}
+    function tryRoute(body,n){
       var ctl=('AbortController' in window)?new AbortController():null;
       var timer=ctl?setTimeout(function(){ctl.abort();},20000):null;
       return fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
         .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.json();})
-        .catch(function(e){if(timer)clearTimeout(timer);if(n<1)return tryRoute(n+1);throw e;});
+        .catch(function(e){if(timer)clearTimeout(timer);if(n<1)return tryRoute(body,n+1);throw e;});
     }
-    return tryRoute(0)
+    function alleyLen(d){var a=0;d.trip.legs.forEach(function(l){l.maneuvers.forEach(function(m){if(m.street_names&&/[巷弄]/.test(m.street_names[0]))a+=m.length*1000;});});return a;}
+    function totalLen(d){var a=0;d.trip.legs.forEach(function(l){a+=l.summary.length*1000;});return a;}
+    var baseLocs=[{lat:ec[0],lon:ec[1]},{lat:c.lat,lon:c.lon}];
+    return tryRoute(routeBody(baseLocs),0).then(function(d){
+      if(alleyLen(d)<=80&&i!==0)return d;/*1館長春路62在林森北路東側，試大路版走林森北路*/
+      /*走小巷就試大路版：人行道偏好＋路口轉折點，選巷子最少又不繞遠的*/
+      var cands=[
+        routeBody(baseLocs,{sidewalk_factor:0.1,walkway_factor:5,alley_factor:20,use_living_streets:0,use_tracks:0}),
+        routeBody([{lat:ec[0],lon:ec[1]},{lat:ec[0]+0.0003,lon:c.lon,type:'through'},{lat:c.lat,lon:c.lon}]),
+        routeBody([{lat:ec[0],lon:ec[1]},{lat:ec[0]-0.0003,lon:c.lon,type:'through'},{lat:c.lat,lon:c.lon}])
+      ];
+      return Promise.all(cands.map(function(b){return tryRoute(b,0).catch(function(){return null;});})).then(function(ds){
+        var best=d,bs=totalLen(d)+3*alleyLen(d);
+        ds.forEach(function(x){if(!x)return;var sc=totalLen(x)+3*alleyLen(x);if(sc<bs){bs=sc;best=x;}});
+        return best;
+      });
+    })
       .then(function(d){
-        var leg=d.trip.legs[0];
+        var legs=d.trip.legs;
         var start=exit?T(st.name+'站'+exit+'號出口出來','Exit '+exit+', '+st.name+' Station'):T(st.name+'站出來','Leave '+st.name+' Station');
         var html='<div class="loc-step">'+esc(start)+'</div>';
-        simplifyGuide(leg,i,c.lat,c.lon).forEach(function(s){html+='<div class="loc-step">↓ '+esc(s)+'</div>';});
+        simplifyGuide(legs,i,c.lat,c.lon).forEach(function(s){html+='<div class="loc-step">↓ '+esc(s)+'</div>';});
         html+='<div class="loc-step">↓ '+T('請在一樓等待，通報幹部。','Please wait on the 1st floor and let our staff know.')+'</div>';
-        var totalM=Math.round(leg.summary.length*1000),mins=Math.max(1,Math.round(leg.summary.time/60));
+        var totalM=0,totalT=0;legs.forEach(function(l){totalM+=l.summary.length*1000;totalT+=l.summary.time;});totalM=Math.round(totalM);var mins=Math.max(1,Math.round(totalT/60));
         html+='<div class="loc-step loc-step-end">'+T('到'+(i+1)+'館・'+names[i]+'（'+addrs[i]+'），全程約 '+totalM+' 公尺，大約 '+mins+' 分鐘','Arrive at Venue '+(i+1)+' · '+names[i]+' ('+addrs[i]+'), about '+totalM+' m, about '+mins+' min')+'</div>';
         html+='<div class="loc-guide-hint">'+T('如果還是看不懂，請點上面導航看 Google 地圖。','Still not sure? Tap the navigation buttons above to open Google Maps.')+'</div>';
         box.innerHTML=html;box.setAttribute('data-loaded','1');
