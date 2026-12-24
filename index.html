@@ -82,7 +82,7 @@
             background: linear-gradient(160deg, rgba(201,162,39,.09), rgba(255,255,255,.015) 55%, rgba(0,0,0,.25));
             border: 1px solid rgba(201,162,39,.28);
             border-radius: 12px;
-            padding: 18px 10px 16px;
+            padding: 14px 8px 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -95,11 +95,12 @@
         .menu-btn:last-child { grid-column: 1 / -1; }
         .menu-index { color: #a68d55; font-size: 0.72rem; font-weight: 500; letter-spacing: 2px; width: 28px; flex: none; }
         .menu-label { display: flex; flex-direction: column-reverse; gap: 5px; align-items: center; text-align: center; }
-        .menu-en { color: #7d7260; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
+        .menu-en { color: #554d3d; opacity: .8; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
         .menu-btn:hover { border-color: rgba(230,198,92,.65); background: linear-gradient(160deg, rgba(201,162,39,.16), rgba(255,255,255,.02) 55%, rgba(0,0,0,.25)); }
         .menu-btn:active { transform: scale(.985); }
         .menu-btn:active { background: rgba(201, 162, 39, 0.09); }
         .btn-text { color: #f2ead8; font-size: 0.98rem; font-weight: 500; letter-spacing: 4px; }
+        .menu-sub { color: #8f7c50; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.5px; white-space: nowrap; }
         .menu-index{display:none}.btn-arrow{display:none; color: #c9a227; font-size: 1.45rem; font-weight: 300; line-height: 1; }
         
         /* 奢華彈窗核心結構（毛玻璃透光質感，黑金色調） */
@@ -317,35 +318,35 @@ textarea,select{font-size:16px!important}
     <div class="menu-container">
         <div class="menu-btn" onclick="openModal('priceModal')">
             <span class="menu-index">01</span>
-            <span class="menu-label"><span class="btn-text">消費方式</span><span class="menu-en">Price &amp; Service</span></span>
+            <span class="menu-label"><span class="menu-sub">價格內容都在這</span><span class="btn-text">消費方式</span><span class="menu-en">Price &amp; Service</span></span>
             <span class="btn-arrow">›</span>
         </div>
         <div class="menu-btn" onclick="openGate()">
             <span class="menu-index">02</span>
-            <span class="menu-label"><span class="btn-text">各館當日動態</span><span class="menu-en">Today's Schedule</span></span>
+            <span class="menu-label"><span class="menu-sub">早晚各更新一次</span><span class="btn-text">各館當日動態</span><span class="menu-en">Today's Schedule</span></span>
             <span class="btn-arrow">›</span>
         </div>
         <div class="menu-btn" onclick="openModal('weeklyScheduleMenuModal')">
             <span class="menu-index">03</span>
-            <span class="menu-label"><span class="btn-text">本週各館報班</span><span class="menu-en">Weekly Schedule</span></span>
+            <span class="menu-label"><span class="menu-sub">週日更新下週</span><span class="btn-text">本週各館報班</span><span class="menu-en">Weekly Schedule</span></span>
             <span class="btn-arrow">›</span>
         </div>
         
         <div class="menu-btn" onclick="openModal('shopLocationModal')">
             <span class="menu-index">04</span>
-            <span class="menu-label"><span class="btn-text">各館位置</span><span class="menu-en">Locations</span></span>
+            <span class="menu-label"><span class="menu-sub">停車・捷運・導航</span><span class="btn-text">各館位置</span><span class="menu-en">Locations</span></span>
             <span class="btn-arrow">›</span>
         </div>
 
         <a class="menu-btn" href="https://sin1234tw-oss.github.io/sin05/" style="text-decoration: none;">
             <span class="menu-index">05</span>
-            <span class="menu-label"><span class="btn-text">照片搜尋</span><span class="menu-en">Photo Search</span></span>
+            <span class="menu-label"><span class="menu-sub">照片客評隨時找</span><span class="btn-text">照片搜尋</span><span class="menu-en">Photo Search</span></span>
             <span class="btn-arrow">›</span>
         </a>
 
         <div class="menu-btn" onclick="openModal('promoModal')">
             <span class="menu-index">06</span>
-            <span class="menu-label"><span class="btn-text">優惠方案</span><span class="menu-en">Promotion</span></span>
+            <span class="menu-label"><span class="menu-sub">折扣說明看這裡</span><span class="btn-text">優惠方案</span><span class="menu-en">Promotion</span></span>
             <span class="btn-arrow">›</span>
         </div>
 
@@ -1138,7 +1139,7 @@ function openReviewForm(ctx){
 <script>
 (function(){
 const MAP={
-'享樂紓壓':'ENJOY RELAXATION','極致放鬆':'ULTIMATE RELAXATION','消費方式':'Pricing','各館當日動態':"Today's Lineup",'本週各館報班':'Weekly Schedule','各館位置':'Locations','照片搜尋':'Photo Search','優惠方案':'Promotion','快速聯繫窗口':'Contact',
+'享樂紓壓':'ENJOY RELAXATION','極致放鬆':'ULTIMATE RELAXATION','消費方式':'Pricing','各館當日動態':"Today's Lineup",'價格內容都在這':'Prices & details here','早晚各更新一次':'Updated twice daily','週日更新下週':'Updated Sundays','停車・捷運・導航':'Parking · MRT · Directions','照片客評隨時找':'Photos & reviews anytime','折扣說明看這裡':'Discount details here','本週各館報班':'Weekly Schedule','各館位置':'Locations','照片搜尋':'Photo Search','優惠方案':'Promotion','快速聯繫窗口':'Contact',
 '精選消費方式':'Pricing & Service','基本檯費':'Base Fee','起':'& up','依照選擇之美容師定價為準':'Final price depends on the therapist you choose','服務時間':'Session Time','60分':'60 min','（包含沖澡）':'(shower included)','服務方式':'Service Style','一對一・可淋浴・獨立包廂':'One-on-one · Shower · Private Room','包廂費':'Room Fee','（依照各店制定）':'(set by each venue)',
 '總消費怎麼算':'How the Total Works','沒加值':'No Add-on','檯費 + 包廂費':'Base Fee + Room Fee','有加值':'With Add-on','檯費 + 包廂費 + 加值金額':'Base Fee + Room Fee + Add-on',
 '付費流程':'Payment Flow','選好美容師或預約完成後，至':'After choosing your therapist or booking, pay the','櫃檯':'front desk','支付':'','有加值時，於':'For add-ons, pay the therapist in the','包廂內':'private room','支付給美容師':'',
