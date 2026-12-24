@@ -1340,23 +1340,24 @@ function showParking(i,panel){
     var parksP=(addrs[i]===fallback[i])?Promise.resolve(NEAR_PARKS[String(i+1)]||[]):getDescParks();
     return Promise.all([parksP,getAvailable().catch(function(){return null;})]).then(function(res){
       var parks=res[0],avail=res[1];
-      function listHtml(type){
+      function listHtml(type,showAll){
         var list=parks.filter(function(p){return type==='car'?p.tc>0:p.tm>0;})
           .map(function(p){return{p:p,d:distM(c.lat,c.lon,p.lat,p.lon)};})
-          .sort(function(a,b){return a.d-b.d;}).slice(0,8);
+          .sort(function(a,b){return a.d-b.d;});var total=list.length;if(!showAll){var near=list.filter(function(x){return x.d<=100;}).slice(0,3);list=near.length?near:list.slice(0,1);}
         if(!list.length)return '<div class="loc-note">'+T('附近找不到這類停車場。','No such parking nearby.')+'</div>';
         return list.map(function(x){var p=x.p;var av=avail?avail.map[p.id]:null;var v=av?(type==='car'?av.car:av.motor):null;
           return '<div class="loc-item"><div class="loc-item-main"><div class="loc-item-name">'+esc(p.name)+'</div>'
             +'<div class="loc-item-sub">'+fmtDist(x.d)+' · '+esc(shortPay(p.pay))+'</div></div>'
             +'<div class="loc-item-side">'+availText(v)
             +'<a class="loc-mini" target="_blank" rel="noopener" href="'+mapsDir(p.lat+','+p.lon,'driving')+'">'+T('導航','Go')+'</a></div></div>';
-        }).join('');
+        }).join('')+(!showAll&&total>list.length?'<button type="button" class="loc-tab" data-more="'+type+'" style="margin-top:8px">'+T('看更多停車場','Show more parking')+'</button>':'');
       }
       var upd=avail&&avail.updated?T('資料更新：','Updated: ')+esc(avail.updated):T('暫時抓不到即時車位，以下無即時資料。','Live spaces unavailable right now.');
       panel.innerHTML=(c.warn?'<div class="loc-warn">'+esc(c.warn)+'</div>':'')
         +'<div class="loc-tabs"><button type="button" class="loc-tab on" data-pt="car">'+T('汽車','Car')+'</button><button type="button" class="loc-tab" data-pt="motor">'+T('機車','Scooter')+'</button></div>'
         +'<div class="loc-list">'+listHtml('car')+'</div>'
         +'<div class="loc-note">'+upd+' · '+T('來源：臺北市停管處公開資料','Source: Taipei Parking Management open data')+'</div>';
+      panel.addEventListener('click',function(e){var mb=e.target.closest?e.target.closest('[data-more]'):null;if(mb){panel.querySelector('.loc-list').innerHTML=listHtml(mb.getAttribute('data-more'),true);}});
       panel.querySelectorAll('.loc-tab').forEach(function(b){b.onclick=function(){
         panel.querySelectorAll('.loc-tab').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
         panel.querySelector('.loc-list').innerHTML=listHtml(b.getAttribute('data-pt'));
