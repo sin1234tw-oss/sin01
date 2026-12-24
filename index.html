@@ -1212,6 +1212,7 @@ apply();
 .loc-guide{margin-top:8px;background:rgba(0,0,0,.25);border:1px solid rgba(201,162,39,.18);border-radius:8px;padding:9px 11px}
 .loc-step{color:#ece5d3;line-height:1.65;word-break:break-word}
 .loc-step-end{color:#ead9ab;font-weight:600;margin-top:3px}
+.loc-guide-hint{color:#8f7c50;font-size:.72rem;line-height:1.6;margin-top:7px;padding-top:7px;border-top:1px solid rgba(201,162,39,.15);word-break:break-word}
 </style>
 <script>
 (function(){
@@ -1367,32 +1368,108 @@ function showParking(i,panel){
 }
 /* ---------- MRT ---------- */
 function exitFor(i,st,venueLat,venueLon){var es=EXIT_COORDS[st.name];if(!es||!es.length||venueLat==null||venueLon==null)return '';var best='',bd=1e18;es.forEach(function(e){var d=distM(venueLat,venueLon,e[1],e[2]);if(d<bd){bd=d;best=e[0];}});return best==0?'':String(best);}function exitCoord(st,exit){var es=EXIT_COORDS[st.name]||[];for(var k=0;k<es.length;k++){if(String(es[k][0])===String(exit))return[es[k][1],es[k][2]];}return[st.lat,st.lon];}
-function stepText(m,i){
-  var street=(m.street_names&&m.street_names[0])?String(m.street_names[0]).split('/')[0]:'';
-  var d=Math.round((m.length||0)*1000);
-  var en=lang()==='en';
-  var dist=d>0?(en?', about '+d+' m':'，約 '+d+' 公尺'):'';
-  var into=street?(en?' onto '+street:'進'+street):(en?' onto the sidewalk':'進人行道');
-  var along=street?(en?'along '+street:'沿'+street+'走'):(en?'along the sidewalk':'沿人行道走');
-  var t=m.type;
-  if(t===1||t===2||t===3)return (en?'Walk '+along:along)+dist;
-  if(t===4)return en?'You have arrived':(i+1)+'館到了';
-  if(t===5)return en?('Venue '+(i+1)+' is on your right'):((i+1)+'館在你的右手邊');
-  if(t===6)return en?('Venue '+(i+1)+' is on your left'):((i+1)+'館在你的左手邊');
-  if(t===8||t===7)return (en?'Keep straight, '+along:'直走，'+along)+dist;
-  if(t===9)return (en?'Bear right'+into:'右前方'+into)+dist;
-  if(t===16)return (en?'Bear left'+into:'左前方'+into)+dist;
-  if(t===10||t===11)return (en?'Turn right'+into:'右轉'+into)+dist;
-  if(t===14||t===15)return (en?'Turn left'+into:'左轉'+into)+dist;
-  if(t===12||t===13)return (en?'Make a U-turn':'迴轉')+dist;
-  if(m.bearing_before!=null&&m.bearing_after!=null){
-    var diff=((m.bearing_after-m.bearing_before+540)%360)-180;
-    if(diff>150||diff<-150)return (en?'Make a U-turn':'迴轉')+dist;
-    if(diff>25)return (en?'Turn right'+into:'右轉'+into)+dist;
-    if(diff<-25)return (en?'Turn left'+into:'左轉'+into)+dist;
-    return (en?'Keep straight, '+along:'直走，'+along)+dist;
+function decodeShape(shape){
+  var pts=[],lat=0,lon=0,idx=0;
+  while(idx<shape.length){
+    var shift=0,result=0,b;
+    do{b=shape.charCodeAt(idx++)-63;result|=(b&31)<<shift;shift+=5;}while(b>=32);
+    lat+=((result&1)?~(result>>1):(result>>1));
+    shift=0;result=0;
+    do{b=shape.charCodeAt(idx++)-63;result|=(b&31)<<shift;shift+=5;}while(b>=32);
+    lon+=((result&1)?~(result>>1):(result>>1));
+    pts.push([lat/1e6,lon/1e6]);
   }
-  return (en?'Walk '+along:along)+dist;
+  return pts;
+}
+function guideSide(seg,pts,vLat,vLon,arrType){
+  if(seg&&pts&&pts.length&&seg.sb!=null&&seg.se!=null&&seg.se>seg.sb&&vLat!=null&&vLon!=null){
+    var a=pts[Math.min(seg.sb,pts.length-1)],b=pts[Math.min(seg.se,pts.length-1)];
+    var kx=Math.cos(a[0]*Math.PI/180)*111320,ky=110540;
+    var dx=(b[1]-a[1])*kx,dy=(b[0]-a[0])*ky;
+    var ox=(vLon-a[1])*kx,oy=(vLat-a[0])*ky;
+    var dl=Math.sqrt(dx*dx+dy*dy);
+    if(dl>20){
+      var cross=(dx*oy-dy*ox)/dl;
+      if(cross>3)return 'left';
+      if(cross<-3)return 'right';
+    }
+  }
+  if(arrType===5)return 'right';
+  if(arrType===6)return 'left';
+  return '';
+}
+function simplifyGuide(leg,i,vLat,vLon){
+  var en=lang()==='en';
+  var pts=leg.shape?decodeShape(leg.shape):[];
+  var arrType=0,segs=[];
+  leg.maneuvers.forEach(function(m){
+    if(m.type===4||m.type===5||m.type===6){arrType=m.type;return;}
+    segs.push({type:m.type,street:(m.street_names&&m.street_names[0])?String(m.street_names[0]).split('/')[0]:'',len:Math.round((m.length||0)*1000),bear:m.bearing_after,sb:m.begin_shape_index,se:m.end_shape_index});
+  });
+  var merged=[];
+  segs.forEach(function(s){
+    var p=merged[merged.length-1];
+    if(p&&s.street&&p.street===s.street){p.len+=s.len;p.bear=s.bear;p.se=s.se;}
+    else merged.push(s);
+  });
+  if(merged.length>1&&merged[0].len<30){merged[1].len+=merged[0].len;merged.shift();}
+  var kept=[];
+  merged.forEach(function(s,idx){
+    var p=kept[kept.length-1];
+    var isLast=idx===merged.length-1;
+    var diff=(p&&p.bear!=null&&s.bear!=null)?Math.abs(((s.bear-p.bear+540)%360)-180):0;
+    if(p&&(s.len<30||(!s.street&&((isLast&&s.len<100)||(s.len<80&&diff<35))))){p.len+=s.len;return;}
+    kept.push(s);
+  });
+  function turnOf(s,prev){
+    if(!prev){
+      if(s.type===10||s.type===11)return 'right';
+      if(s.type===14||s.type===15)return 'left';
+      if(s.type===9)return 'slightRight';
+      if(s.type===16)return 'slightLeft';
+      if(s.type===12||s.type===13)return 'uturn';
+      return 'straight';
+    }
+    if(prev.bear==null||s.bear==null)return 'straight';
+    var d=((s.bear-prev.bear+540)%360)-180;
+    if(d>150||d<-150)return 'uturn';
+    if(d>35)return 'right';
+    if(d<-35)return 'left';
+    if(d>15)return 'slightRight';
+    if(d<-15)return 'slightLeft';
+    return 'straight';
+  }
+  var side=guideSide(kept[kept.length-1],pts,vLat,vLon,arrType);
+  return kept.map(function(s,idx){
+    var prev=idx>0?kept[idx-1]:null;
+    var turn=turnOf(s,prev);
+    var last=idx===kept.length-1;
+    var txt='';
+    if(en){
+      var into=s.street?' onto '+s.street:'';
+      var along=s.street?'along '+s.street:'along the sidewalk';
+      if(turn==='right')txt='Turn right'+into;
+      else if(turn==='left')txt='Turn left'+into;
+      else if(turn==='slightRight')txt='Bear right'+into;
+      else if(turn==='slightLeft')txt='Bear left'+into;
+      else if(turn==='uturn')txt='Make a U-turn';
+      else txt=prev?('Keep straight, '+along):('Walk '+along);
+      if(s.len>0)txt+=', about '+s.len+' m';
+      if(last)txt+=side?(', Venue '+(i+1)+' is on your '+side):(', and you will reach Venue '+(i+1));
+    }else{
+      if(turn==='right')txt='右轉'+(s.street?'進'+s.street:'走');
+      else if(turn==='left')txt='左轉'+(s.street?'進'+s.street:'走');
+      else if(turn==='slightRight')txt='右前方'+(s.street?'進'+s.street:'走');
+      else if(turn==='slightLeft')txt='左前方'+(s.street?'進'+s.street:'走');
+      else if(turn==='uturn')txt='迴轉';
+      else if(s.street)txt=last?('沿'+s.street+'一直走'):('直走，沿'+s.street+'走');
+      else txt=prev?'直走':'沿人行道走';
+      if(last&&kept.length>1&&turn!=='straight')txt+='一直走';
+      if(s.len>0)txt+='，約 '+s.len+' 公尺';
+      if(last)txt+=side?('就到，'+(i+1)+'館在你的'+(side==='left'?'左':'右')+'手邊'):('就到'+(i+1)+'館了');
+    }
+    return txt;
+  });
 }
 function showWalkGuide(i,st,exit,box,btn){
   if(box.getAttribute('data-loaded')){box.hidden=!box.hidden;return;}
@@ -1409,16 +1486,17 @@ function showWalkGuide(i,st,exit,box,btn){
     return tryRoute(0)
       .then(function(d){
         var leg=d.trip.legs[0];
-        var steps=leg.maneuvers.filter(function(m){return (m.length||0)>=0.01||m.type===4||m.type===5||m.type===6;});
         var start=exit?T(st.name+'站'+exit+'號出口出來','Exit '+exit+', '+st.name+' Station'):T(st.name+'站出來','Leave '+st.name+' Station');
         var html='<div class="loc-step">'+esc(start)+'</div>';
-        steps.forEach(function(m){html+='<div class="loc-step">↓ '+esc(stepText(m,i))+'</div>';});
+        simplifyGuide(leg,i,c.lat,c.lon).forEach(function(s){html+='<div class="loc-step">↓ '+esc(s)+'</div>';});
+        html+='<div class="loc-step">↓ '+T('請在一樓等待，通報幹部。','Please wait on the 1st floor and let our staff know.')+'</div>';
         var totalM=Math.round(leg.summary.length*1000),mins=Math.max(1,Math.round(leg.summary.time/60));
         html+='<div class="loc-step loc-step-end">'+T('到'+(i+1)+'館・'+names[i]+'（'+addrs[i]+'），全程約 '+totalM+' 公尺，大約 '+mins+' 分鐘','Arrive at Venue '+(i+1)+' · '+names[i]+' ('+addrs[i]+'), about '+totalM+' m, about '+mins+' min')+'</div>';
+        html+='<div class="loc-guide-hint">'+T('如果還是看不懂，請點上面導航看 Google 地圖。','Still not sure? Tap the navigation buttons above to open Google Maps.')+'</div>';
         box.innerHTML=html;box.setAttribute('data-loaded','1');
       });
   }).catch(function(){
-    box.innerHTML='<div class="loc-note">'+T('暫時抓不到步行指引，請用地圖導航。','Walking directions unavailable. Please use map navigation.')+'</div>';
+    box.innerHTML='<div class="loc-note">'+T('暫時抓不到步行指引，請用地圖導航。','Walking directions unavailable. Please use map navigation.')+'</div><div class="loc-guide-hint">'+T('如果還是看不懂，請點上面導航看 Google 地圖。','Still not sure? Tap the navigation buttons above to open Google Maps.')+'</div>';
   });
 }
 function showMrt(i,panel){
