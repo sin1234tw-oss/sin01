@@ -56,7 +56,7 @@ textarea,select{font-size:16px!important}
       <input id="gateInput" type="text" autocomplete="off" placeholder="請輸入客戶編號" onkeydown="if(event.key==='Enter')submitGate()" style="box-sizing:border-box;width:100%;padding:13px 14px;background:#17171b;color:#ece5d3;border:1px solid rgba(201,162,39,.6);border-radius:10px;font-size:1rem;text-align:center;letter-spacing:2px;outline:none;">
       <button onclick="submitGate()" style="width:100%;margin-top:12px;padding:13px;background:linear-gradient(160deg,rgba(201,162,39,.28),rgba(201,162,39,.10));border:1px solid rgba(230,198,92,.6);border-radius:999px;color:#ead9ab;font-size:.95rem;letter-spacing:6px;text-indent:6px;cursor:pointer;">進入</button>
       <div id="gateMsg" style="min-height:20px;margin-top:14px;color:#c9a45c;font-size:.82rem;letter-spacing:2px;"></div>
-      <div style="margin-top:22px;color:#a99f83;font-size:.78rem;line-height:1.9;letter-spacing:2px;">訪客請跟幹部拿密碼<br>回客請跟幹部拿編號<br>開通一次即可</div>
+      <div style="margin-top:22px;color:#a99f83;font-size:.78rem;line-height:1.9;letter-spacing:2px;">訪客請跟幹部拿密碼<br>回客請跟幹部拿編號<br>重新整理後需再輸入一次</div>
     </div>
   </div>
   <div id="home" style="display:none">
@@ -108,6 +108,10 @@ function fmtToday(){const t=new Date();const w=["週日","週一","週二","週�
 document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
 const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';
+
+function gateSaved(){try{localStorage.removeItem('sinGateCode');localStorage.removeItem('a2GateCode');}catch(e){}try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'&&!window.__gateReloadCleared){window.__gateReloadCleared=1;sessionStorage.removeItem('sinGateCode');}return sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
+function gateSave(c){try{sessionStorage.setItem('sinGateCode',c);}catch(e){}}
+gateSaved();
 function gateNorm(v){v=String(v||'').trim();return /^[0-9]+$/.test(v)?v.padStart(4,'0'):v;}
 async function gateCheck(code){
   const res=await fetch(GATE_URL+'?check='+encodeURIComponent(code));
@@ -125,7 +129,7 @@ async function submitGate(){
   msg.textContent='核對中…';
   try{
     if(await gateCheck(code)){
-      localStorage.setItem('sinGateCode',code);
+      gateSave(code);
       gateOpen();
     }else{
       msg.textContent='輸入錯誤';
@@ -135,11 +139,11 @@ async function submitGate(){
   }
 }
 (async function(){
-  const saved=localStorage.getItem('sinGateCode')||'';
+  const saved=gateSaved();
   if(!saved)return;
   try{
     if(await gateCheck(saved))gateOpen();
-    else localStorage.removeItem('sinGateCode');
+    else {}
   }catch(e){}
 })();
 const VENUE_NOTES = {'1':'','2':'','3':'','4':'','5':'','6':'','7':'','8':''};

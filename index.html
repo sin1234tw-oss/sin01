@@ -449,7 +449,7 @@ textarea,select{font-size:16px!important}
                 <input id="gateInput" type="text" autocomplete="off" placeholder="請輸入客戶編號" onkeydown="if(event.key==='Enter')submitGate()" style="box-sizing:border-box;width:100%;padding:13px 14px;background:#17171b;color:#ece5d3;border:1px solid rgba(201,162,39,.6);border-radius:10px;font-size:1rem;text-align:center;letter-spacing:2px;outline:none;">
                 <button onclick="submitGate()" style="width:100%;margin-top:12px;padding:13px;background:linear-gradient(160deg,rgba(201,162,39,.28),rgba(201,162,39,.10));border:1px solid rgba(230,198,92,.6);border-radius:999px;color:#ead9ab;font-size:.95rem;letter-spacing:6px;text-indent:6px;cursor:pointer;">進入</button>
                 <div id="gateMsg" style="min-height:20px;margin-top:14px;color:#c9a45c;font-size:.82rem;letter-spacing:2px;"></div>
-                <div style="margin-top:22px;color:#a99f83;font-size:.78rem;line-height:1.9;letter-spacing:2px;">訪客請跟幹部拿密碼<br>回客請跟幹部拿編號<br>開通一次即可</div>
+                <div style="margin-top:22px;color:#a99f83;font-size:.78rem;line-height:1.9;letter-spacing:2px;">訪客請跟幹部拿密碼<br>回客請跟幹部拿編號<br>重新整理後需再輸入一次</div>
             </div>
         </div>
     </div>
@@ -605,6 +605,10 @@ let currentParentModal = ''; // 紀錄當前是從哪個選單點進來的
 
 function openModal(id) { document.getElementById(id).style.display = "block";}
 const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';
+
+function gateSaved(){try{localStorage.removeItem('sinGateCode');localStorage.removeItem('a2GateCode');}catch(e){}try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'&&!window.__gateReloadCleared){window.__gateReloadCleared=1;sessionStorage.removeItem('sinGateCode');}return sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
+function gateSave(c){try{sessionStorage.setItem('sinGateCode',c);}catch(e){}}
+gateSaved();
 function gateNorm(v){v=String(v||'').trim();return /^[0-9]+$/.test(v)?v.padStart(4,'0'):v;}
 async function gateCheck(code){
   const res=await fetch(GATE_URL+'?check='+encodeURIComponent(code));
@@ -612,11 +616,10 @@ async function gateCheck(code){
   return !!data.ok;
 }
 async function openGate(){
-  const saved=localStorage.getItem('sinGateCode')||'';
+  const saved=gateSaved();
   if(saved){
     try{
       if(await gateCheck(saved)){openModal('shopMenuModal');return;}
-      localStorage.removeItem('sinGateCode');
     }catch(e){}
   }
   document.getElementById('gateMsg').textContent='';
@@ -630,7 +633,7 @@ async function submitGate(){
   msg.textContent='核對中…';
   try{
     if(await gateCheck(code)){
-      localStorage.setItem('sinGateCode',code);
+      gateSave(code);
       closeModal('gateModal');
       openModal('shopMenuModal');
     }else{
@@ -1147,7 +1150,7 @@ const MAP={
 '預約取消須知':'Cancellation Policy','幹部推薦預約如需取消，請於':'To cancel a staff-recommended booking, please let us know at least','兩小時前':'2 hours ahead','告知；逾時未告知而<strong>放鳥</strong>，幹部會被店家罰整檯費用，此費用由您吸收。':'. Late cancellation: the venue fines our staff the full session fee, which will be charged to you.',
 '精選服務項目':'Signature Services','專業深層指油壓按摩':'Professional Deep-Tissue Oil Massage','頂級卸甲 ＋ 重點手工舒壓保養':'Premium Nail Removal + Focused Hand Relief Care','額外加值請跟按摩師洽談':'For add-ons, please ask your therapist','音樂課程':'Music Course','1000-2000起':'1000-2000 & up','體育課程':'Sports Course','3000-8000起':'3000-8000 & up','遊戲規則說清楚，彼此不困擾':'Clear rules, no hassle for either side','玩耍開心最重要':'Having a good time is what matters most',
 '1館  長春路62':'Venue 1  Changchun Rd. 62','2館  林森北路282':'Venue 2  Linsen N. Rd. 282','3館  林森北路289':'Venue 3  Linsen N. Rd. 289','4館  林森北路289':'Venue 4  Linsen N. Rd. 289','5館  林森北路409':'Venue 5  Linsen N. Rd. 409','6館  錦州街36':'Venue 6  Jinzhou St. 36','7館  南京東路2段11':'Venue 7  Nanjing E. Rd. Sec. 2, No. 11',
-'請選擇指定館別':'Select a Venue','請輸入客戶編號':'Enter your code','訪客請跟幹部拿密碼':'Visitors: please ask our staff for the password','回客請跟幹部拿編號':'Returning guests: please ask our staff for your code','開通一次即可':'Activate once only','進入':'Enter','輸入錯誤':'Incorrect code','核對中…':'Checking…','核對失敗，請再試一次':'Check failed, please try again','1館 - 臺姬殿':'Venue 1 - 臺姬殿','2館 - 沐湯會':'Venue 2 - 沐湯會','3館 - 愛寶':'Venue 3 - 愛寶','4館 - 建置中':'Venue 4 - 建置中','5館 - 潘朵拉':'Venue 5 - 潘朵拉','6館 - 手中情':'Venue 6 - 手中情','7館 - 伯爵':'Venue 7 - 伯爵','8館 - 大巨蛋':'Venue 8 - 大巨蛋','本週報班':'Weekly Schedule',
+'請選擇指定館別':'Select a Venue','請輸入客戶編號':'Enter your code','訪客請跟幹部拿密碼':'Visitors: please ask our staff for the password','回客請跟幹部拿編號':'Returning guests: please ask our staff for your code','重新整理後需再輸入一次':'Activate once only','進入':'Enter','輸入錯誤':'Incorrect code','核對中…':'Checking…','核對失敗，請再試一次':'Check failed, please try again','1館 - 臺姬殿':'Venue 1 - 臺姬殿','2館 - 沐湯會':'Venue 2 - 沐湯會','3館 - 愛寶':'Venue 3 - 愛寶','4館 - 建置中':'Venue 4 - 建置中','5館 - 潘朵拉':'Venue 5 - 潘朵拉','6館 - 手中情':'Venue 6 - 手中情','7館 - 伯爵':'Venue 7 - 伯爵','8館 - 大巨蛋':'Venue 8 - 大巨蛋','本週報班':'Weekly Schedule',
 '回客集點':'Loyalty Points','集點門檻':'Points Needed','累積':'Collect','8 點':'8 points','折扣內容':'Reward','下次消費折扣':'Discount on your next visit:','一次':'one time','適用對象':'Eligibility','僅限有加幹部好友之回客':'Returning guests who added our staff as a friend only','點數登記':'Points Record','由幹部登記':'Recorded by our staff',
 '集點方式':'How to Earn','當年度回沖':'Return Visit (same year)','（隔年重新計算）':'(resets next year)','+1 點':'+1 pt','同一館、同一個妹子，可累積一點':'Same venue, same girl: earn 1 point','填寫客評':'Write a Review','（回沖不用填寫）':'(not needed for return visits)','給予詳細客評，可累積一點':'Leave a detailed review to earn 1 point','— 回客帶好友來嘗鮮 —':'— Bring Your Friends —','回客帶／介紹新朋友來':'Bring / Refer New Friends','幾位幾點':'1 pt per friend','帶或介紹新朋友來消費且成功':'Bring or refer new friends who complete a visit','1 位 → 1 點':'1 friend → 1 pt','2 位 → 2 點':'2 friends → 2 pts','3 位 → 3 點':'3 friends → 3 pts','以此類推':'and so on','新朋友加幹部好友':'Friend Adds Our Staff','再 +1 點':'Extra +1 pt','朋友消費成功並加幹部好友，回客可再得一點':'When your friend completes a visit and adds our staff, you earn 1 more point',
 '舉例說明':'Example','A 帶 B、C 來消費成功':'A brings B and C, both complete visits','A 得 2 點':'A earns 2 pts','B 加幹部好友':'B adds our staff as a friend','A 再得 1 點':'A earns 1 more pt','A 本人有消費（回沖或客評）':'If A also visits (return visit or review)','再 +1 點':'Extra +1 pt','A 有消費，共得':'With A visiting, total','4 點':'4 pts','A 沒消費／沒來現場，共得':'Without A visiting, total','3 點':'3 pts','累積 8 點，下次消費折扣':'Collect 8 points, get a discount next visit:','我都會登記':'I will keep your points recorded',
