@@ -737,7 +737,7 @@ function parsePersons(text){
       .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?expandTime(timeM[1]||timeM[0]):singleTime, stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc});
+    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?expandTime(timeM[1]||timeM[0]):singleTime, stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc, tags:personTags(clean.slice(Math.max(0,h.index-15),h.end)+block.slice(0,80))});
   });
   persons.sort(function(a,b){ var ag=/請假/.test(a.time)?2:(/滿/.test(a.time)?1:0), bg=/請假/.test(b.time)?2:(/滿/.test(b.time)?1:0); if(ag!==bg) return ag-bg; return (b.isNew?1:0)-(a.isNew?1:0); });
   return persons;
@@ -826,7 +826,7 @@ const card = document.createElement('div');
 card.style.cssText = "border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111;" + (/滿|請假/.test(person.time||'') ? "opacity:.62;filter:grayscale(.35);" : "");
 const photoWrap = document.createElement('div');
 photoWrap.style.cssText = "aspect-ratio:1/1;background:#1c1c1c;cursor:pointer;";
-photoWrap.onclick = function(){ openReviewLightbox({folder:githubFolderNumber,name:person.name,price:person.price,time:person.time,stats:person.stats,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+githubFolderNumber+'/'}); };
+photoWrap.onclick = function(){ openReviewLightbox({folder:githubFolderNumber,name:person.name,price:person.price,time:person.time,stats:person.stats,tags:person.tags,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+githubFolderNumber+'/'}); };
 const img = document.createElement('img');
 img.src = imgUrl; img.loading = 'lazy';
 img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
@@ -851,6 +851,7 @@ if (person.isNew) {
   tag.style.cssText = "margin-left:6px;padding:0 5px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:0.62rem;font-weight:700;vertical-align:2px;";
   info.querySelector('b').after(tag);
 }
+if(person.tags&&person.tags.length){info.querySelector('b').insertAdjacentHTML('afterend',tagPills(person.tags));}
 if (person.time) {
   const tc = info.querySelector('.tc');
   person.time.split('.').forEach(function(t){
@@ -995,7 +996,7 @@ function openReviewLightbox(ctx){
     +'<button id="rlClose2" style="width:100%;padding:12px;margin-top:10px;background:transparent;border:1px solid rgba(201,162,39,.5);border-radius:8px;color:#e6c65c;font-size:.95rem;cursor:pointer">✕ 關閉</button>'
     +'</div></div>');
   document.body.appendChild(ov);
-  ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');var _ri=ov.querySelector('#rlInfo');if(_ri){var _chips=ctx.time?ctx.time.split('.').map(function(t){return '<span style="display:inline-block;margin:2px 3px 2px 0;padding:0 6px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.78rem">'+t.trim()+'</span>';}).join(''):'';_ri.innerHTML=(ctx.time?'今日空班 '+_chips+'<br>':'')+(ctx.stats?ctx.stats:'')+weeklyDetailHtml(weeklyInfo(ctx.name));}
+  ov.querySelector('#rlTitle').innerHTML='';ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');if(ctx.tags&&ctx.tags.length)ov.querySelector('#rlTitle').insertAdjacentHTML('beforeend',tagPills(ctx.tags));var _ri=ov.querySelector('#rlInfo');if(_ri){var _chips=ctx.time?ctx.time.split('.').map(function(t){return '<span style="display:inline-block;margin:2px 3px 2px 0;padding:0 6px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.78rem">'+t.trim()+'</span>';}).join(''):'';_ri.innerHTML=(ctx.time?'今日空班 '+_chips+'<br>':'')+(ctx.stats?ctx.stats:'')+weeklyDetailHtml(weeklyInfo(ctx.name));}
   const big=ov.querySelector('#rlBig'),cap=ov.querySelector('#rlCap'),thumbs=ov.querySelector('#rlThumbs');
   function setBig(src,label){big.src=src;cap.textContent=label?label:'';
     thumbs.querySelectorAll('img').forEach(function(t){t.style.borderColor=t.src===src?'#e6c65c':'rgba(201,162,39,.3)';});}
@@ -1622,5 +1623,8 @@ function weeklyInfo(name){var raw=(window.__weeklyMap||{})[name];if(raw===undefi
 function weekRowHtml(w){var D=['一','二','三','四','五','六','日'],ti=(new Date().getDay()+6)%7,h='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid rgba(201,162,39,.15)">';D.forEach(function(d,i){h+='<span style="font-size:.68rem;padding:1px 2px;color:'+(w.days[d]?'#e6c65c':'#5c5546')+';font-weight:'+(w.days[d]?'700':'400')+(i===ti?';border-bottom:2px solid #e6c65c':'')+'">'+d+'</span>';});if(w.tag)h+='<span style="font-size:.65rem;color:#a99f83;border:1px solid rgba(201,162,39,.3);border-radius:999px;padding:0 6px">'+w.tag+'</span>';return h+'</div>';}
 function weeklyDetailHtml(w){if(!w)return '';var D=['一','二','三','四','五','六','日'];var a=D.filter(function(d){return w.times[d];}).map(function(d){return d+w.times[d];});var shift=w.shift||w.tag||'';return '<div style="border-top:1px solid rgba(201,162,39,.2);margin:10px 0 6px"></div>'+(shift?'<div style="font-size:.85rem">時段：'+shift+'</div>':'')+'<div style="font-size:.78rem;color:#c9a227;letter-spacing:2px;margin-top:8px">本週報班</div>'+weekRowHtml(w)+(a.length?'<div style="font-size:.75rem;color:#a99f83;margin-top:3px">'+a.join('　')+'</div>':'')+'<div style="font-size:.72rem;color:#a99f83;margin-top:6px">時段以當天班表為主</div>';}
 </script>
-</body>
+<script>
+function personTags(seg){var tags=[];if(/學生/.test(seg))tags.push('學生');var m=seg.match(/(9\d|0\d)\s*年(?:次)?(?![齡紀])/) ;if(m)tags.push(m[1]+'年次');return tags;}
+function tagPills(tags){return (tags||[]).map(function(t){return '<span style="display:inline-block;margin-left:5px;padding:0 6px;border:1px solid rgba(230,198,92,.65);color:#e6c65c;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px">'+t+'</span>';}).join('');}
+</script></body>
 </html>
