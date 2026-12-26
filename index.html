@@ -1003,7 +1003,7 @@ function openReviewLightbox(ctx){
   document.body.appendChild(ov);
   ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');var _ri=ov.querySelector('#rlInfo');if(_ri){var _chips=ctx.time?ctx.time.split('.').map(function(t){return '<span style="display:inline-block;margin:2px 3px 2px 0;padding:0 6px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.78rem">'+t.trim()+'</span>';}).join(''):'';_ri.innerHTML=(ctx.time?'今日空班 '+_chips+'<br>':'')+(ctx.stats?ctx.stats:'')+weeklyDetailHtml(weeklyInfo(ctx.name));}
   const big=ov.querySelector('#rlBig'),cap=ov.querySelector('#rlCap'),thumbs=ov.querySelector('#rlThumbs');
-  function setBig(src,label){big.src=src;cap.textContent=label?ctx.name+' · '+label:ctx.name;
+  function setBig(src,label){big.src=src;cap.textContent=label?label:'';
     thumbs.querySelectorAll('img').forEach(function(t){t.style.borderColor=t.src===src?'#e6c65c':'rgba(201,162,39,.3)';});}
   function addThumb(src,label){
     const t=document.createElement('img');t.src=src;t.alt=label;
@@ -1626,7 +1626,7 @@ window.__weeklyMap={};
 function parseWeeklyText(text){var map={};String(text||'').split(/\n/).forEach(function(line){line=line.trim();if(!line)return;var i=line.indexOf(' ');if(i<0){map[line]='';return;}map[line.slice(0,i).trim()]=line.slice(i+1).trim();});return map;}
 function weeklyInfo(name){var raw=(window.__weeklyMap||{})[name];if(raw===undefined)return null;var r={days:{},times:{},tag:'',shift:''};String(raw).split(/\s+/).forEach(function(t){if(!t)return;if(t==='休檔'||t==='休'||t==='PT'||t==='人到再約'||t==='人到在約'){r.tag=(t==='休'?'休檔':(t==='人到在約'?'人到再約':t));return;}if(t.indexOf('時段')===0){r.shift=t.slice(2);return;}var m=t.match(/^([一二三四五六日])(.*)$/);if(m){r.days[m[1]]=1;if(m[2])r.times[m[1]]=m[2];}});return r;}
 function weekRowHtml(w){var D=['一','二','三','四','五','六','日'],ti=(new Date().getDay()+6)%7,h='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid rgba(201,162,39,.15)">';D.forEach(function(d,i){h+='<span style="font-size:.68rem;padding:1px 2px;color:'+(w.days[d]?'#e6c65c':'#5c5546')+';font-weight:'+(w.days[d]?'700':'400')+(i===ti?';border-bottom:2px solid #e6c65c':'')+'">'+d+'</span>';});if(w.tag)h+='<span style="font-size:.65rem;color:#a99f83;border:1px solid rgba(201,162,39,.3);border-radius:999px;padding:0 6px">'+w.tag+'</span>';return h+'</div>';}
-function weeklyDetailHtml(w){if(!w)return '';var D=['一','二','三','四','五','六','日'];var a=D.filter(function(d){return w.times[d];}).map(function(d){return d+w.times[d];});var shift=w.shift||w.tag||'';return '<div style="border-top:1px solid rgba(201,162,39,.2);margin:10px 0 6px"></div>'+(shift?'<div style="font-size:.85rem">時段：'+shift+'</div>':'')+weekRowHtml(w)+(a.length?'<div style="font-size:.75rem;color:#a99f83;margin-top:3px">'+a.join('　')+'</div>':'');}
+function weeklyDetailHtml(w){if(!w)return '';var D=['一','二','三','四','五','六','日'];var a=D.filter(function(d){return w.times[d];}).map(function(d){return d+w.times[d];});var shift=w.shift||w.tag||'';return '<div style="border-top:1px solid rgba(201,162,39,.2);margin:10px 0 6px"></div>'+(shift?'<div style="font-size:.85rem">時段：'+shift+'</div>':'')+'<div style="font-size:.78rem;color:#c9a227;letter-spacing:2px;margin-top:8px">本週報班</div>'+weekRowHtml(w)+(a.length?'<div style="font-size:.75rem;color:#a99f83;margin-top:3px">'+a.join('　')+'</div>':'');}
 </script>
 </body>
 </html>
