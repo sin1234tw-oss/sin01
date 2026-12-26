@@ -209,7 +209,7 @@ function fetchShopTab(tabName,folderNum){
   document.getElementById('dImages').innerHTML='';document.getElementById('dMissing').textContent='';var _dl=document.getElementById('dLeave');if(_dl)_dl.textContent='';
   const old=document.getElementById('jsonp');if(old)old.remove();
   const s=document.createElement('script');s.id='jsonp';
-  s.src=`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&range=A1:A4&sheet=${encodeURIComponent(tabName)}&cachebust=`+Date.now();
+  s.src=`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:googleTabCallback&headers=0&range=A1:A5&sheet=${encodeURIComponent(tabName)}&cachebust=`+Date.now();
   document.body.appendChild(s);
 }
 function googleTabCallback(data){
@@ -224,7 +224,7 @@ function googleTabCallback(data){
       else{sheetNote=cellText(rows[0]).trim();box.textContent='班表等待更新中';}
     }else box.textContent='班表等待更新中';
     var _va=document.getElementById('venueAddr');if(_va){var _a=(data&&data.table&&data.table.rows&&data.table.rows[3]&&data.table.rows[3].c&&data.table.rows[3].c[0])?String(data.table.rows[3].c[0].v||''):'';_va.textContent=_a;_va.style.display=_a?'inline':'none';}var _ut=document.getElementById('updateTime');if(_ut){var _t=(data&&data.table&&data.table.rows&&data.table.rows[2]&&data.table.rows[2].c&&data.table.rows[2].c[0])?String(data.table.rows[2].c[0].f||data.table.rows[2].c[0].v||''):'';var _m=_t.match(/(\d{1,2}):(\d{2})/);_ut.textContent=(_m&&box.textContent!=='班表等待更新中')?(((+_m[1]>18||(+_m[1]==18&&+_m[2]>0))?'晚場-更新完成時間':'更新完成時間 ')+_m[1].padStart(2,'0')+':'+_m[2]):'';}
-    const persons=parsePersons(box.textContent||'');
+    window.__weeklyMap=parseWeeklyText((data&&data.table&&data.table.rows&&data.table.rows[4]&&data.table.rows[4].c&&data.table.rows[4].c[0])?String(data.table.rows[4].c[0].v||''):'' );const persons=parsePersons(box.textContent||'');
     const noteBox=document.getElementById('dNote');
     const note=sheetNote||VENUE_NOTES[folder]||'';
     noteBox.textContent=note;noteBox.style.display=note?'block':'none';
@@ -239,7 +239,7 @@ if(/請假/.test(person.time||'')){if(!_leaveShown){_leaveShown=true;var _dv=doc
         card.style.cssText='border:1px solid rgba(201,162,39,.35);border-radius:8px;overflow:hidden;background:#111'+(/滿|請假/.test(person.time||'')?';opacity:.62;filter:grayscale(.35)':'');
         const pw=document.createElement('div');
         pw.style.cssText='aspect-ratio:1/1;background:#1c1c1c;cursor:pointer';
-        pw.onclick=()=>{openReviewLightbox({folder:folder,name:person.name,price:person.price,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+folder+'/'});};
+        pw.onclick=()=>{openReviewLightbox({folder:folder,name:person.name,price:person.price,time:person.time,stats:person.stats,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+folder+'/'});};
         const img=document.createElement('img');img.src=url;img.loading='lazy';
         img.style.cssText='width:100%;height:100%;object-fit:contain;display:block';
         img.onerror=()=>{urlIdx++;if(urlIdx<urls.length){img.src=urls[urlIdx];return;}pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">暫無照片</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
@@ -251,7 +251,7 @@ if(/請假/.test(person.time||'')){if(!_leaveShown){_leaveShown=true;var _dv=doc
         if(person.isNew){const tag=document.createElement('span');tag.textContent='新人';tag.style.cssText='margin-left:6px;padding:0 5px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px';info.querySelector('b').after(tag);}
         if(person.time){const tc=info.querySelector('.tc');person.time.split('.').forEach(function(t){const chip=document.createElement('span');chip.textContent=t.trim();chip.style.cssText='display:inline-block;margin:2px 3px 2px 0;padding:0 5px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.65rem';tc.appendChild(chip);});}
         if(person.stats)info.querySelector('.st').textContent=person.stats;
-        if(person.origin)info.querySelector('.org').textContent='('+person.origin+')';
+        if(person.origin)info.querySelector('.org').textContent='('+person.origin+')';var _w=weeklyInfo(person.name);if(_w)info.insertAdjacentHTML('beforeend',weekRowHtml(_w));
         
         card.appendChild(pw);card.appendChild(info);area.appendChild(card);
       });
@@ -296,6 +296,7 @@ function openReviewLightbox(ctx){
     +'<div style="display:flex;justify-content:space-between;align-items:center;padding-right:76px"><div id="rlTitle" style="color:#e6c65c;font-size:1.15rem;font-weight:700;letter-spacing:2px"></div>'
     +'<button id="rlClose" style="padding:7px 18px;border-radius:999px;border:1px solid rgba(201,162,39,.5);background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));color:#ead9ab;font-size:.78rem;letter-spacing:2px;cursor:pointer">‹ 返回</button></div>'
     +'<img id="rlBig" style="width:100%;max-height:62vh;object-fit:contain;border:1px solid rgba(201,162,39,.5);border-radius:10px;margin-top:12px;background:#0d0c08">'
+    +'<div id="rlInfo" style="line-height:1.8;font-size:.88rem;margin-top:8px"></div>'
     +'<div id="rlCap" style="text-align:center;color:#a99f83;font-size:.8rem;margin:8px 0 2px"></div>'
     +'<div id="rlReviewLabel" style="display:none;color:#e6c65c;font-size:.85rem;letter-spacing:3px;margin:14px 0 8px">客評</div>'
     +'<div id="rlThumbs" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px"></div>'
@@ -303,7 +304,7 @@ function openReviewLightbox(ctx){
     +'<button id="rlClose2" style="width:100%;padding:12px;margin-top:10px;background:transparent;border:1px solid rgba(201,162,39,.5);border-radius:8px;color:#e6c65c;font-size:.95rem;cursor:pointer">✕ 關閉</button>'
     +'</div></div>');
   document.body.appendChild(ov);
-  ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');
+  ov.querySelector('#rlTitle').textContent=ctx.name+(ctx.price?'（'+ctx.price+'單）':'');var _ri=ov.querySelector('#rlInfo');if(_ri){var _chips=ctx.time?ctx.time.split('.').map(function(t){return '<span style="display:inline-block;margin:2px 3px 2px 0;padding:0 6px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.78rem">'+t.trim()+'</span>';}).join(''):'';_ri.innerHTML=(ctx.time?'今日空班 '+_chips+'<br>':'')+(ctx.stats?ctx.stats:'')+weeklyDetailHtml(weeklyInfo(ctx.name));}
   const big=ov.querySelector('#rlBig'),cap=ov.querySelector('#rlCap'),thumbs=ov.querySelector('#rlThumbs');
   function setBig(src,label){big.src=src;cap.textContent=label?ctx.name+' · '+label:ctx.name;
     thumbs.querySelectorAll('img').forEach(function(t){t.style.borderColor=t.src===src?'#e6c65c':'rgba(201,162,39,.3)';});}
@@ -478,6 +479,15 @@ function openReviewForm(ctx){
    e.preventDefault();el.blur();openPop(el);
  },true);
 })();
+</script>
+
+<script>
+/* 本週報班 A5：一行一人「名字 時段12-17 一 二12-17 六」休檔/PT/人到再約照表上寫 */
+window.__weeklyMap={};
+function parseWeeklyText(text){var map={};String(text||'').split(/\n/).forEach(function(line){line=line.trim();if(!line)return;var i=line.indexOf(' ');if(i<0){map[line]='';return;}map[line.slice(0,i).trim()]=line.slice(i+1).trim();});return map;}
+function weeklyInfo(name){var raw=(window.__weeklyMap||{})[name];if(raw===undefined)return null;var r={days:{},times:{},tag:'',shift:''};String(raw).split(/\s+/).forEach(function(t){if(!t)return;if(t==='休檔'||t==='休'||t==='PT'||t==='人到再約'||t==='人到在約'){r.tag=(t==='休'?'休檔':(t==='人到在約'?'人到再約':t));return;}if(t.indexOf('時段')===0){r.shift=t.slice(2);return;}var m=t.match(/^([一二三四五六日])(.*)$/);if(m){r.days[m[1]]=1;if(m[2])r.times[m[1]]=m[2];}});return r;}
+function weekRowHtml(w){var D=['一','二','三','四','五','六','日'],ti=(new Date().getDay()+6)%7,h='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid rgba(201,162,39,.15)">';D.forEach(function(d,i){h+='<span style="font-size:.68rem;padding:1px 2px;color:'+(w.days[d]?'#e6c65c':'#5c5546')+';font-weight:'+(w.days[d]?'700':'400')+(i===ti?';border-bottom:2px solid #e6c65c':'')+'">'+d+'</span>';});if(w.tag)h+='<span style="font-size:.65rem;color:#a99f83;border:1px solid rgba(201,162,39,.3);border-radius:999px;padding:0 6px">'+w.tag+'</span>';return h+'</div>';}
+function weeklyDetailHtml(w){if(!w)return '';var D=['一','二','三','四','五','六','日'];var a=D.filter(function(d){return w.times[d];}).map(function(d){return d+w.times[d];});var shift=w.shift||w.tag||'';return '<div style="border-top:1px solid rgba(201,162,39,.2);margin:10px 0 6px"></div>'+(shift?'<div style="font-size:.85rem">時段：'+shift+'</div>':'')+weekRowHtml(w)+(a.length?'<div style="font-size:.75rem;color:#a99f83;margin-top:3px">'+a.join('　')+'</div>':'');}
 </script>
 </body>
 </html>
