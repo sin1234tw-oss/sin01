@@ -104,7 +104,7 @@ textarea,select{font-size:16px!important}
 <script>
 const SPREADSHEET_ID='1i0yb8gEWBHBJaY6KGtc_NasIC6oe5XUBx9wwoO3_MiM';
 let folder='1';
-function fmtToday(){const t=new Date();const w=["週日","週一","週二","週三","週四","週五","週六"];return `${t.getMonth()+1}/${t.getDate()} ${w[t.getDay()]}`;}
+function fmtToday(){const t=new Date();if(t.getHours()<5)t.setDate(t.getDate()-1);const w=["週日","週一","週二","週三","週四","週五","週六"];return `${t.getMonth()+1}/${t.getDate()} ${w[t.getDay()]}`;}
 document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
 const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';

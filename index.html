@@ -664,7 +664,7 @@ document.getElementById('photoLightbox').style.display = "none";
 
 /* 輔支函式：取得今天的「幾月幾號週幾」 */
 function getFormattedToday() {
-const today = new Date();
+const today = new Date(); if(today.getHours()<5) today.setDate(today.getDate()-1);
 const month = today.getMonth() + 1;
 const date = today.getDate();
 const weekdays = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
@@ -674,7 +674,7 @@ return ` (${month}/${date} ${dayOfWeek})`;
 
 /* 本週報班標題：自動顯示本週一到週日的日期 */
 function getWeekRange() {
-const today = new Date();
+const today = new Date(); if(today.getHours()<5) today.setDate(today.getDate()-1);
 const diffToMonday = (today.getDay() + 6) % 7; // 週一為一週開始
 const monday = new Date(today);
 monday.setDate(today.getDate() - diffToMonday);
