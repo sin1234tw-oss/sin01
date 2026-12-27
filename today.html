@@ -242,7 +242,7 @@ if(/請假/.test(person.time||'')){if(!_leaveShown){_leaveShown=true;var _dv=doc
         pw.onclick=()=>{openReviewLightbox({folder:folder,name:person.name,price:person.price,time:person.time,stats:person.stats,tags:person.tags,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+folder+'/'});};
         const img=document.createElement('img');img.src=url;img.loading='lazy';
         img.style.cssText='width:100%;height:100%;object-fit:contain;display:block';
-        img.onerror=()=>{urlIdx++;if(urlIdx<urls.length){img.src=urls[urlIdx];return;}pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">暫無照片</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
+        img.onerror=()=>{urlIdx++;if(urlIdx<urls.length){img.src=urls[urlIdx];return;}pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">等待店家處理</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
         pw.appendChild(img);
         const info=document.createElement('div');
         info.style.cssText='padding:7px;line-height:1.55;font-size:.72rem;color:#e8e0cc';
