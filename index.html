@@ -737,7 +737,7 @@ function parsePersons(text){
       .replace(/(?:⭕️?)+未到班(?:⭕️?)*/g,'')
       .replace(/[()（）]/g,'').split('\n').map(function(s){return s.trim();}).filter(function(s){return s && !/^[\d.\s]+$/.test(s);})
       .slice(0,2).join(' ');
-    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:timeM?expandTime(timeM[1]||timeM[0]):singleTime, stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc, tags:personTags(clean.slice(Math.max(0,h.index-15),h.end)+block.slice(0,80))});
+    persons.push({name:h.name, isNew:/新人|new/i.test(clean.slice(Math.max(0,h.index-12),h.end)), price:h.price||priceFallback, time:cleanTime(timeM?expandTime(timeM[1]||timeM[0]):singleTime), stats:statM?(statM[1]+' / '+statM[2]+' / '+statM[3].toUpperCase()):'', origin:((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/) ? ((h.raw||'')+block).match(/[（(](原[^）)]+)[）)]/)[1] : '', desc:desc, tags:personTags(clean.slice(Math.max(0,h.index-15),h.end)+block.slice(0,80))});
   });
   persons.sort(function(a,b){ var ag=/請假/.test(a.time)?2:(/滿/.test(a.time)?1:0), bg=/請假/.test(b.time)?2:(/滿/.test(b.time)?1:0); if(ag!==bg) return ag-bg; return (b.isNew?1:0)-(a.isNew?1:0); });
   return persons;
@@ -1624,7 +1624,9 @@ function weekRowHtml(w){var D=['一','二','三','四','五','六','日'],ti=(ne
 function weeklyDetailHtml(w){if(!w)return '';var D=['一','二','三','四','五','六','日'];var a=D.filter(function(d){return w.times[d];}).map(function(d){return d+w.times[d];});var shift=w.shift||w.tag||'';return '<div style="border-top:1px solid rgba(201,162,39,.2);margin:10px 0 6px"></div>'+(shift?'<div style="font-size:.85rem">時段：'+shift+'</div>':'')+'<div style="font-size:.78rem;color:#c9a227;letter-spacing:2px;margin-top:8px">本週報班</div>'+weekRowHtml(w)+(a.length?'<div style="font-size:.75rem;color:#a99f83;margin-top:3px">'+a.join('　')+'</div>':'')+'<div style="font-size:.72rem;color:#a99f83;margin-top:6px">時段以當天班表為主</div>';}
 </script>
 <script>
-function personTags(seg){var tags=[];if(/學生/.test(seg))tags.push('學生');var m=seg.match(/(9\d|0\d)\s*年(?:次)?(?![齡紀])/) ;if(m)tags.push(m[1]+'年次');return tags;}
+function personTags(seg){var tags=[];if(/學生/.test(seg))tags.push('學生');var m=seg.match(/(95|96|97)\s*年(?:次)?(?![齡紀])/) ;if(m)tags.push(m[1]+'年次');return tags;}
 function tagPills(tags){return (tags||[]).map(function(t){return '<span style="display:inline-block;margin-left:5px;padding:0 6px;border:1px solid rgba(230,198,92,.65);color:#e6c65c;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px">'+t+'</span>';}).join('');}
+</script><script>
+function cleanTime(t){t=String(t||'').trim();if(!t)return '';if(/請假/.test(t))return '請假';if(/失聯/.test(t))return '失聯';if(/休檔/.test(t))return '休檔';if(/人到[再在]約/.test(t))return '人到再約';if(/滿/.test(t)&&!/^\d/.test(t))return '滿';var nums=t.match(/\d{1,4}(?:\.\d{1,2})*/);return nums?nums[0]:'';}
 </script></body>
 </html>
