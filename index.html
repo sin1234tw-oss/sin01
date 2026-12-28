@@ -1493,48 +1493,33 @@ function simplifyGuide(legs,i,vLat,vLon){
 }
 function showWalkGuide(i,st,exit,box,btn){
   if(box.getAttribute('data-loaded')){box.hidden=!box.hidden;return;}
-  box.hidden=false;box.innerHTML='<div class="loc-note">'+T('規劃步行路線中…','Planning walking route…')+'</div>';
-  resolveCoords(i).then(function(c){
-    var ec=exitCoord(st,exit);
-    function routeBody(locs,opts){var b={locations:locs,costing:'pedestrian',directions_options:{language:lang()==='en'?'en-US':'zh',units:'kilometers'}};if(opts)b.costing_options={pedestrian:opts};return b;}
-    function tryRoute(body,n){
-      var ctl=('AbortController' in window)?new AbortController():null;
-      var timer=ctl?setTimeout(function(){ctl.abort();},20000):null;
-      return fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
-        .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.json();})
-        .catch(function(e){if(timer)clearTimeout(timer);if(n<1)return tryRoute(body,n+1);throw e;});
-    }
-    function alleyLen(d){var a=0;d.trip.legs.forEach(function(l){l.maneuvers.forEach(function(m){if(m.street_names&&/[巷弄]/.test(m.street_names[0]))a+=m.length*1000;});});return a;}
-    function totalLen(d){var a=0;d.trip.legs.forEach(function(l){a+=l.summary.length*1000;});return a;}
-    var baseLocs=[{lat:ec[0],lon:ec[1]},{lat:c.lat,lon:c.lon}];
-    return tryRoute(routeBody(baseLocs),0).then(function(d){
-      if(alleyLen(d)<=80&&i!==0)return d;/*1館長春路62在林森北路東側，試大路版走林森北路*/
-      /*走小巷就試大路版：人行道偏好＋路口轉折點，選巷子最少又不繞遠的*/
-      var cands=[
-        routeBody(baseLocs,{sidewalk_factor:0.1,walkway_factor:5,alley_factor:20,use_living_streets:0,use_tracks:0}),
-        routeBody([{lat:ec[0],lon:ec[1]},{lat:ec[0]+0.0003,lon:c.lon,type:'through'},{lat:c.lat,lon:c.lon}]),
-        routeBody([{lat:ec[0],lon:ec[1]},{lat:ec[0]-0.0003,lon:c.lon,type:'through'},{lat:c.lat,lon:c.lon}])
-      ];
-      return Promise.all(cands.map(function(b){return tryRoute(b,0).catch(function(){return null;});})).then(function(ds){
-        var best=d,bs=totalLen(d)+3*alleyLen(d);
-        ds.forEach(function(x){if(!x)return;var sc=totalLen(x)+3*alleyLen(x);if(sc<bs){bs=sc;best=x;}});
-        return best;
-      });
-    })
-      .then(function(d){
-        var legs=d.trip.legs;
-        var start=exit?T(st.name+'站'+exit+'號出口出來','Exit '+exit+', '+st.name+' Station'):T(st.name+'站出來','Leave '+st.name+' Station');
-        var html='<div class="loc-step">'+esc(start)+'</div>';
-        simplifyGuide(legs,i,c.lat,c.lon).forEach(function(s){html+='<div class="loc-step">↓ '+esc(s)+'</div>';});
-        html+='<div class="loc-step">↓ '+T('請在一樓等待，通報幹部。','Please wait on the 1st floor and let our staff know.')+'</div>';
-        var totalM=0,totalT=0;legs.forEach(function(l){totalM+=l.summary.length*1000;totalT+=l.summary.time;});totalM=Math.round(totalM);var mins=Math.max(1,Math.round(totalT/60));
-        html+='<div class="loc-step loc-step-end">'+T('到'+(i+1)+'館・'+names[i]+'（'+addrs[i]+'），全程約 '+totalM+' 公尺，大約 '+mins+' 分鐘','Arrive at Venue '+(i+1)+' · '+names[i]+' ('+addrs[i]+'), about '+totalM+' m, about '+mins+' min')+'</div>';
-        html+='<div class="loc-guide-hint">'+T('如果還是看不懂，請點上面導航看 Google 地圖。','Still not sure? Tap the navigation buttons above to open Google Maps.')+'</div>';
-        box.innerHTML=html;box.setAttribute('data-loaded','1');
-      });
-  }).catch(function(){
-    box.innerHTML='<div class="loc-note">'+T('暫時抓不到步行指引，請用地圖導航。','Walking directions unavailable. Please use map navigation.')+'</div><div class="loc-guide-hint">'+T('如果還是看不懂，請點上面導航看 Google 地圖。','Still not sure? Tap the navigation buttons above to open Google Maps.')+'</div>';
-  });
+  box.hidden=false;
+  var ZH=[
+    ['雙連站1號出口出來','右轉民生西路，過中山北路後民生東路一段直走','右轉林森北路直走','左轉長春路就到'],
+    ['雙連站1號出口出來','右轉民生西路，過中山北路後民生東路一段直走','右轉林森北路一直走就到，右手邊'],
+    ['雙連站1號出口出來','右轉民生西路，過中山北路後民生東路一段直走','右轉林森北路一直走就到，左手邊'],
+    [],
+    ['中山國小站2號出口出來','左轉林森北路一直走就到，左手邊'],
+    ['中山國小站2號出口出來','左轉林森北路','右轉錦州街就到，左手邊'],
+    ['松江南京站1號出口出來','右轉南京東路二段一直走就到，右手邊'],
+    ['中山國小站1號出口出來','右轉林森北路一直走就到，右手邊']
+  ];
+  var EN=[
+    ['Exit 1, 雙連 Station','Turn right onto 民生西路, cross 中山北路 and keep straight on 民生東路一段','Turn right onto 林森北路 and keep straight','Turn left onto 長春路 and you are there'],
+    ['Exit 1, 雙連 Station','Turn right onto 民生西路, cross 中山北路 and keep straight on 民生東路一段','Turn right onto 林森北路 and keep walking, on your right'],
+    ['Exit 1, 雙連 Station','Turn right onto 民生西路, cross 中山北路 and keep straight on 民生東路一段','Turn right onto 林森北路 and keep walking, on your left'],
+    [],
+    ['Exit 2, 中山國小 Station','Turn left onto 林森北路 and keep walking, on your left'],
+    ['Exit 2, 中山國小 Station','Turn left onto 林森北路','Turn right onto 錦州街, on your left'],
+    ['Exit 1, 松江南京 Station','Turn right onto 南京東路二段 and keep walking, on your right'],
+    ['Exit 1, 中山國小 Station','Turn right onto 林森北路 and keep walking, on your right']
+  ];
+  var steps=(lang()==='en'?EN:ZH)[i]||[];
+  var html='';
+  steps.forEach(function(t,idx){html+='<div class="loc-step">'+(idx?'↓ ':'')+esc(t)+'</div>';});
+  html+='<div class="loc-step">↓ '+T('請在一樓等待，通報幹部','Please wait on the 1st floor and let our staff know')+'</div>';
+  html+='<div class="loc-guide-hint">'+T('如果還是看不懂，請點上面導航看 Google 地圖。','Still not sure? Tap the navigation buttons above to open Google Maps.')+'</div>';
+  box.innerHTML=html;box.setAttribute('data-loaded','1');
 }
 function showMrt(i,panel){
   panel.innerHTML='<div class="loc-note">'+T('計算最近捷運站中…','Finding nearest MRT stations…')+'</div>';
