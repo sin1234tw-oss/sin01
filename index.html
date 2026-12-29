@@ -852,7 +852,7 @@ info.querySelector('b').textContent = person.name + (person.price ? '　' + pers
 if (person.isNew) {
   const tag = document.createElement('span');
   tag.textContent = '新人';
-  tag.style.cssText = "margin-left:6px;padding:0 5px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:0.62rem;font-weight:700;vertical-align:2px;";
+  tag.style.cssText = "display:inline-block;white-space:nowrap;margin-left:6px;padding:0 5px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:0.62rem;font-weight:700;vertical-align:2px;";
   info.querySelector('b').after(tag);
 }
 if(person.tags&&person.tags.length){info.querySelector('b').insertAdjacentHTML('afterend',tagPills(person.tags));}
@@ -1615,7 +1615,7 @@ function weeklyDetailHtml(w){if(!w)return '';var D=['一','二','三','四','五
 </script>
 <script>
 function personTags(seg){var tags=[];if(/學生/.test(seg))tags.push('學生');var m=seg.match(/(95|96|97)\s*年(?:次)?(?![齡紀])/) ;if(m)tags.push(m[1]+'年次');return tags;}
-function tagPills(tags){return (tags||[]).map(function(t){return '<span style="display:inline-block;margin-left:5px;padding:0 6px;border:1px solid rgba(230,198,92,.65);color:#e6c65c;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px">'+t+'</span>';}).join('');}
+function tagPills(tags){return (tags||[]).map(function(t){return '<span style="display:inline-block;white-space:nowrap;margin-left:5px;padding:0 6px;border:1px solid rgba(230,198,92,.65);color:#e6c65c;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px">'+t+'</span>';}).join('');}
 </script><script>
 function cleanTime(t){t=String(t||'').trim();if(!t)return '';if(/請假/.test(t))return '請假';if(/失聯/.test(t))return '失聯';if(/休檔/.test(t))return '休檔';if(/人到[再在]約/.test(t))return '人到再約';if(/滿/.test(t)&&!/^\d/.test(t))return '滿';var nums=t.match(/\d{1,4}(?:\.\d{1,2})*/);return nums?nums[0]:'';}
 </script></body>
