@@ -533,7 +533,7 @@ function photoExists(name,folder){return new Promise(function(res){
     img.src='https://sin1234tw-oss.github.io/sin05/'+folder+'/'+encodeURIComponent(vs[i])+'.jpg';}
   tryNext();
 });}
-async function copyAll(btn){
+async function copyAll(btn){window.__scanning=true;
   var lines=[],okVenues=[],failVenues=[];
   for(var t=0;t<TABS.length;t++){
     btn.textContent='掃描中…'+TABS[t][1]+'館（'+(t+1)+'/'+TABS.length+'）';
@@ -559,15 +559,15 @@ async function copyAll(btn){
 失敗沒掃到：'+failVenues.length+' 館'+(failVenues.length?'（'+failVenues.join('、')+'）':'')+(lines.length?'
 
 複製完回 c2 按貼上清單':'');
-  if(!lines.length){alert(summary);btn.textContent='全部都有照片 ✓（'+report+'）';setTimeout(render,3500);return;}
+  if(!lines.length){alert(summary);btn.textContent='全部都有照片 ✓（'+report+'）';setTimeout(function(){window.__scanning=false;render();},3500);return;}
   var txt='缺照片清單
 '+lines.join('
 ');
-  function done(){alert(summary);btn.textContent='複製好了 ✓ 回 c2 按貼上清單（'+report+'）';setTimeout(render,4000);}
+  function done(){alert(summary);btn.textContent='複製好了 ✓ 回 c2 按貼上清單（'+report+'）';setTimeout(function(){window.__scanning=false;render();},4000);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fb();});}else fb();
   function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗（'+report+'）';}ta.remove();}
 }
-function render(){
+function render(){if(window.__scanning)return;
   document.querySelectorAll('.copyAllMissing').forEach(function(box){
     box.innerHTML='';
     if(!isOwner())return;
