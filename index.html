@@ -455,7 +455,7 @@ textarea,select{font-size:16px!important}
     <div id="shopMenuModal" class="modal">
         <div class="modal-content">
             <button onclick="closeModal('shopMenuModal')" style="position:absolute;top:14px;right:92px;padding:5px 12px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.68rem;letter-spacing:1px;cursor:pointer;z-index:1001;">回主選單</button>
-            <div class="modal-title-header">請選擇指定館別</div>
+            <div class="modal-title-header">請選擇指定館別</div><div class="copyAllMissing"></div>
             <div class="sub-menu-container">
                 <div class="sub-menu-btn" onclick="fetchShopTab('1館-臺姬殿', '1')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 1</div><div style="letter-spacing:3px;">1館 · 臺姬殿</div></div>
                 <div class="sub-menu-btn" onclick="fetchShopTab('2館-沐湯會', '2')"><div style="color:#a68d55;font-size:.62rem;letter-spacing:3px;margin-bottom:5px;">VENUE 2</div><div style="letter-spacing:3px;">2館 · 沐湯會</div></div>
@@ -1633,6 +1633,60 @@ window.__renderMissing=function(box,missing,venue){
   };
   box.appendChild(b);
 };
+</script>
+<script>
+(function(){
+var TABS=[['1館-臺姬殿','1'],['2館-沐湯會','2'],['3館-愛寶','3'],['5館-潘朵拉','5'],['6館-手中情','6'],['7館-伯爵','7'],['8館-大巨蛋','8']];
+function isOwner(){try{return (localStorage.getItem('sinGateOwner')||sessionStorage.getItem('sinGateOwner'))==='1';}catch(e){return false;}}
+function fetchTab(tab){return new Promise(function(res){
+  var cb='__missCb'+Math.random().toString(36).slice(2);
+  window[cb]=function(data){delete window[cb];res(data);};
+  var sc=document.createElement('script');
+  sc.src='https://docs.google.com/spreadsheets/d/'+SPREADSHEET_ID+'/gviz/tq?tqx=responseHandler:'+cb+'&headers=0&range=A1:A5&sheet='+encodeURIComponent(tab)+'&cachebust='+Date.now();
+  sc.onerror=function(){res(null);};document.body.appendChild(sc);
+  setTimeout(function(){res(null);},12000);
+});}
+function photoExists(name,folder){return new Promise(function(res){
+  var vs=[name,name.toLowerCase(),name.toUpperCase(),name.charAt(0).toUpperCase()+name.slice(1).toLowerCase()];
+  vs=vs.filter(function(v,i){return vs.indexOf(v)===i;});
+  var i=0;function tryNext(){if(i>=vs.length){res(false);return;}
+    var img=new Image();img.onload=function(){res(true);};img.onerror=function(){i++;tryNext();};
+    img.src='https://sin1234tw-oss.github.io/sin05/'+folder+'/'+encodeURIComponent(vs[i])+'.jpg';}
+  tryNext();
+});}
+async function copyAll(btn){
+  var lines=[];
+  for(var t=0;t<TABS.length;t++){
+    btn.textContent='抓取中…'+TABS[t][1]+'館';
+    var data=await fetchTab(TABS[t][0]);
+    var text='';
+    try{text=String(data.table.rows[1].c[0].v||'');}catch(e){}
+    var persons=(typeof parsePersons==='function'&&text)?parsePersons(text):[];
+    var missing=[];
+    for(var p=0;p<persons.length;p++){
+      if(!(await photoExists(persons[p].name,TABS[t][1])))missing.push(persons[p].name);
+    }
+    if(missing.length)lines.push(TABS[t][1]+'館：'+missing.join('、'));
+  }
+  if(!lines.length){btn.textContent='全部都有照片 ✓';setTimeout(render,2000);return;}
+  var txt='缺照片清單\n'+lines.join('\n');
+  function done(){btn.textContent='複製好了 ✓ 回 c2 按貼上清單';setTimeout(render,3000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fb();});}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗';}ta.remove();}
+}
+function render(){
+  document.querySelectorAll('.copyAllMissing').forEach(function(box){
+    box.innerHTML='';
+    if(!isOwner())return;
+    var b=document.createElement('button');b.type='button';b.textContent='複製全部館缺照片';
+    b.style.cssText='display:block;margin:14px auto 4px;padding:8px 22px;background:linear-gradient(160deg,rgba(201,162,39,.25),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.55);border-radius:999px;color:#ead9ab;font-size:.8rem;cursor:pointer';
+    b.onclick=function(){copyAll(b);};
+    box.appendChild(b);
+  });
+}
+window.__renderCopyAll=render;
+setInterval(render,3000);render();
+})();
 </script>
 </body>
 </html>
