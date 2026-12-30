@@ -109,14 +109,14 @@ document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
 const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';
 
-function gateSaved(){try{localStorage.removeItem('sinGateCode');localStorage.removeItem('a2GateCode');}catch(e){}try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'&&!window.__gateReloadCleared){window.__gateReloadCleared=1;sessionStorage.removeItem('sinGateCode');}return sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
-function gateSave(c){try{sessionStorage.setItem('sinGateCode',c);}catch(e){}}
+function gateSaved(){try{return localStorage.getItem('sinGateCode')||sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
+function gateSave(c){try{localStorage.setItem('sinGateCode',c);sessionStorage.setItem('sinGateCode',c);}catch(e){}}
 gateSaved();
 function gateNorm(v){v=String(v||'').trim();return /^[0-9]+$/.test(v)?v.padStart(4,'0'):v;}
 async function gateCheck(code){
   const res=await fetch(GATE_URL+'?check='+encodeURIComponent(code));
   const data=await res.json();
-  return !!data.ok;
+  try{localStorage.setItem('sinGateOwner',data.owner?'1':'0');}catch(e){}return !!data.ok;
 }
 function gateOpen(){
   document.getElementById('gate').style.display='none';
@@ -242,7 +242,7 @@ if(/請假/.test(person.time||'')){if(!_leaveShown){_leaveShown=true;var _dv=doc
         pw.onclick=()=>{openReviewLightbox({folder:folder,name:person.name,price:person.price,time:person.time,stats:person.stats,tags:person.tags,mainSrc:img.src,baseUrl:'https://sin1234tw-oss.github.io/sin05/'+folder+'/'});};
         const img=document.createElement('img');img.src=url;img.loading='lazy';
         img.style.cssText='width:100%;height:100%;object-fit:contain;display:block';
-        img.onerror=()=>{urlIdx++;if(urlIdx<urls.length){img.src=urls[urlIdx];return;}pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">等待店家處理</div>';missing.push(person.name);missingBox.textContent='缺照片（'+missing.length+'）：'+missing.join('、');};
+        img.onerror=()=>{urlIdx++;if(urlIdx<urls.length){img.src=urls[urlIdx];return;}pw.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:.85rem">等待店家處理</div>';missing.push(person.name);window.__renderMissing(missingBox,missing,folder);};
         pw.appendChild(img);
         const info=document.createElement('div');
         info.style.cssText='padding:7px;line-height:1.55;font-size:.72rem;color:#e8e0cc';
@@ -497,5 +497,21 @@ function tagPills(tags){return (tags||[]).map(function(t){return '<span style="d
 function cleanTime(t){t=String(t||'').trim();if(!t)return '';if(/請假/.test(t))return '請假';if(/失聯/.test(t))return '失聯';if(/休檔/.test(t))return '休檔';if(/人到[再在]約/.test(t))return '人到再約';if(/滿/.test(t)&&!/^\d/.test(t))return '滿';var nums=t.match(/\d{1,4}(?:\.\d{1,2})*/);return nums?nums[0]:'';}
 </script><script>
 function showWeeklyPhotos(num){var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:3000;overflow-y:auto;padding:16px;box-sizing:border-box;color:#e8e0cc';ov.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div style="color:#e6c65c;font-size:1.1rem;font-weight:700;letter-spacing:2px">'+num+'館 本週班表</div><button style="padding:7px 18px;border-radius:999px;border:1px solid rgba(201,162,39,.5);background:rgba(201,162,39,.15);color:#ead9ab;cursor:pointer">‹ 返回</button></div><div class="wkImgs" style="margin-top:12px;color:#a99f83;text-align:center">班表照片載入中…</div>';ov.querySelector('button').onclick=function(){ov.remove();};document.body.appendChild(ov);var box=ov.querySelector('.wkImgs');var folder='班表上傳/'+num+'班表';fetch('https://api.github.com/repos/sin1234tw-oss/sin01/contents/'+folder.split('/').map(encodeURIComponent).join('/')).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(files){var imgs=(Array.isArray(files)?files:[]).filter(function(f){return f.type==='file'&&/\.(jpg|jpeg|png|webp)$/i.test(f.name);}).sort(function(a,b){return a.name.localeCompare(b.name,'zh-Hant',{numeric:true});});if(!imgs.length){box.textContent='本週報班等待更新中';return;}box.innerHTML='';imgs.forEach(function(f){var img=document.createElement('img');img.src=f.download_url;img.style.cssText='width:100%;border:1px solid rgba(201,162,39,.5);border-radius:10px;margin-bottom:12px';box.appendChild(img);});}).catch(function(){box.textContent='本週報班等待更新中';});}
-</script></body>
+</script><script>
+window.__renderMissing=function(box,missing,venue){
+  if(!missing.length){box.innerHTML='';return;}
+  box.innerHTML='';
+  var t=document.createElement('span');t.textContent='缺照片（'+missing.length+'）：'+missing.join('、');box.appendChild(t);
+  var isOwner=false;try{isOwner=(localStorage.getItem('sinGateOwner')||sessionStorage.getItem('sinGateOwner'))==='1';}catch(e){}if(!isOwner)return;var b=document.createElement('button');b.type='button';b.textContent='複製缺照片清單';
+  b.style.cssText='margin-left:8px;padding:2px 10px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.72rem;cursor:pointer;vertical-align:1px';
+  b.onclick=function(){
+    var txt='缺照片清單\n'+venue+'館：'+missing.join('、');
+    function done(){b.textContent='複製好了 ✓';setTimeout(function(){b.textContent='複製缺照片清單';},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+  };
+  box.appendChild(b);
+};
+</script>
+</body>
 </html>

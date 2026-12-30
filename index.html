@@ -604,14 +604,14 @@ let currentParentModal = ''; // 紀錄當前是從哪個選單點進來的
 function openModal(id) { document.getElementById(id).style.display = "block";}
 const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';
 
-function gateSaved(){try{localStorage.removeItem('sinGateCode');localStorage.removeItem('a2GateCode');}catch(e){}try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'&&!window.__gateReloadCleared){window.__gateReloadCleared=1;sessionStorage.removeItem('sinGateCode');}return sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
-function gateSave(c){try{sessionStorage.setItem('sinGateCode',c);}catch(e){}}
+function gateSaved(){try{return localStorage.getItem('sinGateCode')||sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
+function gateSave(c){try{localStorage.setItem('sinGateCode',c);sessionStorage.setItem('sinGateCode',c);}catch(e){}}
 gateSaved();
 function gateNorm(v){v=String(v||'').trim();return /^[0-9]+$/.test(v)?v.padStart(4,'0'):v;}
 async function gateCheck(code){
   const res=await fetch(GATE_URL+'?check='+encodeURIComponent(code));
   const data=await res.json();
-  return !!data.ok;
+  try{localStorage.setItem('sinGateOwner',data.owner?'1':'0');}catch(e){}return !!data.ok;
 }
 async function openGate(){
   const saved=gateSaved();
@@ -839,7 +839,7 @@ img.onerror = function(){
   if (urlIdx < urls.length){ img.src = urls[urlIdx]; return; }
   photoWrap.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#77683f;font-size:0.85rem;">等待店家處理</div>';
   missing.push(person.name);
-  missingBox.textContent = "缺照片（" + missing.length + "）：" + missing.join("、");
+  window.__renderMissing(missingBox,missing,githubFolderNumber);
 };
 photoWrap.appendChild(img);
 const info = document.createElement('div');
@@ -1618,5 +1618,21 @@ function personTags(seg){var tags=[];if(/學生/.test(seg))tags.push('學生');v
 function tagPills(tags){return (tags||[]).map(function(t){return '<span style="display:inline-block;white-space:nowrap;margin-left:5px;padding:0 6px;border:1px solid rgba(230,198,92,.65);color:#e6c65c;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px">'+t+'</span>';}).join('');}
 </script><script>
 function cleanTime(t){t=String(t||'').trim();if(!t)return '';if(/請假/.test(t))return '請假';if(/失聯/.test(t))return '失聯';if(/休檔/.test(t))return '休檔';if(/人到[再在]約/.test(t))return '人到再約';if(/滿/.test(t)&&!/^\d/.test(t))return '滿';var nums=t.match(/\d{1,4}(?:\.\d{1,2})*/);return nums?nums[0]:'';}
-</script></body>
+</script><script>
+window.__renderMissing=function(box,missing,venue){
+  if(!missing.length){box.innerHTML='';return;}
+  box.innerHTML='';
+  var t=document.createElement('span');t.textContent='缺照片（'+missing.length+'）：'+missing.join('、');box.appendChild(t);
+  var isOwner=false;try{isOwner=(localStorage.getItem('sinGateOwner')||sessionStorage.getItem('sinGateOwner'))==='1';}catch(e){}if(!isOwner)return;var b=document.createElement('button');b.type='button';b.textContent='複製缺照片清單';
+  b.style.cssText='margin-left:8px;padding:2px 10px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.72rem;cursor:pointer;vertical-align:1px';
+  b.onclick=function(){
+    var txt='缺照片清單\n'+venue+'館：'+missing.join('、');
+    function done(){b.textContent='複製好了 ✓';setTimeout(function(){b.textContent='複製缺照片清單';},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+  };
+  box.appendChild(b);
+};
+</script>
+</body>
 </html>
