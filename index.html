@@ -1655,25 +1655,25 @@ function photoExists(name,folder){return new Promise(function(res){
   tryNext();
 });}
 async function copyAll(btn){window.__scanning=true;
-  var lines=[],okVenues=[],failVenues=[];
-  for(var t=0;t<TABS.length;t++){
-    btn.textContent='掃描中…'+TABS[t][1]+'館（'+(t+1)+'/'+TABS.length+'）';
+  btn.textContent='掃描中…全部館一起掃';var _done=0;var _wd=setTimeout(function(){alert('掃描逾時，請再按一次');window.__scanning=false;render();},25000);
+  var results=await Promise.all(TABS.map(async function(tab){
     try{
-      var data=await Promise.race([fetchTab(TABS[t][0]),new Promise(function(r){setTimeout(function(){r(null);},8000);})]);
-      var text='';
-      try{text=String(data.table.rows[1].c[0].v||'');}catch(e){}
-      if(!data||!text){failVenues.push(TABS[t][1]+'館');continue;}
+      var data=await Promise.race([fetchTab(tab[0]),new Promise(function(r){setTimeout(function(){r(null);},8000);})]);
+      var text='';try{text=String(data.table.rows[1].c[0].v||'');}catch(e){}
+      if(!data||!text)return{venue:tab[1],ok:false,missing:[]};
       var persons=(typeof parsePersons==='function')?parsePersons(text):[];
-      var missing=[];
-      for(var p=0;p<persons.length;p++){
-        var exists=await Promise.race([photoExists(persons[p].name,TABS[t][1]),new Promise(function(r){setTimeout(function(){r(true);},6000);})]);
-        if(!exists)missing.push(persons[p].name);
-      }
-      okVenues.push(TABS[t][1]+'館');
-      if(missing.length)lines.push(TABS[t][1]+'館：'+missing.join('、'));
-    }catch(e){failVenues.push(TABS[t][1]+'館');}
-  }
-  var report='掃完 '+okVenues.length+' 館';var summary='掃描完成
+      var checks=await Promise.all(persons.map(async function(person){
+        var exists=await Promise.race([photoExists(person.name,tab[1]),new Promise(function(r){setTimeout(function(){r(true);},6000);})]);
+        return exists?null:person.name;
+      }));
+      _done++;btn.textContent='掃描中…已掃 '+_done+'/'+TABS.length+' 館';return{venue:tab[1],ok:true,missing:checks.filter(Boolean)};
+    }catch(e){return{venue:tab[1],ok:false,missing:[]};}
+  }));
+  clearTimeout(_wd);var okVenues=results.filter(function(r){return r.ok;});
+  var failVenues=results.filter(function(r){return !r.ok;}).map(function(r){return r.venue+'館';});
+  var lines=results.filter(function(r){return r.ok&&r.missing.length;}).map(function(r){return r.venue+'館：'+r.missing.join('、');});
+  var report='掃完 '+okVenues.length+' 館';
+  var summary='掃描完成
 成功掃完：'+okVenues.length+' 館
 有缺照片（已複製）：'+lines.length+' 館
 沒缺照片：'+(okVenues.length-lines.length)+' 館
@@ -1686,7 +1686,7 @@ async function copyAll(btn){window.__scanning=true;
 ');
   function done(){alert(summary);btn.textContent='複製好了 ✓ 回 c2 按貼上清單（'+report+'）';setTimeout(function(){window.__scanning=false;render();},4000);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fb();});}else fb();
-  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗（'+report+'）';}ta.remove();}
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗（'+report+'）';window.__scanning=false;}ta.remove();}
 }
 function render(){if(window.__scanning)return;
   document.querySelectorAll('.copyAllMissing').forEach(function(box){
