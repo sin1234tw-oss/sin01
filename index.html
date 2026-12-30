@@ -1655,24 +1655,38 @@ function photoExists(name,folder){return new Promise(function(res){
   tryNext();
 });}
 async function copyAll(btn){
-  var lines=[];
+  var lines=[],okVenues=[],failVenues=[];
   for(var t=0;t<TABS.length;t++){
-    btn.textContent='抓取中…'+TABS[t][1]+'館';
-    var data=await fetchTab(TABS[t][0]);
-    var text='';
-    try{text=String(data.table.rows[1].c[0].v||'');}catch(e){}
-    var persons=(typeof parsePersons==='function'&&text)?parsePersons(text):[];
-    var missing=[];
-    for(var p=0;p<persons.length;p++){
-      if(!(await photoExists(persons[p].name,TABS[t][1])))missing.push(persons[p].name);
-    }
-    if(missing.length)lines.push(TABS[t][1]+'館：'+missing.join('、'));
+    btn.textContent='掃描中…'+TABS[t][1]+'館（'+(t+1)+'/'+TABS.length+'）';
+    try{
+      var data=await Promise.race([fetchTab(TABS[t][0]),new Promise(function(r){setTimeout(function(){r(null);},8000);})]);
+      var text='';
+      try{text=String(data.table.rows[1].c[0].v||'');}catch(e){}
+      if(!data||!text){failVenues.push(TABS[t][1]+'館');continue;}
+      var persons=(typeof parsePersons==='function')?parsePersons(text):[];
+      var missing=[];
+      for(var p=0;p<persons.length;p++){
+        var exists=await Promise.race([photoExists(persons[p].name,TABS[t][1]),new Promise(function(r){setTimeout(function(){r(true);},6000);})]);
+        if(!exists)missing.push(persons[p].name);
+      }
+      okVenues.push(TABS[t][1]+'館');
+      if(missing.length)lines.push(TABS[t][1]+'館：'+missing.join('、'));
+    }catch(e){failVenues.push(TABS[t][1]+'館');}
   }
-  if(!lines.length){btn.textContent='全部都有照片 ✓';setTimeout(render,2000);return;}
-  var txt='缺照片清單\n'+lines.join('\n');
-  function done(){btn.textContent='複製好了 ✓ 回 c2 按貼上清單';setTimeout(render,3000);}
+  var report='掃完 '+okVenues.length+' 館';var summary='掃描完成
+成功掃完：'+okVenues.length+' 館
+有缺照片（已複製）：'+lines.length+' 館
+沒缺照片：'+(okVenues.length-lines.length)+' 館
+失敗沒掃到：'+failVenues.length+' 館'+(failVenues.length?'（'+failVenues.join('、')+'）':'')+(lines.length?'
+
+複製完回 c2 按貼上清單':'');
+  if(!lines.length){alert(summary);btn.textContent='全部都有照片 ✓（'+report+'）';setTimeout(render,3500);return;}
+  var txt='缺照片清單
+'+lines.join('
+');
+  function done(){alert(summary);btn.textContent='複製好了 ✓ 回 c2 按貼上清單（'+report+'）';setTimeout(render,4000);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fb();});}else fb();
-  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗';}ta.remove();}
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗（'+report+'）';}ta.remove();}
 }
 function render(){
   document.querySelectorAll('.copyAllMissing').forEach(function(box){
