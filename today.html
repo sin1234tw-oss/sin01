@@ -109,14 +109,14 @@ document.getElementById('todayDate').textContent=fmtToday();
 function goBack(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
 const GATE_URL='https://script.google.com/macros/s/AKfycbwz-spaRpMv6mKIdwHcMB2Th8FjeDyge1e32ByygSH1ZHXdlMZzYdddA5axtjWi_t-A/exec';
 
-function gateSaved(){try{return localStorage.getItem('sinGateCode')||sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
-function gateSave(c){try{localStorage.setItem('sinGateCode',c);sessionStorage.setItem('sinGateCode',c);}catch(e){}}
+function gateSaved(){try{localStorage.removeItem('sinGateCode');localStorage.removeItem('sinGateOwner');return sessionStorage.getItem('sinGateCode')||'';}catch(e){return '';}}
+function gateSave(c){try{sessionStorage.setItem('sinGateCode',c);}catch(e){}}
 gateSaved();
 function gateNorm(v){v=String(v||'').trim();return /^[0-9]+$/.test(v)?v.padStart(4,'0'):v;}
 async function gateCheck(code){
   const res=await fetch(GATE_URL+'?check='+encodeURIComponent(code));
   const data=await res.json();
-  try{localStorage.setItem('sinGateOwner',data.owner?'1':'0');}catch(e){}return !!data.ok;
+  try{sessionStorage.setItem('sinGateOwner',data.owner?'1':'0');}catch(e){}return !!data.ok;
 }
 function gateOpen(){
   document.getElementById('gate').style.display='none';
@@ -502,7 +502,7 @@ window.__renderMissing=function(box,missing,venue){
   if(!missing.length){box.innerHTML='';return;}
   box.innerHTML='';
   var t=document.createElement('span');t.textContent='缺照片（'+missing.length+'）：'+missing.join('、');box.appendChild(t);
-  var isOwner=false;try{isOwner=(localStorage.getItem('sinGateOwner')||sessionStorage.getItem('sinGateOwner'))==='1';}catch(e){}if(!isOwner)return;var b=document.createElement('button');b.type='button';b.textContent='複製缺照片清單';
+  var isOwner=false;try{isOwner=sessionStorage.getItem('sinGateOwner')==='1';}catch(e){}if(!isOwner)return;var b=document.createElement('button');b.type='button';b.textContent='複製缺照片清單';
   b.style.cssText='margin-left:8px;padding:2px 10px;background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(201,162,39,.08));border:1px solid rgba(230,198,92,.5);border-radius:999px;color:#ead9ab;font-size:.72rem;cursor:pointer;vertical-align:1px';
   b.onclick=function(){
     var txt='缺照片清單\n'+venue+'館：'+missing.join('、');
@@ -516,7 +516,7 @@ window.__renderMissing=function(box,missing,venue){
 <script>
 (function(){
 var TABS=[['1館-臺姬殿','1'],['2館-沐湯會','2'],['3館-愛寶','3'],['5館-潘朵拉','5'],['6館-手中情','6'],['7館-伯爵','7'],['8館-大巨蛋','8']];
-function isOwner(){try{return (localStorage.getItem('sinGateOwner')||sessionStorage.getItem('sinGateOwner'))==='1';}catch(e){return false;}}
+function isOwner(){try{return sessionStorage.getItem('sinGateOwner')==='1';}catch(e){return false;}}
 function fetchTab(tab){return new Promise(function(res){
   var cb='__missCb'+Math.random().toString(36).slice(2);
   window[cb]=function(data){delete window[cb];res(data);};
