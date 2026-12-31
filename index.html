@@ -1678,17 +1678,9 @@ async function copyAll(btn){window.__scanning=true;
   var failVenues=results.filter(function(r){return !r.ok;}).map(function(r){return r.venue+'館';});
   var lines=results.filter(function(r){return r.ok&&r.missing.length;}).map(function(r){return r.venue+'館：'+r.missing.join('、');});
   var report='掃完 '+okVenues.length+' 館';
-  var summary='掃描完成
-成功掃完：'+okVenues.length+' 館
-有缺照片（已複製）：'+lines.length+' 館
-沒缺照片：'+(okVenues.length-lines.length)+' 館
-失敗沒掃到：'+failVenues.length+' 館'+(failVenues.length?'（'+failVenues.join('、')+'）':'')+(lines.length?'
-
-複製完回 c2 按貼上清單':'');
+  var summary='掃描完成\n成功掃完：'+okVenues.length+' 館\n有缺照片（已複製）：'+lines.length+' 館\n沒缺照片：'+(okVenues.length-lines.length)+' 館\n失敗沒掃到：'+failVenues.length+' 館'+(failVenues.length?'（'+failVenues.join('、')+'）':'')+(lines.length?'\n\n複製完回 c2 按貼上清單':'');
   if(!lines.length){alert(summary);btn.textContent='全部都有照片 ✓（'+report+'）';setTimeout(function(){window.__scanning=false;render();},3500);return;}
-  var txt='缺照片清單
-'+lines.join('
-');
+  var txt='缺照片清單\n'+lines.join('\n');
   function done(){alert(summary);btn.textContent='複製好了 ✓ 回 c2 按貼上清單（'+report+'）';setTimeout(function(){window.__scanning=false;render();},4000);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fb();});}else fb();
   function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='複製失敗（'+report+'）';window.__scanning=false;}ta.remove();}
