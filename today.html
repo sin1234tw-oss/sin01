@@ -256,7 +256,7 @@ if(/請假/.test(person.time||'')){if(!_leaveShown){_leaveShown=true;var _dv=doc
         if(person.isNew){const tag=document.createElement('span');tag.textContent='新人';tag.style.cssText='display:inline-block;white-space:nowrap;margin-left:6px;padding:0 5px;background:#c9a227;color:#0a0a0a;border-radius:999px;font-size:.62rem;font-weight:700;vertical-align:2px';info.querySelector('b').after(tag);}if(person.tags&&person.tags.length)info.querySelector('b').insertAdjacentHTML('afterend',tagPills(person.tags));
         if(person.time){const tc=info.querySelector('.tc');person.time.split('.').forEach(function(t){const chip=document.createElement('span');chip.textContent=t.trim();chip.style.cssText='display:inline-block;margin:2px 3px 2px 0;padding:0 5px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35);border-radius:4px;color:#e6c65c;font-size:.65rem';tc.appendChild(chip);});}
         if(person.stats)info.querySelector('.st').textContent=person.stats;
-        if(person.origin)info.querySelector('.org').textContent='('+person.origin+')';var _w=weeklyInfo(person.name);if(_w)info.insertAdjacentHTML('beforeend',weekRowHtml(_w));
+        if(person.origin)info.querySelector('.org').textContent='('+person.origin+')';var _w=weeklyInfo(person.name);if(_w&&_w.tag&&_w.tag===person.time)_w.tag='';if(_w)info.insertAdjacentHTML('beforeend',weekRowHtml(_w));
         
         card.appendChild(pw);card.appendChild(info);area.appendChild(card);
       });

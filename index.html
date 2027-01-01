@@ -850,7 +850,7 @@ photoWrap.appendChild(img);
 const info = document.createElement('div');
 info.style.cssText = "padding:7px;line-height:1.55;font-size:0.72rem;color:#e8e0cc;";
 info.innerHTML = '<b style="color:#e6c65c;font-size:0.85rem;"></b>' +
-  (person.time ? '<br>空班 <span class="tc"></span>' : '') +
+  (person.time ? '<br>'+(/\d/.test(person.time)?'空班 ':'')+'<span class="tc"></span>' : '') +
   (person.stats ? '<br><span class="st"></span>' : '') +
   (person.origin ? '<br><span class="org" style="font-size:0.62rem;color:#a99f83;"></span>' : '');
 info.querySelector('b').textContent = person.name + (person.price ? '　' + person.price + '單' : '');
@@ -871,7 +871,7 @@ if (person.time) {
   });
 }
 if (person.stats) info.querySelector('.st').textContent = person.stats;
-if (person.origin) info.querySelector('.org').textContent = '(' + person.origin + ')';var _w=weeklyInfo(person.name);if(_w)info.insertAdjacentHTML('beforeend',weekRowHtml(_w));
+if (person.origin) info.querySelector('.org').textContent = '(' + person.origin + ')';var _w=weeklyInfo(person.name);if(_w&&_w.tag&&_w.tag===person.time)_w.tag='';if(_w)info.insertAdjacentHTML('beforeend',weekRowHtml(_w));
 card.appendChild(photoWrap);
 card.appendChild(info);
 imgArea.appendChild(card);
